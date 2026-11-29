@@ -23,7 +23,7 @@ nav a[aria-current=page]{background:var(--accent);color:var(--on)}
 button,.lnk{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.25rem .75rem;cursor:pointer;text-decoration:none;display:inline-block}
 button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-main{max-width:60rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+main{max-width:72rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
 h1{font-size:1.6rem;margin:.2rem 0 .4rem}
 h2{font-size:1.2rem;margin:0 0 .8rem;font-weight:600}
 section{padding:1.5rem 0;border-bottom:1px solid var(--line)}
@@ -83,6 +83,17 @@ tr.diff td{background:var(--hl)}
 .q .opts button.wrong{border-color:var(--bad)}
 .q .big{font-size:2.6rem;line-height:1.3}
 svg{width:100%;height:auto;display:block}
+.mkrow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1rem;align-items:start;margin:.8rem 0}
+.mkrow .mkfig{margin:0;max-width:none}
+.sfp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.8rem}
+.sfh{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.sfp details{border-top:1px solid var(--line);padding:.35rem 0}
+.sfp summary{cursor:pointer;display:grid;grid-template-columns:6.2rem 1fr auto;gap:.5rem;align-items:center;list-style:none}
+.sfp summary::after{content:"+";color:var(--accent);font-weight:700}
+.sfp details[open] summary::after{content:"−"}
+.sfp summary .ar{font-size:1.4rem;color:var(--accent)}
+.sfp details p{margin:.3rem 0;color:var(--muted);font-size:.93rem}
+@media(max-width:800px){.mkrow{grid-template-columns:1fr}}
 /* makhraj diagram */
 :root{--d-skin:#d9e2e4;--d-line:#7f969c;--d-cav:#eef3f4;--d-tg:#efc4bd;--d-tgl:#b8786e;--d-lip:#e5b3a8;--d-tooth:#fff;--d-hot:#d9480f}
 :root[data-theme="dark"]{--d-skin:#2a3e44;--d-line:#7a959c;--d-cav:#1b2d32;--d-tg:#8a5750;--d-tgl:#c99087;--d-lip:#75493f;--d-tooth:#e8eef0;--d-hot:#ff8a4c}
@@ -1887,6 +1898,17 @@ function vidsFor(l){return DATA.videos.filter(v=>v.letters.indexOf(l.ar)>=0).sor
 function howFor(l){return DATA.how.filter(v=>v.letters.indexOf(l.ar)>=0).sort((a,b)=>a.n-b.n)}
 
 /* ---------- sifat card ---------- */
+let sfLang=null;
+const sfOpen=new Set();
+function sifPanel(l){
+ const g=sfLang||lang, th=g==="th";
+ const btn=(k,n)=>`<button data-sfl="${k}" aria-pressed="${g===k}">${n}</button>`;
+ return `<aside class="sfp" lang="${g}"><div class="sfh"><b>${th?"ซีฟาตของอักษร":"Sifat of"} <span class="ar" lang="ar">${l.ar}</span></b>
+ <span class="sft">${btn("th","ไทย")}${btn("en","English")}</span></div>
+ ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span></summary><p>${esc(s.def[g])}</p></details>`}).join("")}
+ <p class="m">${th?"กดที่ซีฟาตเพื่อดูคำอธิบาย":"Tap a sifat to see its explanation"}</p></aside>`;
+}
+
 function sifCard(s,l){
  const x=L();
  const letters=s.has.map(id=>chip(id,l?l.id:"")).join("");
@@ -1922,7 +1944,7 @@ function letterPage(l){
  const related=(l.groupLetters||[]).filter(id=>id!==l.id);
  const picker=LET.map(z=>chip(z.id,l.id)).join("");
  const vs=howFor(l);
- let mk=`<div class="chips pick" aria-label="${x.choose}">${picker}</div>${diagram(l)}`;
+ let mk=`<div class="chips pick" aria-label="${x.choose}">${picker}</div><div class="mkrow">${diagram(l)}${sifPanel(l)}</div>`;
  if(l.group&&l.region==="tongue")mk+=`<p><b>${x.group}:</b> <span class="ar" lang="ar" style="font-size:1.3rem">${l.group.name}</span></p>`;
  return `
  <div class="hero"><p class="glyph ar" lang="ar">${l.ar}</p>
@@ -2060,9 +2082,11 @@ function render(scroll){
 }
 
 document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-sfl]");
+ if(t){sfLang=t.dataset.sfl;const y=scrollY;render(false);scrollTo(0,y);return}
  const b=e.target.closest("button");if(!b||!b.dataset.act)return;
  const a=b.dataset.act;
- if(a==="th"||a==="en"){lang=a;try{localStorage.setItem("mk-lang",lang)}catch(x){}render(false)}
+ if(a==="th"||a==="en"){lang=a;sfLang=null;try{localStorage.setItem("mk-lang",lang)}catch(x){}render(false)}
  else if(a==="theme"){theme=theme==="dark"?"light":"dark";try{localStorage.setItem("mk-theme",theme)}catch(x){}render(false)}
  else if(a==="print"){window.print()}
  else if(a==="pop"){const u="https://www.youtube.com/watch?v="+b.dataset.id;const w=window.open(u,"mkvideo","width=960,height=600");if(!w)window.open(u,"_blank")}
@@ -2077,6 +2101,7 @@ document.addEventListener("change",e=>{
  if(e.target.id==="rf"){regF=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}
  else if(e.target.id==="ca"||e.target.id==="cb"){location.hash=`#/compare/${document.getElementById("ca").value}/${document.getElementById("cb").value}`}
 });
+document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.sf;if(k)e.target.open?sfOpen.add(k):sfOpen.delete(k)},true);
 window.addEventListener("hashchange",()=>render(true));
 render(false);
 </script>
