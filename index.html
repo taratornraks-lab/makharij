@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มัครอจญ์ของอักษรอาหรับ · Makharij al-Huruf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8f8;--panel:#ffffff;--ink:#14272c;--muted:#53666b;--line:#cbd8da;--accent:#1f5c73;--on:#ffffff;--book:#1f5c73;--pend:#8a6d1d;--hl:#e6f1f4;--ok:#1d6b3a;--bad:#a23a2a}
+:root[data-theme="dark"]{--bg:#0f1a1d;--panel:#16262a;--ink:#e6eff1;--muted:#9db1b6;--line:#2c4349;--accent:#7cc3d9;--on:#0f1a1d;--book:#7cc3d9;--pend:#e0b94f;--hl:#1c3339;--ok:#6fcf93;--bad:#f09a8a}
+*{box-sizing:border-box}
+html{scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans Thai","Sarabun","Leelawadee UI",Tahoma,system-ui,sans-serif}
+.ar{font-family:"Amiri","Scheherazade New","Traditional Arabic","Geeza Pro","Noto Naskh Arabic","Arial",serif;direction:rtl;unicode-bidi:isolate}
+a{color:var(--accent)}
+header.bar{display:flex;gap:.6rem 1rem;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:.55rem 1.2rem;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header.bar .brand{font-weight:600;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav a{padding:.2rem .7rem;border-radius:6px;text-decoration:none;color:var(--ink)}
+nav a[aria-current=page]{background:var(--accent);color:var(--on)}
+.ctl{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+button,.lnk{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.25rem .75rem;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:60rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+h1{font-size:1.6rem;margin:.2rem 0 .4rem}
+h2{font-size:1.2rem;margin:0 0 .8rem;font-weight:600}
+section{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.muted{color:var(--muted)}
+.m{color:var(--muted);font-size:.93rem;margin:.2rem 0}
+/* tags */
+.tag{display:inline-block;font-size:.76rem;border:1px solid var(--book);color:var(--book);border-radius:4px;padding:0 .4rem;margin-inline-start:.4rem;white-space:nowrap;line-height:1.5}
+.tag.pend{border-style:dashed;border-color:var(--pend);color:var(--pend)}
+body.nosrc .tag{display:none}
+.pending{border:2px dashed var(--pend);border-radius:6px;padding:.7rem 1rem}
+/* home */
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+input[type=search],select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem}
+input[type=search]{flex:1 1 14rem;min-width:10rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr));gap:.7rem}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5rem .4rem .6rem;text-align:center}
+.tile:hover{border-color:var(--accent)}
+.tile .g{font-size:3rem;line-height:1.25;display:block}
+.tile .n{font-size:.85rem;color:var(--muted);display:block}
+.tile .r{font-size:.75rem;color:var(--muted);display:block}
+/* letter page */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center;padding:.5rem 0 1.5rem;border-bottom:2px solid var(--ink)}
+.glyph{font-size:9rem;line-height:1.1;margin:0}
+.hero h1{font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.fact{background:var(--hl);border-radius:6px;padding:.2rem .7rem;font-size:.92rem}
+.cols{display:grid;grid-template-columns:1fr 14rem;gap:1.2rem;align-items:start}
+.cols.one{grid-template-columns:1fr}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
+.chip{font-size:1.7rem;width:2.5rem;height:2.5rem;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.chip.me{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.sifat{display:grid;gap:.7rem}
+.s{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:4px;padding:.7rem 1rem}
+.s .h{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap}
+.s .n{font-size:1.7rem}
+.mn{font-size:1.25rem}
+.lacks{font-size:1.25rem;line-height:2}
+.matrix{display:flex;flex-wrap:wrap;gap:.35rem}
+.mx{border:1px solid var(--line);border-radius:5px;padding:0 .55rem;font-size:1.1rem;background:var(--panel);color:var(--muted)}
+.mx.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.pn{display:flex;justify-content:space-between;gap:1rem;padding-top:1.5rem;flex-wrap:wrap}
+/* videos */
+.vids{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.v{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.8rem}
+.frame{aspect-ratio:16/9;background:#0b1316;border-radius:4px;display:grid;place-items:center;overflow:hidden;position:relative}
+.frame iframe{width:100%;height:100%;border:0}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .go{position:relative;z-index:1;background:#fff;color:#111;border-radius:999px;padding:.35rem 1rem;font-weight:600;border:0;text-decoration:none;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.v h3{font-size:1rem;margin:.6rem 0 .2rem;font-weight:600}
+.v p{margin:.2rem 0;color:var(--muted);font-size:.9rem}
+.note{background:var(--hl);border-radius:6px;padding:.6rem .9rem;font-size:.92rem;margin:.8rem 0}
+/* tables, quiz */
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:.35rem .7rem;text-align:center}
+th:first-child,td:first-child{text-align:start}
+tr.diff td{background:var(--hl)}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--muted)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem}
+.q .opts{display:grid;gap:.5rem;margin:.8rem 0}
+.q .opts button{text-align:start;padding:.5rem .9rem}
+.q .opts button.right{border-color:var(--ok);background:var(--hl);color:var(--ink)}
+.q .opts button.wrong{border-color:var(--bad)}
+.q .big{font-size:2.6rem;line-height:1.3}
+svg{width:100%;height:auto}
+ul.src{padding-inline-start:1.2rem}
+footer{color:var(--muted);font-size:.9rem;padding-top:1.5rem}
+@media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.glyph{font-size:7rem}.facts{justify-content:center}.cols{grid-template-columns:1fr}}
+@media print{:root,:root[data-theme="dark"]{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#999;--accent:#000;--on:#fff;--hl:#eee}header.bar,.tools,.pn,.frame .go,.q button{display:none}.frame{display:none}.s,.v{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#/" id="t-title"></a>
+  <nav id="nav" aria-label="main"></nav>
+  <div class="ctl">
+    <button id="b-th" data-act="th" aria-pressed="true">ไทย</button>
+    <button id="b-en" data-act="en" aria-pressed="false">English</button>
+    <button id="b-src" data-act="src" aria-pressed="true"></button>
+    <button id="b-theme" data-act="theme"></button>
+    <button id="b-print" data-act="print"></button>
+  </div>
+</header>
+<main id="app"></main>
+<noscript><p style="padding:1rem">ต้องเปิดใช้งาน JavaScript / JavaScript is required.</p></noscript>
+
+<script>
+/* =====================================================================
+   DATA (generated from sifat_table.json + video_map.json).
+   Source tags: "BOOK p.N" = Thai book ตัจญ์วีด (ชมรมอัลกุรอาน).
+   Items marked pend:true / "inferred" are NOT yet verified: shown as pending.
+   ===================================================================== */
+const DATA = {
+ "letters": [
+  {
+   "order": 1,
+   "ar": "ا",
+   "id": "alif",
+   "name": "الأَلِف",
+   "th": "อะลิฟ",
+   "sifat": [
+    "جهر",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "jawf",
+   "regSrc": "BOOK p.16–17 · inferred by elimination",
+   "regInferred": true
+  },
+  {
+   "order": 2,
+   "ar": "ب",
+   "id": "ba",
+   "name": "الْبَاء",
+   "th": "บาอ์",
+   "sifat": [
+    "جهر",
+    "شدة",
+    "استفال",
+    "انفتاح",
+    "ذلاقة",
+    "قلقلة"
+   ],
+   "region": "lips",
+   "regSrc": "BOOK p.16, p.20",
+   "regInferred": false,
+   "groupLetters": [
+    "fa",
+    "waw",
+    "ba",
+    "mim"
+   ]
+  },
+  {
+   "order": 3,
+   "ar": "ت",
+   "id": "ta",
+   "name": "التَّاء",
+   "th": "ตาอ์",
+   "sifat": [
+    "همس",
+    "شدة",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "نِطْعِيَّة"
+   },
+   "groupLetters": [
+    "ta_emphatic",
+    "dal",
+    "ta"
+   ]
+  },
+  {
+   "order": 4,
+   "ar": "ث",
+   "id": "tha",
+   "name": "الثَّاء",
+   "th": "ษาอ์",
+   "sifat": [
+    "همس",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "لِثَوِيَّة"
+   },
+   "groupLetters": [
+    "dha",
+    "dhal",
+    "tha"
+   ]
+  },
+  {
+   "order": 5,
+   "ar": "ج",
+   "id": "jim",
+   "name": "الْجِيم",
+   "th": "จีม",
+   "sifat": [
+    "جهر",
+    "شدة",
+    "استفال",
+    "انفتاح",
+    "إصمات",
+    "قلقلة"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "شَجَرِيَّة"
+   },
+   "groupLetters": [
+    "jim",
+    "shin",
+    "ya"
+   ]
+  },
+  {
+   "order": 6,
+   "ar": "ح",
+   "id": "ha",
+   "name": "الْحَاء",
+   "th": "หาอ์",
+   "sifat": [
+    "همس",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "throat",
+   "regSrc": "BOOK p.16–17 · inferred by elimination",
+   "regInferred": true
+  },
+  {
+   "order": 7,
+   "ar": "خ",
+   "id": "kha",
+   "name": "الْخَاء",
+   "th": "คออ์",
+   "sifat": [
+    "همس",
+    "رخاوة",
+    "استعلاء",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "throat",
+   "regSrc": "BOOK p.16–17 · inferred by elimination",
+   "regInferred": true
+  },
+  {
+   "order": 8,
+   "ar": "د",
+   "id": "dal",
+   "name": "الدَّال",
+   "th": "ดาล",
+   "sifat": [
+    "جهر",
+    "شدة",
+    "استفال",
+    "انفتاح",
+    "إصمات",
+    "قلقلة"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "نِطْعِيَّة"
+   },
+   "groupLetters": [
+    "ta_emphatic",
+    "dal",
+    "ta"
+   ]
+  },
+  {
+   "order": 9,
+   "ar": "ذ",
+   "id": "dhal",
+   "name": "الذَّال",
+   "th": "",
+   "sifat": [
+    "جهر",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "لِثَوِيَّة"
+   },
+   "groupLetters": [
+    "dha",
+    "dhal",
+    "tha"
+   ]
+  },
+  {
+   "order": 10,
+   "ar": "ر",
+   "id": "ra",
+   "name": "الرَّاء",
+   "th": "รออ์",
+   "sifat": [
+    "جهر",
+    "توسط",
+    "استفال",
+    "انفتاح",
+    "ذلاقة",
+    "تكرير",
+    "انحراف"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "ذَلْقِيَّة"
+   },
+   "groupLetters": [
+    "ra",
+    "nun",
+    "lam"
+   ]
+  },
+  {
+   "order": 11,
+   "ar": "ز",
+   "id": "zay",
+   "name": "الزَّاي",
+   "th": "อัซซาย",
+   "sifat": [
+    "جهر",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات",
+    "صفير"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "أَسَلِيَّة"
+   },
+   "groupLetters": [
+    "sad",
+    "sin",
+    "zay"
+   ]
+  },
+  {
+   "order": 12,
+   "ar": "س",
+   "id": "sin",
+   "name": "السِّين",
+   "th": "ซีน",
+   "sifat": [
+    "همس",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات",
+    "صفير"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "أَسَلِيَّة"
+   },
+   "groupLetters": [
+    "sad",
+    "sin",
+    "zay"
+   ]
+  },
+  {
+   "order": 13,
+   "ar": "ش",
+   "id": "shin",
+   "name": "الشِّين",
+   "th": "ชีน",
+   "sifat": [
+    "همس",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات",
+    "تفشي"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "شَجَرِيَّة"
+   },
+   "groupLetters": [
+    "jim",
+    "shin",
+    "ya"
+   ]
+  },
+  {
+   "order": 14,
+   "ar": "ص",
+   "id": "sad",
+   "name": "الصَّاد",
+   "th": "อัศศอด",
+   "sifat": [
+    "همس",
+    "رخاوة",
+    "استعلاء",
+    "إطباق",
+    "إصمات",
+    "صفير"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "أَسَلِيَّة"
+   },
+   "groupLetters": [
+    "sad",
+    "sin",
+    "zay"
+   ]
+  },
+  {
+   "order": 15,
+   "ar": "ض",
+   "id": "dad",
+   "name": "الضَّاد",
+   "th": "ฎ๊อด",
+   "sifat": [
+    "جهر",
+    "رخاوة",
+    "استعلاء",
+    "إطباق",
+    "إصمات",
+    "استطالة"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "حَافِيَّة"
+   },
+   "groupLetters": [
+    "dad"
+   ]
+  },
+  {
+   "order": 16,
+   "ar": "ط",
+   "id": "ta_emphatic",
+   "name": "الطَّاء",
+   "th": "เฏาะอ์",
+   "sifat": [
+    "جهر",
+    "شدة",
+    "استعلاء",
+    "إطباق",
+    "إصمات",
+    "قلقلة"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "نِطْعِيَّة"
+   },
+   "groupLetters": [
+    "ta_emphatic",
+    "dal",
+    "ta"
+   ]
+  },
+  {
+   "order": 17,
+   "ar": "ظ",
+   "id": "dha",
+   "name": "الظَّاء",
+   "th": "",
+   "sifat": [
+    "جهر",
+    "رخاوة",
+    "استعلاء",
+    "إطباق",
+    "إصمات"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "لِثَوِيَّة"
+   },
+   "groupLetters": [
+    "dha",
+    "dhal",
+    "tha"
+   ]
+  },
+  {
+   "order": 18,
+   "ar": "ع",
+   "id": "ayn",
+   "name": "الْعَيْن",
+   "th": "อัยน์",
+   "sifat": [
+    "جهر",
+    "توسط",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "throat",
+   "regSrc": "BOOK p.16–17 · inferred by elimination",
+   "regInferred": true
+  },
+  {
+   "order": 19,
+   "ar": "غ",
+   "id": "ghayn",
+   "name": "الْغَيْن",
+   "th": "ฆอยน์",
+   "sifat": [
+    "جهر",
+    "رخاوة",
+    "استعلاء",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "throat",
+   "regSrc": "BOOK p.16–17 · inferred by elimination",
+   "regInferred": true
+  },
+  {
+   "order": 20,
+   "ar": "ف",
+   "id": "fa",
+   "name": "الْفَاء",
+   "th": "ฟาอ์",
+   "sifat": [
+    "همس",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "ذلاقة"
+   ],
+   "region": "lips",
+   "regSrc": "BOOK p.16, p.20",
+   "regInferred": false,
+   "groupLetters": [
+    "fa",
+    "waw",
+    "ba",
+    "mim"
+   ],
+   "detail": {
+    "th": "ริมฝีปากล่างอย่างเดียว โดยเอาปลายฟันบนมาตั้งตรงที่เปียกของริมฝีปากล่าง พร้อมพ่นลม",
+    "en": "From the lower lip only: the tips of the upper teeth are set against the wet part of the lower lip, with air blown out.",
+    "src": "BOOK p.20"
+   }
+  },
+  {
+   "order": 21,
+   "ar": "ق",
+   "id": "qaf",
+   "name": "الْقَاف",
+   "th": "ก๊อฟ",
+   "sifat": [
+    "جهر",
+    "شدة",
+    "استعلاء",
+    "انفتاح",
+    "إصمات",
+    "قلقلة"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "لَهَوِيَّة"
+   },
+   "groupLetters": [
+    "qaf",
+    "kaf"
+   ]
+  },
+  {
+   "order": 22,
+   "ar": "ك",
+   "id": "kaf",
+   "name": "الْكَاف",
+   "th": "",
+   "sifat": [
+    "همس",
+    "شدة",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "لَهَوِيَّة"
+   },
+   "groupLetters": [
+    "qaf",
+    "kaf"
+   ]
+  },
+  {
+   "order": 23,
+   "ar": "ل",
+   "id": "lam",
+   "name": "اللَّام",
+   "th": "ลาม",
+   "sifat": [
+    "جهر",
+    "توسط",
+    "استفال",
+    "انفتاح",
+    "ذلاقة",
+    "انحراف"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "ذَلْقِيَّة"
+   },
+   "groupLetters": [
+    "ra",
+    "nun",
+    "lam"
+   ]
+  },
+  {
+   "order": 24,
+   "ar": "م",
+   "id": "mim",
+   "name": "الْمِيم",
+   "th": "มีม",
+   "sifat": [
+    "جهر",
+    "توسط",
+    "استفال",
+    "انفتاح",
+    "ذلاقة"
+   ],
+   "region": "lips",
+   "regSrc": "BOOK p.16, p.20",
+   "regInferred": false,
+   "groupLetters": [
+    "fa",
+    "waw",
+    "ba",
+    "mim"
+   ]
+  },
+  {
+   "order": 25,
+   "ar": "ن",
+   "id": "nun",
+   "name": "النُّون",
+   "th": "นูน",
+   "sifat": [
+    "جهر",
+    "توسط",
+    "استفال",
+    "انفتاح",
+    "ذلاقة"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "ذَلْقِيَّة"
+   },
+   "groupLetters": [
+    "ra",
+    "nun",
+    "lam"
+   ]
+  },
+  {
+   "order": 26,
+   "ar": "و",
+   "id": "waw",
+   "name": "الْوَاو",
+   "th": "วาว",
+   "sifat": [
+    "جهر",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات",
+    "لين"
+   ],
+   "region": "lips",
+   "regSrc": "BOOK p.16, p.20",
+   "regInferred": false,
+   "groupLetters": [
+    "fa",
+    "waw",
+    "ba",
+    "mim"
+   ]
+  },
+  {
+   "order": 27,
+   "ar": "ه",
+   "id": "ha_throat",
+   "name": "الْهَاء",
+   "th": "ฮาอ์",
+   "sifat": [
+    "همس",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "throat",
+   "regSrc": "BOOK p.16–17 · inferred by elimination",
+   "regInferred": true
+  },
+  {
+   "order": 28,
+   "ar": "ء",
+   "id": "hamza",
+   "name": "الْهَمْزَة",
+   "th": "ฮัมซะฮ์",
+   "sifat": [
+    "جهر",
+    "شدة",
+    "استفال",
+    "انفتاح",
+    "إصمات"
+   ],
+   "region": "throat",
+   "regSrc": "BOOK p.16–17 · inferred by elimination",
+   "regInferred": true
+  },
+  {
+   "order": 29,
+   "ar": "ي",
+   "id": "ya",
+   "name": "الْيَاء",
+   "th": "ยาอ์",
+   "sifat": [
+    "جهر",
+    "رخاوة",
+    "استفال",
+    "انفتاح",
+    "إصمات",
+    "لين"
+   ],
+   "region": "tongue",
+   "regSrc": "BOOK p.17",
+   "regInferred": false,
+   "group": {
+    "name": "شَجَرِيَّة"
+   },
+   "groupLetters": [
+    "jim",
+    "shin",
+    "ya"
+   ]
+  }
+ ],
+ "sifat": [
+  {
+   "key": "همس",
+   "ar": "هَمْس",
+   "grp": "weak",
+   "opp": "جَهْر",
+   "page": "BOOK p.22",
+   "gloss": {
+    "th": "พ่นลม",
+    "en": "Hams: breath flows with the letter"
+   },
+   "mn": "فَحَثَّهُ شَخْصٌ سَكَتَ",
+   "def": {
+    "th": "ลมไหลออกมาพร้อมเสียง ไม่ว่าอักษรจะมีสระหรือสกด",
+    "en": "Breath flows out with the letter, whether it carries a vowel or is silent (sakin).",
+    "book": true
+   }
+  },
+  {
+   "key": "جهر",
+   "ar": "جَهْر",
+   "grp": "strong",
+   "opp": "هَمْس",
+   "page": "BOOK p.23",
+   "gloss": {
+    "th": "เสียงชัด ลมถูกกักไว้",
+    "en": "Jahr: breath is held back"
+   },
+   "mn": "",
+   "def": {
+    "th": "ลมถูกกักไว้ ไม่ไหลออกมาพร้อมเสียง",
+    "en": "The breath is held back and does not flow with the letter.",
+    "book": false
+   }
+  },
+  {
+   "key": "شدة",
+   "ar": "شِدَّة",
+   "grp": "strong",
+   "opp": "رَخَاوَة / تَوَسُّط",
+   "page": "BOOK p.23",
+   "gloss": {
+    "th": "เสียงถูกกักไว้",
+    "en": "Shiddah: the sound is held"
+   },
+   "mn": "",
+   "def": {
+    "th": "เสียงถูกกักแน่น ไม่ไหลออก",
+    "en": "The sound is held firmly and does not flow.",
+    "book": false
+   }
+  },
+  {
+   "key": "رخاوة",
+   "ar": "رَخَاوَة",
+   "grp": "weak",
+   "opp": "شِدَّة / تَوَسُّط",
+   "page": "BOOK p.24",
+   "gloss": {
+    "th": "เสียงหลวม",
+    "en": "Rakhawa: loose, the sound flows"
+   },
+   "mn": "خُذْ غَثٌّ حَظٌّ فَضّ شَوْصٍ زَيِّ سَاهِ",
+   "def": {
+    "th": "เสียงไหลออกมา ไม่ถูกกักแน่น",
+    "en": "The sound flows out and is not held back.",
+    "book": true
+   }
+  },
+  {
+   "key": "توسط",
+   "ar": "تَوَسُّط",
+   "grp": "weak",
+   "opp": "شِدَّة / رَخَاوَة",
+   "page": "BOOK p.24",
+   "gloss": {
+    "th": "เสียงระหว่างกลาง",
+    "en": "Tawassut: intermediate"
+   },
+   "mn": "",
+   "def": {
+    "th": "อยู่ระหว่างเสียงถูกกักกับเสียงไหลหลวม",
+    "en": "Between held (shiddah) and flowing (rakhawa).",
+    "book": false
+   }
+  },
+  {
+   "key": "استعلاء",
+   "ar": "اسْتِعْلَاء",
+   "grp": "strong",
+   "opp": "اسْتِفَال",
+   "page": "BOOK p.25",
+   "gloss": {
+    "th": "ลิ้นยกขึ้น",
+    "en": "Isti'la: raising"
+   },
+   "mn": "",
+   "def": {
+    "th": "ลิ้นยกขึ้นสู่เพดานบน",
+    "en": "The tongue rises toward the upper palate.",
+    "book": false
+   }
+  },
+  {
+   "key": "استفال",
+   "ar": "اسْتِفَال",
+   "grp": "weak",
+   "opp": "اسْتِعْلَاء",
+   "page": "BOOK p.25",
+   "gloss": {
+    "th": "ต่ำหรือหย่อนลง",
+    "en": "Istifal: lowering"
+   },
+   "mn": "",
+   "def": {
+    "th": "ลิ้นหย่อนลงจากเพดานด้านบนมาสู่ด้านล่างของปาก",
+    "en": "The tongue drops from the upper palate toward the floor of the mouth.",
+    "book": true
+   }
+  },
+  {
+   "key": "إطباق",
+   "ar": "إِطْبَاق",
+   "grp": "strong",
+   "opp": "انْفِتَاح",
+   "page": "BOOK p.26",
+   "gloss": {
+    "th": "ลิ้นประกบเพดาน",
+    "en": "Itbaq: closing/covering"
+   },
+   "mn": "",
+   "def": {
+    "th": "ลิ้นแนบประกบกับเพดานบน",
+    "en": "The tongue is pressed against and covers the upper palate.",
+    "book": false
+   }
+  },
+  {
+   "key": "انفتاح",
+   "ar": "انْفِتَاح",
+   "grp": "weak",
+   "opp": "إِطْبَاق",
+   "page": "BOOK p.26",
+   "gloss": {
+    "th": "เสียงผอม",
+    "en": "Infitah: open"
+   },
+   "mn": "مَنْ أَخَذَ وَجَدَ سَعَةً فَزَكَا حَقٌّ لَهُ شُرْبُ غَيْثٍ",
+   "def": {
+    "th": "มีช่องว่างระหว่างลิ้นกับเพดานด้านบนจนลมไหลออกมาได้",
+    "en": "There is an opening between the tongue and the upper palate, so air passes through.",
+    "book": true
+   }
+  },
+  {
+   "key": "إصمات",
+   "ar": "إِصْمَات",
+   "grp": "strong",
+   "opp": "ذَلَاقَة",
+   "page": "BOOK p.27",
+   "gloss": {
+    "th": "เสียงไม่คล่องปลายลิ้น/ริมฝีปาก",
+    "en": "Ismat: not fluent"
+   },
+   "mn": "",
+   "def": {
+    "th": "ไม่ได้อาศัยปลายลิ้นและริมฝีปากเป็นหลัก (ตรงข้ามกับ ذلاقة)",
+    "en": "Does not rely on the tip of the tongue and the lip (opposite of dhalaqah).",
+    "book": false
+   }
+  },
+  {
+   "key": "ذلاقة",
+   "ar": "ذَلَاقَة",
+   "grp": "weak",
+   "opp": "إِصْمَات",
+   "page": "BOOK p.27",
+   "gloss": {
+    "th": "เสียงขาดจากกัน (เสียงไม่มีเยื่อใย)",
+    "en": "Dhalaqah: fluent, rests on the tongue tip and the lip"
+   },
+   "mn": "فَرَّ مِنْ لُبٍّ",
+   "def": {
+    "th": "อาศัยปลายลิ้นและริมฝีปาก ออกเสียงได้คล่อง",
+    "en": "The letter relies on the tip of the tongue and the lip, and is produced fluently.",
+    "book": true
+   }
+  },
+  {
+   "key": "قلقلة",
+   "ar": "قَلْقَلَة",
+   "grp": "strong",
+   "opp": "—",
+   "page": "BOOK p.28–29",
+   "gloss": {
+    "th": "เสียงสะท้อนกระเด้ง",
+    "en": "Qalqalah: echoing bounce"
+   },
+   "mn": "",
+   "def": {
+    "th": "เสียงสะท้อนกระเด้งเมื่ออักษรสกด",
+    "en": "An echoing bounce when the letter is silent (sakin).",
+    "book": false
+   }
+  },
+  {
+   "key": "لين",
+   "ar": "لِين",
+   "grp": "weak",
+   "opp": "—",
+   "page": "BOOK p.30",
+   "gloss": {
+    "th": "เสียงอ่อนนุ่ม",
+    "en": "Layn: softness"
+   },
+   "mn": "",
+   "def": {
+    "th": "ออกเสียงนุ่ม ใช้กับ و ي สกดหลังฟัตหะฮ์",
+    "en": "Soft articulation, for و and ي when silent after a fatha.",
+    "book": false
+   }
+  },
+  {
+   "key": "تكرير",
+   "ar": "تَكْرِير",
+   "grp": "strong",
+   "opp": "—",
+   "page": "BOOK p.31",
+   "gloss": {
+    "th": "ปลายลิ้นสั่นรัว",
+    "en": "Takrir: trilling"
+   },
+   "mn": "",
+   "def": {
+    "th": "ปลายลิ้นสั่นซ้ำ ๆ",
+    "en": "The tongue tip trembles repeatedly.",
+    "book": false
+   }
+  },
+  {
+   "key": "تفشي",
+   "ar": "تَفَشِّي",
+   "grp": "strong",
+   "opp": "—",
+   "page": "BOOK p.31",
+   "gloss": {
+    "th": "ลมแผ่กระจาย",
+    "en": "Tafashshi: spreading"
+   },
+   "mn": "",
+   "def": {
+    "th": "ลมแผ่กระจายในปาก",
+    "en": "The breath spreads out inside the mouth.",
+    "book": false
+   }
+  },
+  {
+   "key": "استطالة",
+   "ar": "اسْتِطَالَة",
+   "grp": "strong",
+   "opp": "—",
+   "page": "BOOK p.31",
+   "gloss": {
+    "th": "เสียงยืดยาว",
+    "en": "Istitalah: elongation"
+   },
+   "mn": "",
+   "def": {
+    "th": "เสียงยืดยาวไปตามขอบลิ้น",
+    "en": "The sound extends along the edge of the tongue.",
+    "book": false
+   }
+  },
+  {
+   "key": "صفير",
+   "ar": "صَفِير",
+   "grp": "strong",
+   "opp": "—",
+   "page": "BOOK p.31",
+   "gloss": {
+    "th": "เสียงหวีด",
+    "en": "Safir: whistling"
+   },
+   "mn": "",
+   "def": {
+    "th": "เสียงหวีดคล้ายผิวปาก",
+    "en": "A whistling sound.",
+    "book": false
+   }
+  },
+  {
+   "key": "انحراف",
+   "ar": "انْحِرَاف",
+   "grp": "strong",
+   "opp": "—",
+   "page": "BOOK p.32",
+   "gloss": {
+    "th": "เสียงเบี่ยงเบน",
+    "en": "Inhiraf: deviation"
+   },
+   "mn": "",
+   "def": {
+    "th": "เสียงเบี่ยงเบนไปทางปลายลิ้นหรือข้างลิ้น",
+    "en": "The sound deviates toward the tongue tip or sides.",
+    "book": false
+   }
+  }
+ ],
+ "videos": [
+  {
+   "n": 1,
+   "id": "Cn-QKj6QXaA",
+   "title": "ข้อผิดพลาดในการออกเสียงวาว( و )",
+   "letters": [
+    "و"
+   ],
+   "ok": true,
+   "guess": false
+  },
+  {
+   "n": 2,
+   "id": "wHyYFla_gwE",
+   "title": "ข้อผิดพลาดในการออกเสียงมีม (م)",
+   "letters": [
+    "م"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 3,
+   "id": "5rQK476LzPA",
+   "title": "ข้อผิดพลาดในการออกเสียงบาอ์ (ب)",
+   "letters": [
+    "ب"
+   ],
+   "ok": true,
+   "guess": false
+  },
+  {
+   "n": 4,
+   "id": "t52yVWsWDMY",
+   "title": "ข้อผิดพลาดที่พบบ่อยในการออกเสียงฟาอ์ (ف)",
+   "letters": [
+    "ف"
+   ],
+   "ok": true,
+   "guess": false,
+   "ep": "EP.41",
+   "len": "0:31"
+  },
+  {
+   "n": 5,
+   "id": "Ki21XW8RZlQ",
+   "title": "การออกเสียง  ف.  ب.  م.  و.",
+   "letters": [
+    "ف",
+    "ب",
+    "م",
+    "و"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 6,
+   "id": "XPg3Iv05330",
+   "title": "ข้อผิดพลาดในการออกเสียงษาอ์ ث",
+   "letters": [
+    "ث"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 7,
+   "id": "YLi8tuvmurQ",
+   "title": "ข้อผิดพลาดในการออกเสียง ذ",
+   "letters": [
+    "ذ"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 8,
+   "id": "k6lfESyqSd0",
+   "title": "ข้อผิดพลาดในการออกเสียง (ظ)",
+   "letters": [
+    "ظ"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 9,
+   "id": "Yu13cg76E2U",
+   "title": "วิธีการออกเสียง ظ ذ ث",
+   "letters": [
+    "ظ",
+    "ذ",
+    "ث"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 10,
+   "id": "XBzW_kzu5Zo",
+   "title": "ข้อผิดพลาด (ที่ละเอียดอ่อน) ในการออกเสียงซีน(س)",
+   "letters": [
+    "س"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 11,
+   "id": "gT2PovXLcpI",
+   "title": "ข้อผิดพลาดในการออกเสียงอัซซาย(ز)",
+   "letters": [
+    "ز"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 12,
+   "id": "KSg8FAUvWdw",
+   "title": "ข้อผิดพลาดในการออกเสียงอัศศอด(ص)",
+   "letters": [
+    "ص"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 13,
+   "id": "hZkd-69R3Lg",
+   "title": "ฐานเสียงของอักษร ص ز س",
+   "letters": [
+    "ص",
+    "ز",
+    "س"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 14,
+   "id": "ZAQXaETr9Eg",
+   "title": "ข้อผิดพลาดในการออกเสียงเฏาะอ์ ط",
+   "letters": [
+    "ط"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 15,
+   "id": "IN-meLclJVM",
+   "title": "ข้อผิดพลาดในการออกเสียงดาล(د)",
+   "letters": [
+    "د"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 16,
+   "id": "COiWrPvxL5I",
+   "title": "ข้อผิดพลาดในการออกเสียงตาอ์ (ت)",
+   "letters": [
+    "ت"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 17,
+   "id": "aYaKQUOzKH4",
+   "title": "การออกเสียงเฏาะอ์ (ط)ดาล (د) ตาอ์ (ت)",
+   "letters": [
+    "ط",
+    "د",
+    "ت"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 18,
+   "id": "sL1w3pVCj9s",
+   "title": "ข้อผิดพลาดในการออกเสียงรออ์",
+   "letters": [
+    "ر"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 19,
+   "id": "-LJRx6A8PMY",
+   "title": "ข้อผิดพลาดในการออกเสียงนูน (ن)",
+   "letters": [
+    "ن"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 20,
+   "id": "LrqMDgwOAUA",
+   "title": "กฎหนา-บางที่ต้องรู้ในการอ่านตัวรออ์",
+   "letters": [
+    "ر"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 21,
+   "id": "I6aB7hkdqoQ",
+   "title": "ฐานเสียง อักษรตัวรออ์ (ر) และอักษรตัวนูน (ن)",
+   "letters": [
+    "ر",
+    "ن"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 22,
+   "id": "xkKZ2fJep78",
+   "title": "ข้อผิดพลาดในการออกเสียงอักษรตัวลาม (اللام)",
+   "letters": [
+    "ل"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 23,
+   "id": "kW-usC0qVfs",
+   "title": "ข้อผิดพลาดในการออกเสียงฎ๊อด(ض",
+   "letters": [
+    "ض"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 24,
+   "id": "T8xXqZ1cKe8",
+   "title": "20 กันยายน 2569",
+   "letters": [],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 25,
+   "id": "vj02OnBhpaU",
+   "title": "ข้อผิดพลาดในการออกเสียงยาอ์(ي)",
+   "letters": [
+    "ي"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 26,
+   "id": "UYxhtigc7tY",
+   "title": "วิธีการออกเสียงตัวชีน(ش) และข้อผิดพลาดที่พบบ่อย",
+   "letters": [
+    "ش"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 27,
+   "id": "UAJ7oDik2ds",
+   "title": "การออกเสียงตัวจีม(ج) และข้อผิดพลาดที่พบบ่อย",
+   "letters": [
+    "ج"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 28,
+   "id": "Wyr4VXxLBbI",
+   "title": "อักษร จีม (ج) ชีน (ش) และยาอ์ (ي)",
+   "letters": [
+    "ج",
+    "ش",
+    "ي"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 29,
+   "id": "Hm2ecfZavAw",
+   "title": "ข้อผิดพลาดที่พบบ่อยในการออกเสียงก๊อฟ(ق)",
+   "letters": [
+    "ق"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 30,
+   "id": "LyS4pjPJs54",
+   "title": "ข้อผิดพลาดที่พบบ่อยในการออกเสียงก๊อฟ(ق)",
+   "letters": [
+    "ق"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 31,
+   "id": "9M1Wee8Xs6c",
+   "title": "ข้อผิดพลาดในการออกเสียงตัวคออ์(خ)",
+   "letters": [
+    "خ"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 32,
+   "id": "gHRipUVggDE",
+   "title": "14 กันยายน 2569",
+   "letters": [],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 33,
+   "id": "JQQZuwa0Axs",
+   "title": "ข้อผิดพลาดในการออกเสียงตัวคออ์(خ)",
+   "letters": [
+    "خ"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 34,
+   "id": "uVIanjEbiLM",
+   "title": "ข้อผิดพลาดในการออกเสียงฆอยน์(غ)",
+   "letters": [
+    "غ"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 35,
+   "id": "JeLW4kq1GVs",
+   "title": "วิธีการออกเสียงฆอยน์และคออ์",
+   "letters": [
+    "غ",
+    "خ"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 36,
+   "id": "agISuw1W-_w",
+   "title": "ข้อผิดพลาดในการออกเสียงอัยน์(ع)",
+   "letters": [
+    "ع"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 37,
+   "id": "FuUQTItEHG0",
+   "title": "ข้อผิดพลาดในการออกเสียงหาอ์(ح)",
+   "letters": [
+    "ح"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 38,
+   "id": "e4-RjOYQD1g",
+   "title": "วิธีการออกเสียงอัยน์ (ع) และฮาอ์ (ح)",
+   "letters": [
+    "ع",
+    "ح"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 39,
+   "id": "WZ-qI_VyT1U",
+   "title": "ข้อผิดพลาดในการออกเสียงฮาอ์",
+   "letters": [
+    "ه"
+   ],
+   "ok": false,
+   "guess": true
+  },
+  {
+   "n": 40,
+   "id": "vmYsa3Cj_jc",
+   "title": "ข้อผิดพลาดในการออกเสียงฮัมซะฮ์",
+   "letters": [
+    "ء"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 41,
+   "id": "cJ4x0ddzywA",
+   "title": "14 กันยายน 2569",
+   "letters": [],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 42,
+   "id": "Y8bSRRDykWI",
+   "title": "ซีรีส์ตัญวีด  EP.4: ข้อผิดพลาด การออกเสียงยาอ์มัด",
+   "letters": [],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 43,
+   "id": "4aa_esezCMw",
+   "title": "ซีรีส์ตัญวีด  EP.3: ข้อผิดพลาดในการออกเสียง",
+   "letters": [],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 44,
+   "id": "m8fcCY-pluo",
+   "title": "ซีรีส์ตัญวีด  EP.2 : ข้อผิดพลาดในการออกเสียงอะลิฟโดย  อาจารย์ ญาบิร อะหมัด",
+   "letters": [
+    "ا"
+   ],
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 45,
+   "id": "SJ4FTxasovc",
+   "title": "14 กันยายน 2569",
+   "letters": [],
+   "ok": false,
+   "guess": false
+  }
+ ],
+ "how": [
+  {
+   "n": 1,
+   "id": "eCVCPdfpd5s",
+   "title": "Articulation Point of the Letter Shin",
+   "letters": [
+    "ش"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 2,
+   "id": "xnUgxeWU_5c",
+   "title": "محرج حرف القاف (Makhraj Huruf Qaf)",
+   "letters": [
+    "ق"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 3,
+   "id": "oXeEclN13d8",
+   "title": "مخرج حرف السين (Makhraj Huruf Sin)",
+   "letters": [
+    "س"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 4,
+   "id": "m7jp-mO_jQQ",
+   "title": "مخرج حرف الزاى (Makhraj Huruf Zai)",
+   "letters": [
+    "ز"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 5,
+   "id": "VJ1ZKHSS1kU",
+   "title": "مخرج حرف الراء المفخمة (Makhraj Huruf Ra Tebal)",
+   "letters": [
+    "ر"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false,
+   "sub": {
+    "th": "ر หนา (تفخيم)",
+    "en": "Heavy ر (tafkhim)"
+   }
+  },
+  {
+   "n": 6,
+   "id": "GUoGlkbSZKc",
+   "title": "مخرج حرف الراء المرققة (Makhraj Huruf Ra Tipis)",
+   "letters": [
+    "ر"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false,
+   "sub": {
+    "th": "ر บาง (ترقيق)",
+    "en": "Light ر (tarqiq)"
+   }
+  },
+  {
+   "n": 7,
+   "id": "cVICFKU2_MI",
+   "title": "مخرج حرف الذال (Makhraj Huruf Dzal)",
+   "letters": [
+    "ذ"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 8,
+   "id": "rSmky5beX3M",
+   "title": "Pronunciation of the Letter Dal",
+   "letters": [
+    "د"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 9,
+   "id": "7TdhwVVu3g4",
+   "title": "Pronunciation of the Letter Kha'",
+   "letters": [
+    "خ"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 10,
+   "id": "wHTthOtJeOA",
+   "title": "مخرج حرف الحاء (Makhraj Huruf Cha')",
+   "letters": [
+    "ح"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 11,
+   "id": "UEM1caXOnU4",
+   "title": "The Articulation Point of the Letter Jeem",
+   "letters": [
+    "ج"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 12,
+   "id": "OIn3STx6sz0",
+   "title": "How to Pronounce the Arabic Letter 'Thaa'",
+   "letters": [
+    "ث"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 13,
+   "id": "Y4iNhS_eFQA",
+   "title": "مخرج حرف التاء (Makhraj Huruf Ta')",
+   "letters": [
+    "ت"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 14,
+   "id": "m1I30FgVjn0",
+   "title": "مخرج حرف الباء (Makhraj Huruf Ba')",
+   "letters": [
+    "ب"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 15,
+   "id": "VPUdoiVKVyU",
+   "title": "Pronunciation of the Letter Mim",
+   "letters": [
+    "م"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 16,
+   "id": "XyO94qdFW-Q",
+   "title": "Articulation of the Letter Saad",
+   "letters": [
+    "ص"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 17,
+   "id": "EdaawcjZeuk",
+   "title": "Articulation Point of the Letter Ya'",
+   "letters": [
+    "ي"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 18,
+   "id": "JYUmCXnQ6Wg",
+   "title": "Articulation Point of the Letter Waw",
+   "letters": [
+    "و"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 19,
+   "id": "pETEby1_bpo",
+   "title": "مخرج حرف الهمزة  (Makhraj Huruf Hamzah)",
+   "letters": [
+    "ء"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 20,
+   "id": "0EL3rRe7_xs",
+   "title": "Pronunciation of the Letter Lam",
+   "letters": [
+    "ل"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 21,
+   "id": "YNr3braWIlM",
+   "title": "مخرج حرف الكاف (Makhraj Huruf Kaf)",
+   "letters": [
+    "ك"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 22,
+   "id": "IwiQP0Yf0zc",
+   "title": "مخرج حرف النون (Makhraj Huruf Nun)",
+   "letters": [
+    "ن"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 23,
+   "id": "dpWBpg3lVKU",
+   "title": "مخرج حرف الفاء (Makhraj Huruf Fa')",
+   "letters": [
+    "ف"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 24,
+   "id": "UJu4aRiaS5k",
+   "title": "Pronunciation of the Letter Ghain",
+   "letters": [
+    "غ"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 25,
+   "id": "578ZNOrQK6Q",
+   "title": "مخرج حرف العين (Makhraj Huruf 'Ain)",
+   "letters": [
+    "ع"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 26,
+   "id": "kU7HFZaGGJM",
+   "title": "مخرج حرف الظاء (Makhraj Huruf Dha')",
+   "letters": [
+    "ظ"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 27,
+   "id": "2ulexWqxdgQ",
+   "title": "Pronunciation of the Letter Taa'",
+   "letters": [
+    "ط"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": true
+  },
+  {
+   "n": 28,
+   "id": "hwzcMYHLdmk",
+   "title": "مخرج حرف الضاد (Makhraj Huruf Dhad)",
+   "letters": [
+    "ض"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 29,
+   "id": "c80_TZ30cNA",
+   "title": "مخرج حرف الهاء (Makhraj Huruf Ha')",
+   "letters": [
+    "ه"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 30,
+   "id": "bzJP-j7qkfw",
+   "title": "Animation of the Pronunciation of the Letter Ha ھ",
+   "letters": [
+    "ه"
+   ],
+   "type": "anim",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 31,
+   "id": "j5QhJkg_Oxs",
+   "title": "Animation of Ghayn Pronunciation غ",
+   "letters": [
+    "غ"
+   ],
+   "type": "anim",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 32,
+   "id": "K_QbaDh5r2Q",
+   "title": "How to Pronounce the Letter Ain ع",
+   "letters": [
+    "ع"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 33,
+   "id": "yEOsSIGbTew",
+   "title": "Pronunciation of the Letter Kha خ",
+   "letters": [
+    "خ"
+   ],
+   "type": "how",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 34,
+   "id": "TbPLGW5VTOA",
+   "title": "Animasi Pelafalan Huruf Ha ح",
+   "letters": [
+    "ح"
+   ],
+   "type": "anim",
+   "ok": false,
+   "guess": false
+  },
+  {
+   "n": 35,
+   "id": "RiYUbOZ-mwQ",
+   "title": "Hamzah Pronunciation Animation ء",
+   "letters": [
+    "ء"
+   ],
+   "type": "anim",
+   "ok": false,
+   "guess": false
+  }
+ ],
+ "strength": {
+  "dad": "strongest",
+  "ta_emphatic": "strongest",
+  "dha": "strongest",
+  "qaf": "strongest",
+  "tha": "weakest",
+  "ha_throat": "weakest",
+  "fa": "weakest",
+  "ha": "weakest",
+  "nun": "weakest",
+  "mim": "weakest"
+ },
+ "srcs": [
+  [
+   "BOOK p.14",
+   "ชื่ออักษร; แยก ا และ ء (29 รายการ)",
+   "Letter names; alif and hamza split (29 items)"
+  ],
+  [
+   "BOOK p.16–17",
+   "ฐานเสียงใหญ่ 2 ประเภท; ลิ้น 18 อักษรใน 7 ฐาน; ริมฝีปาก ف و ب م",
+   "Two major makharij; tongue 18 letters in 7 makharij; lips ف و ب م"
+  ],
+  [
+   "BOOK p.20",
+   "ฐานเสียงริมฝีปากของ ف",
+   "Lip makhraj of ف"
+  ],
+  [
+   "BOOK p.22–32",
+   "คำอธิบายและรายการอักษรของซีฟาต 18 ข้อ",
+   "Definitions and letter lists of the 18 sifat"
+  ],
+  [
+   "BOOK p.33",
+   "ระดับความแรงของเสียง (ที่อ่านแล้ว: แรงที่สุดและอ่อนที่สุด)",
+   "Strength levels (read so far: strongest and weakest)"
+  ],
+  [
+   "BOOK p.34",
+   "ตารางสรุปซีฟาตของทุกอักษร (ตรวจด้วยการซูมแล้ว)",
+   "Sifat summary table for every letter (verified by zoom)"
+  ],
+  [
+   "HOW-TO CLIPS",
+   "คลิปวิธีการออกเสียง 35 คลิป (ภาษาอาหรับ/อังกฤษ/อินโดนีเซีย) จากลิงก์ที่ผู้ใช้ส่งมา",
+   "35 pronunciation clips (Arabic/English/Indonesian) from the links supplied by the user"
+  ],
+  [
+   "PLAYLIST",
+   "ซีรีส์ตัญวีด ช่อง กุรอานในบ้าน (45 วิดีโอ)",
+   "Tajweed series, channel กุรอานในบ้าน (45 videos)"
+  ]
+ ]
+};
+
+const LET=DATA.letters, BY={}, SIF=DATA.sifat, SBY={};
+LET.forEach(l=>{BY[l.id]=l;l.set=new Set(l.sifat)});
+SIF.forEach(s=>{SBY[s.key]=s;s.has=LET.filter(l=>l.set.has(s.key)).map(l=>l.id)});
+
+const REG={
+ throat:{th:"ลำคอ",en:"Throat (halq)",ar:"الْحَلْق"},
+ jawf:{th:"โพรงปากและลำคอ",en:"Oral cavity (jawf)",ar:"الْجَوْف"},
+ tongue:{th:"ลิ้น",en:"Tongue (lisan)",ar:"اللِّسَان"},
+ lips:{th:"ริมฝีปาก",en:"Lips (shafatan)",ar:"الشَّفَتَان"}
+};
+const REGKEYS=["throat","jawf","tongue","lips"];
+
+const UI={
+ th:{title:"มัครอจญ์ของอักษรอาหรับ",src:"แสดงแหล่งอ้างอิง",hSrc:"ซ่อนแหล่งอ้างอิง",dark:"โหมดมืด",light:"โหมดสว่าง",print:"พิมพ์",
+  nav:{home:"อักษร",how:"วิธีการออกเสียง",cmp:"เทียบอักษร",quiz:"ทดสอบ",srcs:"แหล่งอ้างอิง"},
+  search:"ค้นหาอักษร ชื่อ หรือเลข…",all:"ทั้งหมด",none:"ไม่พบอักษรที่ค้นหา ลองเปลี่ยนคำค้นหรือเลือก “ทั้งหมด”",
+  intro:"เลือกอักษรเพื่อดูฐานเสียง (มัครอจญ์) คุณลักษณะเสียง (ซีฟาต) และวิดีโอประกอบ ข้อมูลทุกข้อมีป้ายแหล่งอ้างอิง ส่วนที่ยังไม่ผ่านการตรวจสอบจะแสดงเป็นเส้นประ",
+  count:"ซีฟาต",strong:"แข็ง",weak:"อ่อน",vids:"วิดีโอ",
+  h:{mk:"ฐานเสียง (มัครอจญ์)",sf:"คุณลักษณะการออกเสียง (ซีฟาต)",mx:"ซีฟาตทั้ง 18 (สีเข้ม = อักษรนี้มี)",st:"ความแรงของเสียง",lk:"ซีฟาตที่อักษรนี้ไม่มี",rl:"ฮุกุมตัจญ์วีด ข้อผิดพลาด และคำฝึก",vd:"วิดีโอซีรีส์ตัญวีด (ภาษาไทย)",how:"วิธีการออกเสียง",rel:"อักษรที่ใช้ฐานเสียงกลุ่มเดียวกัน",sr:"แหล่งอ้างอิง"},
+  region:"ฐานเสียงหลัก",group:"กลุ่มย่อย",lipg:"อักษรริมฝีปาก 4 ตัว",opp:"ตรงข้ามกับ",n:"จำนวนอักษรในซีฟาตนี้",mn:"คำรวม",lw:"อ่านอักษรที่ใช้ซีฟาตนี้",
+  order:"อักษรที่",inTable:"ในตารางสรุปซีฟาตของหนังสือ",
+  mkPend:"รายละเอียดจุดออกเสียงของอักษรนี้ยังรอตรวจสอบ: ยังไม่มีหน้าหนังสือหรือแหล่งอ้างอิงที่ยืนยันได้",
+  defPend:"คำอธิบายรอตรวจกับหนังสือ",
+  rulePend:"ยังไม่มีข้อมูล: หนังสือหน้า 9–38 ที่อ่านแล้วไม่มีฮุกุมเฉพาะอักษรนี้ ข้อผิดพลาดที่พบบ่อยและคำฝึกก็รอแหล่งอ้างอิงที่ตรวจสอบได้ ระหว่างนี้ให้ดูวิดีโอด้านล่าง",
+  lvStrongest:"ระดับ أَقْوَى (แรงที่สุด)",lvWeakest:"ระดับ أَضْعَف (อ่อนที่สุด)",
+  lvPend:"ระดับความแรง 5 ระดับ (หน้า 33) ของอักษรนี้ยังไม่ได้ระบุในข้อมูลที่อ่านแล้ว",
+  calc:"นับจากตารางสรุป",
+  play:"เล่นวิดีโอ",yt:"เปิดใน YouTube",len:"ความยาว",multi:"ครอบคลุมหลายอักษร",
+  noVid:"ยังไม่มีวิดีโอของอักษรนี้ในรายการที่จัดไว้",
+  fileNote:"ตอนนี้เปิดไฟล์โดยตรงจากเครื่อง (file://) YouTube จึงไม่ยอมให้ฝังวิดีโอในหน้า (Error 153) ปุ่มเล่นจึงเปิดหน้าต่างเล็กข้างหน้านี้แทน หากต้องการให้วิดีโอเล่นในหน้านี้จริง ๆ ให้ดับเบิลคลิก start_makharij.bat (หรือรัน python serve.py) ในโฟลเดอร์เดียวกับไฟล์ แล้วอ่านในหน้าที่เปิดขึ้น หรือวางไฟล์บนเว็บ เช่น GitHub Pages",pop:"เล่นในหน้าต่างเล็ก",anim:"แอนิเมชัน",
+  webNote:"ถ้าวิดีโอไม่เล่นในหน้านี้ ให้ใช้ปุ่มเปิดใน YouTube",
+  idPend:"ID ยังไม่ยืนยัน",guess:"จัดเข้าอักษรตามชื่อ ยังไม่ยืนยัน",
+  prev:"ก่อนหน้า",next:"ถัดไป",
+  cmp:{title:"เทียบสองอักษร",a:"อักษร A",b:"อักษร B",row:"รายการ",region:"ฐานเสียง",grp:"กลุ่มย่อย",cnt:"จำนวนซีฟาต",same:"ซีฟาตที่เหมือนกัน",diff:"ซีฟาตที่ต่างกัน (แถวที่เน้น)",hint:"เลือกอักษรสองตัวเพื่อเทียบ แถวที่เน้นสีคือซีฟาตที่ต่างกัน"},
+  quiz:{title:"ทดสอบความรู้",start:"เริ่มใหม่",q:"ข้อ",of:"จาก",score:"คะแนน",next:"ข้อถัดไป",done:"จบแล้ว",right:"ถูกต้อง",wrong:"ยังไม่ถูก",
+   mk:l=>`อักษรนี้ใช้ฐานเสียงหลักใด? ${l}`,has:(l,s)=>`อักษร ${l} มีซีฟาต ${s} ใช่หรือไม่?`,which:s=>`อักษรใดมีซีฟาต ${s}?`,yes:"ใช่",no:"ไม่ใช่",
+   src:"คำถามสร้างจากตารางสรุปซีฟาต (หนังสือ หน้า 34) และหน้า 16–17"},
+  how2:{title:"วิธีการออกเสียง",intro:"คลิปสอนวิธีออกเสียงและจุดออกเสียงของแต่ละอักษร เรียงตามฐานเสียง ตัดคลิปที่ไม่เกี่ยวข้องออกแล้ว (เช่น การอ่านอัลกุรอานทั้งเล่ม)",lang:"คลิปส่วนนี้เป็นภาษาอาหรับ อังกฤษ หรืออินโดนีเซีย ไม่ใช่ภาษาไทย และไม่ใช่ส่วนหนึ่งของหนังสือ จึงยังไม่ถือเป็นแหล่งยืนยันข้อเท็จจริงของหน้าอักษร",none:"ยังไม่มีคลิปของอักษรนี้",total:"คลิปทั้งหมด"},
+  S:{h:"แหล่งอ้างอิงที่ใช้",other:"วิดีโอในซีรีส์ที่ยังไม่จัดเข้าอักษร",otherN:"ชื่อวิดีโอเหล่านี้เป็นวันที่หรือหมายเลขตอน จึงไม่ทราบว่าเป็นอักษรใด ยังไม่เชื่อมกับหน้าอักษร",
+   notes:"หมายเหตุและข้อตกลง",
+   n1:"ชุดอักษร: 28 อักษร แยก ء (ฮัมซะฮ์) และ ا (อะลิฟ) เป็น 29 รายการตามตารางหน้า 34 ของหนังสือ ส่วน لا ไม่ได้แยก",
+   n2:"ฐานเสียงของอักษรลำคอ (ء ه ع ح غ خ) และอะลิฟ (โพรงปาก) ได้จากการตัดออก: ลิ้น 18 + ริมฝีปาก 4 ตามหน้า 16–17 ที่เหลือคือลำคอ 6 ตัวและอะลิฟ จึงติดป้ายว่าอนุมาน",
+   n3:"ฐานเสียงย่อยของลำคอ (ลึก กลาง ปลาย) และจุดออกเสียงละเอียดของอักษรอื่นนอกจาก ف ยังไม่มีในข้อมูลที่อ่านแล้ว จะเพิ่มเมื่อมีหน้าหนังสือหรือแหล่งอ้างอิงที่ตรวจสอบได้",
+   n4:"คำอธิบายซีฟาตที่ติดป้ายเส้นประเป็นคำอธิบายสั้นรอตรวจกับหนังสือ ส่วนหมายเลขหน้าคือหน้าที่รายการอักษรของซีฟาตนั้นอยู่",
+   n5:"วิดีโอ: มีเพียง 3 รายการที่ตรวจ ID กับชื่อวิดีโอแล้ว (و ب ف) ที่เหลือจับคู่ตามลำดับรายการ จึงมีป้าย ID ยังไม่ยืนยัน",
+   n6:"วิดีโอที่ชื่อ “ฮาอ์” (ลำดับ 39) จัดไว้ที่ ه ตามชื่อ ยังไม่ยืนยัน",
+   n7:"ฟอนต์: ใช้ Amiri และ Noto Sans Thai จาก Google Fonts เมื่อออนไลน์ ถ้าออฟไลน์จะใช้ฟอนต์ของเครื่องแทน",
+   n8:"คลิปวิธีการออกเสียง: ผู้ใช้ส่งลิงก์ 36 รายการพร้อมรายการชื่อ 36 ชื่อ จับคู่ตามลำดับ ยังตรวจ ID กับชื่อจริงไม่ได้ (ทุกคลิปจึงมีป้าย ID ยังไม่ยืนยัน) คัดออก 1 คลิป: ลำดับ 36 (อ่านอัลกุรอานทั้งเล่ม) คัดโดยดูจากชื่อคลิปเท่านั้น ยังไม่ได้ดูเนื้อหา",
+   n9:"คลิปลำดับ 27 ชื่อ “Taa'” ไม่ระบุว่า ت หรือ ط จัดไว้ที่ ط ตามลำดับในรายการ ยังไม่ยืนยัน และอักษร ا ยังไม่มีคลิปวิธีการออกเสียง"},
+  ft:"ข้อมูลจากหนังสือ ตัจญ์วีด (ชมรมอัลกุรอาน) และวิดีโอซีรีส์ตัญวีด โดยอาจารย์ ญาบิร อะหมัด (กุรอานในบ้าน)"},
+ en:{title:"Makharij of Arabic Letters",src:"Show sources",hSrc:"Hide sources",dark:"Dark mode",light:"Light mode",print:"Print",
+  nav:{home:"Letters",how:"How to pronounce",cmp:"Compare",quiz:"Quiz",srcs:"Sources"},
+  search:"Search a letter, name or number…",all:"All",none:"No letter matches. Change the search or choose “All”.",
+  intro:"Choose a letter to see its articulation point (makhraj), its attributes (sifat) and its videos. Every fact carries a source tag; anything not yet verified is shown with a dashed outline.",
+  count:"sifat",strong:"strong",weak:"weak",vids:"videos",
+  h:{mk:"Makhraj (articulation point)",sf:"Sifat (attributes)",mx:"All 18 sifat (filled = this letter has it)",st:"Strength of the sound",lk:"Sifat this letter does not have",rl:"Tajweed rules, common mistakes and practice",vd:"Tajweed series videos (Thai)",how:"How to pronounce",rel:"Letters sharing this makhraj group",sr:"Sources"},
+  region:"Main region",group:"Sub-group",lipg:"The 4 lip letters",opp:"Opposite",n:"Letters with this sifat",mn:"Mnemonic",lw:"Letters with this sifat",
+  order:"No.",inTable:"in the book's sifat summary table",
+  mkPend:"The detailed articulation point of this letter is pending: no book page or verifiable source yet.",
+  defPend:"Definition pending check against the book",
+  rulePend:"Pending: the book pages read so far (9–38) have no rules specific to this letter. Common mistakes and practice words are also waiting for a verifiable source. Use the videos below meanwhile.",
+  lvStrongest:"Level أَقْوَى (strongest)",lvWeakest:"Level أَضْعَف (weakest)",
+  lvPend:"This letter's place among the 5 strength levels (p.33) is not in the data read so far.",
+  calc:"counted from the summary table",
+  play:"Play video",yt:"Open on YouTube",len:"Length",multi:"Covers several letters",
+  noVid:"No video is assigned to this letter yet.",
+  fileNote:"The file is opened straight from your computer (file://), so YouTube refuses to embed videos (Error 153). The play button opens a small window beside this page instead. To play inside the page, double-click start_makharij.bat (or run python serve.py) in the same folder and read in the page that opens, or host the file (e.g. GitHub Pages).",pop:"Play in small window",anim:"Animation",
+  webNote:"If a video does not play here, use Open on YouTube.",
+  idPend:"ID not verified",guess:"Assigned by title, not verified",
+  prev:"Previous",next:"Next",
+  cmp:{title:"Compare two letters",a:"Letter A",b:"Letter B",row:"Item",region:"Makhraj region",grp:"Sub-group",cnt:"Number of sifat",same:"Shared sifat",diff:"Different sifat (highlighted rows)",hint:"Pick two letters. Highlighted rows are sifat that differ."},
+  quiz:{title:"Quiz",start:"Restart",q:"Question",of:"of",score:"Score",next:"Next question",done:"Finished",right:"Correct",wrong:"Not quite",
+   mk:l=>`Which main region is this letter from? ${l}`,has:(l,s)=>`Does the letter ${l} have the sifat ${s}?`,which:s=>`Which letter has the sifat ${s}?`,yes:"Yes",no:"No",
+   src:"Questions are built from the sifat summary table (book p.34) and pp.16–17."},
+  how2:{title:"How to pronounce",intro:"Clips showing how each letter is produced, grouped by makhraj. Irrelevant clips were removed (e.g. a full Quran recitation).",lang:"These clips are in Arabic, English or Indonesian, not Thai, and are not part of the book, so they are not treated as a verified source for the letter pages.",none:"No clip for this letter yet",total:"Clips"},
+  S:{h:"Sources used",other:"Series videos not yet assigned to a letter",otherN:"These video titles are dates or episode numbers, so the letter is unknown. They are not linked to any letter page.",
+   notes:"Notes and decisions",
+   n1:"Letter set: 28 letters, with ء (hamza) and ا (alif) separate, giving 29 items as in the book's table on p.34. لا is not split out.",
+   n2:"Makhraj of the throat letters (ء ه ع ح غ خ) and alif (oral cavity) is inferred by elimination: tongue 18 + lips 4 per pp.16–17 leaves 6 throat letters and alif. They are tagged inferred.",
+   n3:"The throat sub-regions (deep, middle, upper) and the detailed articulation point of every letter except ف are not in the data read so far. They will be added once a book page or verifiable source is supplied.",
+   n4:"Sifat descriptions with a dashed tag are short glosses pending check against the book. Page numbers are where that sifat's letter list appears.",
+   n5:"Videos: only 3 have their ID checked against the video title (و ب ف). The rest were matched by list order, so they carry an ID not verified tag.",
+   n6:"The video titled “ฮาอ์” (no. 39) is assigned to ه by its title, not verified.",
+   n7:"Fonts: Amiri and Noto Sans Thai from Google Fonts when online; system fonts are used offline.",
+   n8:"How-to clips: the user supplied 36 links and 36 titles, matched by list order. The IDs could not be checked against the real titles, so every clip carries an ID not verified tag. One clip was dropped: no. 36 (a full Quran recitation). Selection was made from titles only; the content was not watched.",
+   n9:"Clip no. 27 is titled “Taa'” without saying ت or ط; it is placed under ط by list position, unconfirmed. Alif has no how-to clip yet."},
+  ft:"Data from the book ตัจญ์วีด (ชมรมอัลกุรอาน) and the Tajweed series videos by อาจารย์ ญาบิร อะหมัด (กุรอานในบ้าน)"}
+};
+
+let lang="th", showSrc=true, theme="light", q="", regF="all";
+const IS_FILE=location.protocol==="file:";
+try{lang=localStorage.getItem("mk-lang")||"th"}catch(e){}
+try{theme=localStorage.getItem("mk-theme")||""}catch(e){}
+if(!theme){theme=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"}
+if(lang!=="th"&&lang!=="en")lang="th";
+const L=()=>UI[lang];
+const T=o=>o&&o[lang]!==undefined?o[lang]:"";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tag=(s,p)=>`<span class="tag${p?" pend":""}">${esc(s)}</span>`;
+const strip=s=>String(s).replace(/[\u064B-\u0652\u0670\u0640]/g,"");
+const chip=(id,cur)=>`<a class="ar chip${id===cur?" me":""}" href="#/l/${id}" lang="ar" title="${esc(BY[id].name)}">${BY[id].ar}</a>`;
+const regionOf=l=>REG[l.region];
+
+/* ---------- mouth diagram (fa only) ---------- */
+function mouth(){const t=lang==="th";return `<svg viewBox="0 0 220 150" role="img" aria-label="${t?"ปลายฟันบนแตะริมฝีปากล่าง":"Upper teeth touch the lower lip"}">
+<path d="M20 20 H200 V60 Q200 75 185 75 H60 Q30 75 20 60Z" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="150" y="60" width="28" height="30" rx="4" fill="var(--hl)" stroke="currentColor" stroke-width="2"/>
+<path d="M120 105 Q160 90 200 100 Q205 125 160 128 Q125 128 120 105Z" fill="var(--accent)" opacity=".85"/>
+<path d="M156 90 V98" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="10" y="142" font-size="11" fill="currentColor">${t?"ฟันบน ↑ / ริมฝีปากล่าง":"upper teeth ↑ / lower lip"}</text></svg>`}
+
+/* ---------- videos ---------- */
+function vidsFor(l){
+ return DATA.videos.filter(v=>v.letters.indexOf(l.ar)>=0).sort((a,b)=>a.letters.length-b.letters.length||a.n-b.n);
+}
+function vid(v,showLet){
+ const u=`https://www.youtube.com/watch?v=${v.id}`, x=L();
+ const thumb=`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+ const img=`<img src="${thumb}" alt="" loading="lazy" onerror="this.style.display='none'">`;
+ const frame=IS_FILE
+  ?`<div class="frame">${img}<button class="go" data-act="pop" data-id="${v.id}">▶ ${x.pop}</button></div>`
+  :`<div class="frame" id="f-${v.id}">${img}<button class="go" data-act="play" data-id="${v.id}">▶ ${x.play}</button></div>`;
+ const multi=v.letters.length>1?`${x.multi}: <span class="ar" lang="ar">${v.letters.join(" ")}</span> · `:"";
+ const kind=v.type==="anim"?`<span class="fact">${x.anim}</span> `:"";
+ const sub=v.sub?`<span class="fact">${esc(T(v.sub))}</span> `:"";
+ const lt=showLet?`<span class="ar fact" lang="ar" style="font-size:1.3rem">${v.letters.join(" ")}</span> `:"";
+ return `<div class="v">${frame}<h3 dir="auto">${esc(v.title)}</h3>
+ <p>${lt}${kind}${sub}${multi}${v.ep?esc(v.ep)+" · ":""}${v.len?x.len+" "+esc(v.len)+" · ":""}<a class="lnk" href="${u}" target="_blank" rel="noopener">${x.yt}</a>
+ ${v.ok?"":tag(x.idPend,1)}${v.guess?tag(x.guess,1):""}</p></div>`;
+}
+function howFor(l){
+ return DATA.how.filter(v=>v.letters.indexOf(l.ar)>=0).sort((a,b)=>(a.type==="anim")-(b.type==="anim")||a.n-b.n);
+}
+
+/* ---------- sifat card ---------- */
+function sifCard(s,l){
+ const x=L();
+ const defTxt=T(s.def), pendTag=s.def.book?tag(s.page):tag(x.defPend,1);
+ const letters=s.has.map(id=>chip(id,l?l.id:"")).join("");
+ return `<div class="s"><div class="h"><span class="ar n" lang="ar">${s.ar}</span><b>${esc(T(s.gloss))}</b>${tag(s.page)}</div>
+ <div class="m">${esc(defTxt)} ${s.def.book?"":tag(x.defPend,1)}</div>
+ <div class="m">${x.opp}: <span class="ar" lang="ar">${s.opp}</span> · ${x.n}: ${s.has.length}</div>
+ <div class="chips" aria-label="${x.lw}">${letters}</div>
+ ${s.mn?`<div class="m">${x.mn}: <span class="ar mn" lang="ar">${s.mn}</span></div>`:""}</div>`;
+}
+
+/* ---------- pages ---------- */
+function homePage(){
+ const x=L();
+ return `<h1>${x.title}</h1><p class="muted">${x.intro}</p>
+ <div class="tools"><input type="search" id="q" value="${esc(q)}" placeholder="${esc(x.search)}" aria-label="${esc(x.search)}" autocomplete="off">
+ <select id="rf" aria-label="${esc(x.region)}"><option value="all">${x.all}</option>${REGKEYS.map(k=>`<option value="${k}"${regF===k?" selected":""}>${T(REG[k])}</option>`).join("")}</select></div>
+ <div class="grid" id="grid">${gridHtml()}</div>
+ <footer>${x.ft}</footer>`;
+}
+function gridHtml(){
+ const x=L(), s=strip(q.trim().toLowerCase());
+ const list=LET.filter(l=>(regF==="all"||l.region===regF)&&(!s||[l.ar,l.id,strip(l.name),l.th,String(l.order),l.group?strip(l.group.name):""].some(f=>strip(String(f).toLowerCase()).indexOf(s)>=0)));
+ if(!list.length)return `<p class="muted">${x.none}</p>`;
+ return list.map(l=>{const nv=vidsFor(l).length;
+  return `<a class="tile" href="#/l/${l.id}"><span class="ar g" lang="ar">${l.ar}</span><span class="n ar" lang="ar">${l.name}</span><span class="r">${l.th?esc(l.th)+" · ":""}${T(regionOf(l))}</span><span class="r">${l.sifat.length} ${x.count}${nv?" · ▶"+nv:""}</span></a>`}).join("");
+}
+
+function letterPage(l){
+ const x=L(), i=LET.indexOf(l), reg=regionOf(l);
+ const sc=l.sifat.filter(k=>SBY[k].grp==="strong").length, wc=l.sifat.length-sc;
+ const lv=DATA.strength[l.id];
+ const lacks=SIF.filter(s=>!l.set.has(s.key));
+ const related=(l.groupLetters||[]).filter(id=>id!==l.id);
+ let mk=`<p><b>${x.region}:</b> ${T(reg)} <span class="ar" lang="ar">(${reg.ar})</span> ${tag(l.regSrc,l.regInferred)}</p>`;
+ if(l.group&&l.region==="tongue")mk+=`<p><b>${x.group}:</b> <span class="ar" lang="ar" style="font-size:1.3rem">${l.group.name}</span> ${tag("BOOK p.17")}</p>`;
+ if(l.groupLetters)mk+=`<div class="chips" aria-label="${l.region==="lips"?x.lipg:x.group}">${l.groupLetters.map(id=>chip(id,l.id)).join("")}</div>`;
+ mk+=l.detail?`<p>${esc(T(l.detail))} ${tag(l.detail.src)}</p>`:`<div class="pending">${x.mkPend} ${tag("PENDING",1)}</div>`;
+ return `
+ <div class="hero"><p class="glyph ar" lang="ar">${l.ar}</p>
+  <div><h1><span class="ar" lang="ar">${l.name}</span>${l.th?" · "+esc(l.th):""}</h1>
+   <p class="muted">${x.order} ${l.order} ${x.inTable} ${tag("BOOK p.34")}</p>
+   <div class="facts"><span class="fact">${T(reg)}</span><span class="fact">${l.sifat.length} ${x.count}</span><span class="fact">${sc} ${x.strong} / ${wc} ${x.weak}</span></div></div></div>
+
+ <section><h2>${x.h.mk}</h2><div class="cols${l.id==="fa"?"":" one"}"><div>${mk}</div>${l.id==="fa"?`<div>${mouth()}</div>`:""}</div></section>
+
+ <section><h2>${x.h.sf}</h2><div class="sifat">${l.sifat.map(k=>sifCard(SBY[k],l)).join("")}</div></section>
+
+ <section><h2>${x.h.mx}</h2><div class="matrix">${SIF.map(s=>`<span class="mx ar${l.set.has(s.key)?" on":""}" lang="ar">${s.ar}</span>`).join("")}</div></section>
+
+ <section><h2>${x.h.st}</h2>
+  <p>${sc} ${x.strong} / ${wc} ${x.weak} ${tag("BOOK p.32, p.34 · "+x.calc)}</p>
+  ${lv?`<p>${lv==="strongest"?x.lvStrongest:x.lvWeakest} ${tag("BOOK p.33")}</p>`:`<p class="muted">${x.lvPend} ${tag("PENDING",1)}</p>`}</section>
+
+ <section><h2>${x.h.lk}</h2><p class="ar lacks" lang="ar">${lacks.map(s=>s.ar).join(" · ")}</p>${tag("BOOK p.34")}</section>
+
+ ${related.length?`<section><h2>${x.h.rel}</h2><div class="chips">${related.map(id=>chip(id,l.id)).join("")}</div><p>${related.map(id=>`<a class="lnk" href="#/compare/${l.id}/${id}"><span class="ar" lang="ar">${l.ar} / ${BY[id].ar}</span></a>`).join(" ")}</p></section>`:""}
+
+ <section><h2>${x.h.rl}</h2><div class="pending">${x.rulePend} ${tag("PENDING",1)}</div></section>
+
+ <section><h2>${x.h.how}</h2>${(()=>{const vs=howFor(l);return vs.length?`<div class="vids">${vs.map(v=>vid(v,false)).join("")}</div><p class="m">${x.how2.lang}</p>`:`<p class="muted">${x.how2.none}</p>`})()}</section>
+
+ <section><h2>${x.h.vd}</h2>${(()=>{const vs=vidsFor(l);return vs.length?`<div class="vids">${vs.map(v=>vid(v,false)).join("")}</div>`:`<p class="muted">${x.noVid}</p>`})()}
+  <div class="note">${IS_FILE?x.fileNote:x.webNote}</div></section>
+
+ <div class="pn">${i>0?`<a class="lnk" href="#/l/${LET[i-1].id}">← <span class="ar" lang="ar">${LET[i-1].ar}</span> ${x.prev}</a>`:"<span></span>"}
+  ${i<LET.length-1?`<a class="lnk" href="#/l/${LET[i+1].id}">${x.next} <span class="ar" lang="ar">${LET[i+1].ar}</span> →</a>`:"<span></span>"}</div>
+ <footer>${x.ft}</footer>`;
+}
+
+function comparePage(a,b){
+ const x=L(), c=x.cmp;
+ const A=BY[a]||BY.ba, B=BY[b]||BY.fa;
+ const opt=cur=>LET.map(l=>`<option value="${l.id}"${l.id===cur?" selected":""}>${l.ar}  ${strip(l.name)}</option>`).join("");
+ const rows=SIF.map(s=>{const ha=A.set.has(s.key),hb=B.set.has(s.key);
+  return `<tr class="${ha!==hb?"diff":""}"><td><span class="ar" lang="ar">${s.ar}</span> <span class="muted">${esc(T(s.gloss))}</span></td><td class="${ha?"yes":"no"}">${ha?"✓":"—"}</td><td class="${hb?"yes":"no"}">${hb?"✓":"—"}</td></tr>`}).join("");
+ const same=SIF.filter(s=>A.set.has(s.key)&&B.set.has(s.key)).map(s=>s.ar), dif=SIF.filter(s=>A.set.has(s.key)!==B.set.has(s.key)).length;
+ const gname=l=>l.group?l.group.name:"—";
+ return `<h1>${c.title}</h1><p class="muted">${c.hint}</p>
+ <div class="tools"><label>${c.a} <select id="ca">${opt(A.id)}</select></label><label>${c.b} <select id="cb">${opt(B.id)}</select></label></div>
+ <div class="tblw"><table><thead><tr><th>${c.row}</th><th><a href="#/l/${A.id}" class="ar" style="font-size:2rem;text-decoration:none">${A.ar}</a></th><th><a href="#/l/${B.id}" class="ar" style="font-size:2rem;text-decoration:none">${B.ar}</a></th></tr></thead><tbody>
+ <tr><td>${c.region}</td><td>${T(regionOf(A))}</td><td>${T(regionOf(B))}</td></tr>
+ <tr><td>${c.grp}</td><td class="ar" lang="ar">${gname(A)}</td><td class="ar" lang="ar">${gname(B)}</td></tr>
+ <tr><td>${c.cnt}</td><td>${A.sifat.length}</td><td>${B.sifat.length}</td></tr>${rows}</tbody></table></div>
+ <p>${c.same}: <span class="ar" lang="ar">${same.join(" · ")||"—"}</span> · ${c.diff}: ${dif} ${tag("BOOK p.34")}</p>`;
+}
+
+/* ---------- quiz ---------- */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let quiz=null;
+function makeQuiz(){
+ const qs=[];
+ for(let n=0;n<10;n++){
+  const t=n%3, l=pick(LET);
+  if(t===0){qs.push({t:"mk",l:l.id,opts:REGKEYS,ans:l.region})}
+  else if(t===1){const s=pick(SIF), has=Math.random()<.5;
+   const cand=LET.filter(z=>z.set.has(s.key)===has);const L2=pick(cand);
+   qs.push({t:"has",l:L2.id,s:s.key,opts:["yes","no"],ans:has?"yes":"no"})}
+  else{const s=pick(SIF.filter(z=>z.has.length<LET.length&&z.has.length>0));
+   const good=BY[pick(s.has)], bad=shuffle(LET.filter(z=>!z.set.has(s.key))).slice(0,3);
+   qs.push({t:"which",s:s.key,opts:shuffle([good].concat(bad)).map(z=>z.id),ans:good.id})}
+ }
+ quiz={qs,i:0,score:0,pick:null};
+}
+function quizPage(){
+ const x=L(), Q=x.quiz;
+ if(!quiz)makeQuiz();
+ if(quiz.i>=quiz.qs.length)return `<h1>${Q.title}</h1><div class="q"><h2>${Q.done}</h2><p class="big">${quiz.score} / ${quiz.qs.length}</p><button data-act="restart">${Q.start}</button></div><p class="m">${Q.src}</p>`;
+ const q0=quiz.qs[quiz.i];
+ let head="",opts="";
+ if(q0.t==="mk"){head=`${Q.mk("")}<div class="ar big" lang="ar">${BY[q0.l].ar}</div>`;opts=q0.opts.map(k=>[k,T(REG[k])])}
+ else if(q0.t==="has"){head=`${Q.has(`<span class="ar" lang="ar" style="font-size:1.8rem">${BY[q0.l].ar}</span>`,`<span class="ar" lang="ar" style="font-size:1.4rem">${SBY[q0.s].ar}</span>`)}`;opts=[["yes",Q.yes],["no",Q.no]]}
+ else{head=Q.which(`<span class="ar" lang="ar" style="font-size:1.4rem">${SBY[q0.s].ar}</span>`);opts=q0.opts.map(id=>[id,`<span class="ar" lang="ar" style="font-size:1.8rem">${BY[id].ar}</span> ${esc(strip(BY[id].name))}`])}
+ const done=quiz.pick!==null;
+ const btns=opts.map(o=>`<button data-act="ans" data-v="${o[0]}"${done?" disabled":""} class="${done?(o[0]===q0.ans?"right":(o[0]===quiz.pick?"wrong":"")):""}">${o[1]}</button>`).join("");
+ let fb="";
+ if(done){const ok=quiz.pick===q0.ans;
+  const subj=q0.t==="which"?BY[q0.ans]:BY[q0.l];
+  fb=`<p><b>${ok?Q.right:Q.wrong}</b> · <span class="ar" lang="ar">${subj.ar}</span>: <span class="ar" lang="ar">${subj.sifat.map(k=>SBY[k].ar).join(" · ")}</span> ${tag("BOOK p.34")}</p><button data-act="nextq">${Q.next}</button>`}
+ return `<h1>${Q.title}</h1><div class="q"><p class="m">${Q.q} ${quiz.i+1} ${Q.of} ${quiz.qs.length} · ${Q.score} ${quiz.score}</p><p>${head}</p><div class="opts">${btns}</div>${fb}</div><p class="m">${Q.src}</p>`;
+}
+
+function howPage(){
+ const x=L(), H=x.how2;
+ const secs=["throat","tongue","lips"].map(k=>{
+  const cards=[];
+  LET.filter(l=>l.region===k).forEach(l=>howFor(l).forEach(v=>cards.push(vid(v,true))));
+  return `<section><h2>${T(REG[k])} <span class="ar" lang="ar">(${REG[k].ar})</span></h2>${cards.length?`<div class="vids">${cards.join("")}</div>`:`<p class="muted">${H.none}</p>`}</section>`}).join("");
+ return `<h1>${H.title}</h1><p class="muted">${H.intro}</p><p class="m">${H.total}: ${DATA.how.length} · ${H.lang}</p>
+ <div class="note">${IS_FILE?x.fileNote:x.webNote}</div>${secs}
+ <p class="m"><span class="ar" lang="ar">${BY.alif.ar}</span> — ${H.none}</p>`;
+}
+
+function sourcesPage(){
+ const x=L(), S=x.S;
+ const other=DATA.videos.filter(v=>!v.letters.length);
+ return `<h1>${S.h}</h1><ul class="src">${DATA.srcs.map(s=>`<li><b>${s[0]}</b>: ${esc(lang==="th"?s[1]:s[2])}</li>`).join("")}</ul>
+ <h2>${S.notes}</h2><ul class="src">${[1,2,3,4,5,6,7,8,9].map(n=>`<li>${S["n"+n]}</li>`).join("")}</ul>
+ <h2>${S.other}</h2><p class="m">${S.otherN}</p>
+ <div class="vids">${other.map(v=>`<div class="v"><h3>${esc(v.title)}</h3><p>#${v.n} · <a class="lnk" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${x.yt}</a> ${tag(x.idPend,1)}</p></div>`).join("")}</div>
+ <footer>${x.ft}</footer>`;
+}
+
+/* ---------- router / render ---------- */
+function parse(){const h=location.hash.replace(/^#\/?/,"").split("/");return h}
+function render(scroll){
+ const x=L(), h=parse(), r=h[0]||"home";
+ document.documentElement.lang=lang;
+ document.documentElement.dataset.theme=theme;
+ document.title=x.title+" · Makharij";
+ document.getElementById("t-title").textContent=x.title;
+ document.getElementById("b-th").setAttribute("aria-pressed",lang==="th");
+ document.getElementById("b-en").setAttribute("aria-pressed",lang==="en");
+ const bs=document.getElementById("b-src");bs.textContent=showSrc?x.hSrc:x.src;bs.setAttribute("aria-pressed",showSrc);
+ document.getElementById("b-theme").textContent=theme==="dark"?x.light:x.dark;
+ document.getElementById("b-print").textContent=x.print;
+ document.body.classList.toggle("nosrc",!showSrc);
+ const cur=r==="l"?"home":r==="home"?"home":r;
+ document.getElementById("nav").innerHTML=[["home","#/",x.nav.home],["how","#/how",x.nav.how],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["sources","#/sources",x.nav.srcs]].map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
+ let html;
+ if(r==="l"&&BY[h[1]])html=letterPage(BY[h[1]]);
+ else if(r==="compare")html=comparePage(h[1],h[2]);
+ else if(r==="quiz")html=quizPage();
+ else if(r==="sources")html=sourcesPage();
+ else if(r==="how")html=howPage();
+ else html=homePage();
+ document.getElementById("app").innerHTML=html;
+ if(scroll)window.scrollTo(0,0);
+}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||!b.dataset.act)return;
+ const a=b.dataset.act;
+ if(a==="th"||a==="en"){lang=a;try{localStorage.setItem("mk-lang",lang)}catch(x){}render(false)}
+ else if(a==="src"){showSrc=!showSrc;render(false)}
+ else if(a==="theme"){theme=theme==="dark"?"light":"dark";try{localStorage.setItem("mk-theme",theme)}catch(x){}render(false)}
+ else if(a==="print"){window.print()}
+ else if(a==="pop"){const u="https://www.youtube.com/watch?v="+b.dataset.id;const w=window.open(u,"mkvideo","width=960,height=600");if(!w)window.open(u,"_blank")}
+ else if(a==="play"){const f=document.getElementById("f-"+b.dataset.id);
+  f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?rel=0&playsinline=1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`}
+ else if(a==="ans"){const q0=quiz.qs[quiz.i];if(quiz.pick===null){quiz.pick=b.dataset.v;if(quiz.pick===q0.ans)quiz.score++;render(false)}}
+ else if(a==="nextq"){quiz.i++;quiz.pick=null;render(false)}
+ else if(a==="restart"){makeQuiz();render(false)}
+});
+document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}});
+document.addEventListener("change",e=>{
+ if(e.target.id==="rf"){regF=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}
+ else if(e.target.id==="ca"||e.target.id==="cb"){location.hash=`#/compare/${document.getElementById("ca").value}/${document.getElementById("cb").value}`}
+});
+window.addEventListener("hashchange",()=>render(true));
+render(false);
+</script>
+</body>
+</html>
