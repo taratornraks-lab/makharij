@@ -2004,12 +2004,16 @@ function quizPage(){
 }
 
 function howPage(){
- const x=L(), H=x.how2;
+ const H=L().how2, seen=new Set();
+ const take=a=>a.filter(v=>!seen.has(v.id)&&seen.add(v.id));
+ const grid=a=>`<div class="vids">${a.map(v=>vid(v,v.letters.length>0)).join("")}</div>`;
  const secs=REGKEYS.map(k=>{
   const cards=[];
-  LET.filter(l=>l.region===k).forEach(l=>howFor(l).forEach(v=>cards.push(vid(v,true))));
-  return `<section><h2>${T(REG[k])} <span class="ar" lang="ar">(${REG[k].ar})</span></h2>${cards.length?`<div class="vids">${cards.join("")}</div>`:`<p class="muted">${H.none}</p>`}</section>`}).join("");
- return `<h1>${H.title}</h1><p class="muted">${H.intro}</p><p class="m">${H.total}: ${DATA.how.length}</p>${secs}`;
+  LET.filter(l=>l.region===k).forEach(l=>cards.push(...take(howFor(l).concat(vidsFor(l)))));
+  return cards.length?`<section><h2>${T(REG[k])} <span class="ar" lang="ar">(${REG[k].ar})</span></h2>${grid(cards)}</section>`:""}).join("");
+ const rest=take(DATA.videos);
+ return `<h1>${H.title}</h1><p class="muted">${H.intro}</p><p class="m">${H.total}: ${seen.size}</p>${secs}
+ <section><h2>${lang==="th"?"วิดีโอซีรีส์ตัญวีดอื่น ๆ":"Other Tajweed series videos"}</h2>${grid(rest)}</section>`;
 }
 
 function sourcesPage(){
