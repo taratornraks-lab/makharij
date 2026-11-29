@@ -1280,6 +1280,14 @@ const DATA = {
    "letters": [
     "ه"
    ]
+  },
+  {
+   "n": 30,
+   "id": "kDQLVwIOvqE",
+   "title": "How to Pronounce Alif (ا) Correctly",
+   "letters": [
+    "ا"
+   ]
   }
  ],
  "strength": {
@@ -1636,7 +1644,7 @@ function quizPage(){
 
 function howPage(){
  const x=L(), H=x.how2;
- const secs=["throat","tongue","lips"].map(k=>{
+ const secs=REGKEYS.map(k=>{
   const cards=[];
   LET.filter(l=>l.region===k).forEach(l=>howFor(l).forEach(v=>cards.push(vid(v,true))));
   return `<section><h2>${T(REG[k])} <span class="ar" lang="ar">(${REG[k].ar})</span></h2>${cards.length?`<div class="vids">${cards.join("")}</div>`:`<p class="muted">${H.none}</p>`}</section>`}).join("");
