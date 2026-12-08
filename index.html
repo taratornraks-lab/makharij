@@ -433,8 +433,8 @@ button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
 .mpt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
 .mpt b{font-size:.9rem}.mpt .m{font-size:.8rem;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sfp .mp{border-radius:12px}
-.sfp summary .hp{font-size:.8rem;opacity:.7}
 .sfp summary{grid-template-columns:6.2rem 1fr auto auto}
+.mp.mpflash{box-shadow:0 0 0 3px var(--accent);transition:box-shadow .3s}
 .sfp .sfgo{margin:.2rem 0;font-size:.9rem;background:var(--hl);border-color:var(--accent);color:var(--accent)}
 .sfp p.how{color:var(--ink);background:var(--hl);border-radius:8px;padding:.4rem .6rem}
 /* calmer teacher box */
@@ -2522,7 +2522,7 @@ function sifPanel(l){
  const btn=(k,n)=>`<button data-sfl="${k}" aria-pressed="${g===k}">${n}</button>`;
  return `<aside class="sfp" lang="${g}"><div class="sfh"><b>${th?"ซีฟาตของอักษร":"Sifat of"} <span class="ar" lang="ar">${l.ar}</span></b>
  <span class="sft">${btn("th","ไทย")}${btn("en","English")}</span></div>
- ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span>${bestClip("sifa:"+SIFID[k])?'<span class="hp" title="audio">🎧</span>':""}</summary><p>${esc(s.def[g])}</p>${SX[k]?`<p class="how">${esc(SX[k].how)}</p>`:""}<p><a class="${bestClip("sifa:"+SIFID[k])?"lnk sfgo":"m"}" href="#/sifat/${encodeURIComponent(k)}">${bestClip("sifa:"+SIFID[k])?(th?"🎧 ฟังเสียงอาจารย์ที่หน้าซีฟานี้ →":"🎧 Hear the teacher on this sifa's page →"):(th?"เปิดหน้าซีฟาตนี้ →":"Open this sifa →")}</a></p></details>`}).join("")}
+ ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span></summary><p>${esc(s.def[g])}</p>${SX[k]?`<p class="how">${esc(SX[k].how)}</p>`:""}<p><a class="${bestClip("sifa:"+SIFID[k])?"lnk sfgo":"m"}"${bestClip("sifa:"+SIFID[k])?' data-sfmp="1"':""} href="#/sifat/${encodeURIComponent(k)}">${bestClip("sifa:"+SIFID[k])?(th?"🎧 ฟังเสียงอาจารย์ที่หน้าซีฟานี้ →":"🎧 Hear the teacher on this sifa's page →"):(th?"เปิดหน้าซีฟาตนี้ →":"Open this sifa →")}</a></p></details>`}).join("")}
  <p class="m">${th?"กดที่ซีฟาตเพื่อดูคำอธิบาย · เสียงอาจารย์ 🎧 อยู่ที่หน้าซีฟานั้น":"Tap a sifat for its explanation · the teacher's audio 🎧 is on that sifa's page"}</p></aside>`;
 }
 
@@ -4254,7 +4254,11 @@ function render(scroll){
  plRefresh();
  if(r==="settings"&&CAN_CACHE)audioStore().then(x=>{const e=document.getElementById("astore");if(e&&x)e.innerHTML=`🎧 เสียงอาจารย์ที่เก็บไว้ในเครื่อง: <b>${x.n}</b> คลิป · ${mb(x.sz)} MB ${x.n?'<button data-act="aclear">ล้างไฟล์เสียงที่เก็บไว้</button>':""}`});
  if(scroll)window.scrollTo(0,0);
+ if(pendingMp){pendingMp=false;if(r==="sifat"){const m=document.querySelector(".sfd .mp");if(m){m.scrollIntoView({block:"center"});m.classList.add("mpflash");setTimeout(()=>m.classList.remove("mpflash"),1800)}}}
 }
+/* from a letter's sifat panel: land on the teacher's audio player of that sifa */
+let pendingMp=false;
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-sfmp]"))pendingMp=true},true);
 
 function rer(){const y=scrollY;render(false);scrollTo(0,y)}
 /* thumbnails: retry on a slow connection instead of disappearing */
