@@ -435,6 +435,7 @@ button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
 .sfp .mp{border-radius:12px}
 .sfp summary .hp{font-size:.8rem;opacity:.7}
 .sfp summary{grid-template-columns:6.2rem 1fr auto auto}
+.sfp .sfgo{margin:.2rem 0;font-size:.9rem;background:var(--hl);border-color:var(--accent);color:var(--accent)}
 .sfp p.how{color:var(--ink);background:var(--hl);border-radius:8px;padding:.4rem .6rem}
 /* calmer teacher box */
 .tbi{padding:.6rem .2rem .2rem}
@@ -2521,8 +2522,8 @@ function sifPanel(l){
  const btn=(k,n)=>`<button data-sfl="${k}" aria-pressed="${g===k}">${n}</button>`;
  return `<aside class="sfp" lang="${g}"><div class="sfh"><b>${th?"ซีฟาตของอักษร":"Sifat of"} <span class="ar" lang="ar">${l.ar}</span></b>
  <span class="sft">${btn("th","ไทย")}${btn("en","English")}</span></div>
- ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span>${bestClip("sifa:"+SIFID[k])?'<span class="hp" title="audio">🎧</span>':""}</summary><p>${esc(s.def[g])}</p>${SX[k]?`<p class="how">${esc(SX[k].how)}</p>`:""}${miniPlayer(bestClip("sifa:"+SIFID[k]))}<p><a class="m" href="#/sifat/${encodeURIComponent(k)}">${th?"เปิดหน้าซีฟาตนี้ →":"Open this sifa →"}</a></p></details>`}).join("")}
- <p class="m">${th?"กดที่ซีฟาตเพื่อดูคำอธิบาย และฟังเสียงอาจารย์ 🎧":"Tap a sifat for its explanation and the teacher's audio 🎧"}</p></aside>`;
+ ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span>${bestClip("sifa:"+SIFID[k])?'<span class="hp" title="audio">🎧</span>':""}</summary><p>${esc(s.def[g])}</p>${SX[k]?`<p class="how">${esc(SX[k].how)}</p>`:""}<p><a class="${bestClip("sifa:"+SIFID[k])?"lnk sfgo":"m"}" href="#/sifat/${encodeURIComponent(k)}">${bestClip("sifa:"+SIFID[k])?(th?"🎧 ฟังเสียงอาจารย์ที่หน้าซีฟานี้ →":"🎧 Hear the teacher on this sifa's page →"):(th?"เปิดหน้าซีฟาตนี้ →":"Open this sifa →")}</a></p></details>`}).join("")}
+ <p class="m">${th?"กดที่ซีฟาตเพื่อดูคำอธิบาย · เสียงอาจารย์ 🎧 อยู่ที่หน้าซีฟานั้น":"Tap a sifat for its explanation · the teacher's audio 🎧 is on that sifa's page"}</p></aside>`;
 }
 
 function sifCard(s,l){
@@ -3906,7 +3907,7 @@ function forgetSvg(){
 }
 
 /* ---------- backup ---------- */
-const APP_VER="2026-12-08 v12";
+const APP_VER="2026-12-08 v12b";
 const BK_KEYS=["mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
 function bkData(){const o={app:"makharij-tajweed",v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.data[k]=v}catch(e){}});return o}
 function bkRestore(o){
