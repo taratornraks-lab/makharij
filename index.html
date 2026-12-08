@@ -36,7 +36,7 @@ input[type=search]{flex:1 1 14rem;min-width:10rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr));gap:.7rem}
 .tile{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.5rem .4rem .6rem;text-align:center}
 .tile:hover{border-color:var(--accent)}
-.tile .g{font-size:3rem;line-height:1.25;display:block}
+.tile .g{font-size:3rem;line-height:1.6;display:block}
 .tile .n{font-size:.85rem;color:var(--muted);display:block}
 .tile .r{font-size:.75rem;color:var(--muted);display:block}
 /* letter page */
@@ -127,6 +127,346 @@ footer{color:var(--muted);font-size:.9rem;padding-top:1.5rem}
 @media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.glyph{font-size:7rem}.facts{justify-content:center}.cols{grid-template-columns:1fr}}
 @media print{:root,:root[data-theme="dark"]{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#999;--accent:#000;--on:#fff;--hl:#eee}header.bar,.tools,.pick,.pn,.frame .go,.q button{display:none}.frame{display:none}.s,.v{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.rl{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.rc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:.7rem 1rem}
+.rc h3{margin:.1rem 0 .3rem;font-size:1.05rem}.rc p{margin:.2rem 0}
+.pick{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0}.pick button{font-size:1.6rem;min-width:2.6rem;padding:.1rem .5rem}
+.res{background:var(--hl);border-radius:8px;padding:.8rem 1rem}
+.beat{display:flex;gap:.25rem;margin:.3rem 0}.beat i{width:1.1rem;height:1.1rem;border-radius:50%;background:var(--accent);display:inline-block}
+.beat i.o{background:transparent;border:2px solid var(--accent)}
+
+/* ---------- tajweed: one colour per action ---------- */
+:root{--gon:#fff;--g-hr:#56657f;--g-izh:#1b7a43;--g-idg:#7b3fa3;--g-ikh:#b45f06;--g-iql:#1d5fae;--g-gh:#b03367;--g-md:#b83227;--g-ra:#0b7d84;--g-lam:#7a5c12;--g-sk:#4b5563}
+:root[data-theme="dark"]{--gon:#0f1a1d;--g-hr:#a9b6cf;--g-izh:#6fcf93;--g-idg:#c49be0;--g-ikh:#f0a95a;--g-iql:#7fb0f0;--g-gh:#f08ab4;--g-md:#f28b7f;--g-ra:#5fd0d6;--g-lam:#e0c070;--g-sk:#b8c0cc}
+.beat i{background:var(--gc,var(--accent))}.beat i.o{background:transparent;border-color:var(--gc,var(--accent))}
+.tw-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0 .4rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.tw-tabs a{padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--panel)}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:.05rem .6rem;border-radius:999px;background:var(--gc);color:var(--gon)}
+.prog{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1rem 0}
+.pbar{flex:1 1 10rem;max-width:22rem;height:.6rem;background:var(--hl);border-radius:999px;overflow:hidden;display:block}.pbar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 1rem}
+.lg,.lgb{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;background:var(--panel)}
+.lg i,.lgb i{width:.75rem;height:.75rem;border-radius:50%;background:var(--gc);display:inline-block}
+.lgb[aria-pressed=true]{outline:2px solid var(--gc,var(--accent));background:var(--panel);color:var(--ink)}
+.path{position:relative;margin:1.2rem 0 0 1rem;padding-left:1.7rem;border-left:3px solid var(--line)}
+.ch{position:relative;padding:0 0 1.8rem}
+.ch .node{position:absolute;left:-2.95rem;top:0;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--panel);border:3px solid var(--gc);color:var(--gc);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.ch.full .node{background:var(--gc);color:var(--gon)}
+.chh{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.chh h2{margin:0}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:.6rem;margin-top:.6rem}
+.mc{display:flex;flex-direction:column;gap:.1rem;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gc);border-radius:8px;padding:.5rem .75rem .6rem;position:relative}
+.mc:hover{border-color:var(--gc)}
+.mc .a{font-size:1.3rem;color:var(--gc);line-height:1.7}
+.mc .t{font-weight:600;font-size:.93rem;line-height:1.35}
+.mc .done{position:absolute;top:.3rem;right:.55rem;color:var(--ok);font-weight:700}
+.mc.isdone{background:var(--hl)}
+.lb .beat{margin:.35rem 0 0}.lb .beat i{width:.75rem;height:.75rem}
+.qt{margin:1rem 0 0;padding:.8rem 1rem;border-radius:8px;background:var(--hl);font-size:1.02rem;border-left:4px solid var(--gc,var(--accent))}.qt .m{display:block;margin-top:.3rem}
+.eq{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;margin:.9rem 0}
+.eq .box{border:2px solid var(--gc);border-radius:8px;padding:.05rem .7rem;font-size:.95rem;min-height:2.4rem;display:inline-flex;align-items:center}
+.eq .box.ar{font-size:1.55rem}
+.op{font-size:1.4rem;color:var(--muted);font-weight:700}
+.out{background:var(--gc);color:var(--gon);border-radius:8px;padding:.25rem .8rem;font-weight:600}
+.bl{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.bl .beat{margin:0}
+.rhero{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;border-left:6px solid var(--gc);padding:.2rem 0 .2rem 1rem;margin:.6rem 0}
+.rhero h1{margin:.4rem 0 0}
+.learn[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.rc{border-left-color:var(--gc,var(--accent))}
+/* finder */
+.modes{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1.2rem}
+.modes button{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.45rem .9rem;min-width:8.5rem}
+.modes button .ar{font-size:1.5rem;line-height:1.5}
+.modes.slim button{min-width:0;padding:.3rem .9rem}
+.lp{font-size:1.6rem;min-width:2.7rem;padding:.05rem .45rem}
+.lp[aria-pressed=true]{background:var(--gc,var(--accent));border-color:var(--gc,var(--accent));color:var(--gon)}
+.rcard{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--gc);border-radius:10px;padding:.9rem 1.1rem}
+.rcard h3{margin:.5rem 0 .2rem;font-size:1.15rem}.rcard h3 a{color:var(--gc)}
+.rcard p{margin:.35rem 0}
+.rh{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.rh .hd{font-size:2rem;line-height:1.4}
+.exs{font-size:1.5rem;line-height:1.9;color:var(--ink)}
+.res2{background:var(--hl);border-radius:6px;padding:.4rem .7rem}
+.warn{border-left:4px solid var(--bad);padding:.2rem .7rem;background:var(--panel)}
+.step{margin:.6rem 0 1rem}.step p{margin:.2rem 0 .5rem;font-weight:600}
+.sn{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:var(--on);font-size:.85rem;margin-inline-end:.3rem}
+.opts2{display:flex;flex-wrap:wrap;gap:.5rem}.opts2 button{padding:.4rem .9rem}.opts2 .ar{font-size:1.4rem}
+.mkfig.mini{max-width:19rem;margin:0}
+/* harakah counter */
+.bctl{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:center;margin:1rem 0}
+.bctl input[type=range]{vertical-align:middle;width:11rem;accent-color:var(--accent)}
+.tip{background:var(--hl);border-radius:8px;padding:.6rem .9rem}
+.blist{display:grid;gap:.5rem}
+.brow{display:grid;grid-template-columns:minmax(12rem,1.3fr) auto minmax(8rem,auto);gap:.4rem 1rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:8px;padding:.5rem .8rem}
+.bn{display:flex;flex-direction:column;line-height:1.35}.bn a{color:var(--ink);font-weight:600;text-decoration:none}.bn .ar{color:var(--gc);font-size:1.15rem}
+.track{display:flex;gap:.35rem;direction:ltr}
+.track i{width:1.9rem;height:1.9rem;border-radius:50%;border:2px solid var(--gc);display:grid;place-items:center;font-style:normal;font-size:.8rem;color:var(--muted);transition:background .15s,transform .15s}
+.track i.on{background:var(--gc);color:var(--gon);transform:scale(1.12)}
+.track i.x{opacity:.2}
+.track.end i.on{transform:none}
+.bbtn{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}.bbtn button{padding:.2rem .6rem}
+@media(max-width:700px){.brow{grid-template-columns:1fr}.bbtn{justify-content:flex-start}.track i{width:1.6rem;height:1.6rem}}
+/* colour reading */
+.crwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.3rem;margin:.6rem 0}
+.crwrap h3{text-align:center;font-size:1.7rem;margin:.2rem 0 .4rem;color:var(--muted)}
+.cr{font-size:2rem;line-height:2.5;text-align:justify;margin:0}
+.cw{font:inherit;font-family:inherit;background:none;border:0;border-radius:6px;padding:0 .12em;margin:0;color:var(--ink);cursor:pointer;line-height:inherit}
+.cw.lit{color:var(--gc);background:color-mix(in srgb,var(--gc) 13%,transparent)}
+.cw.sel{outline:2px solid var(--gc,var(--accent));outline-offset:1px}
+.cw:hover{background:var(--hl)}
+.ay{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border:1.5px solid var(--line);border-radius:50%;font-size:.55em;color:var(--muted);margin:0 .25em;vertical-align:middle;line-height:1}
+.crinfo{min-height:4rem}
+.miss{color:var(--muted);font-style:italic}
+.score{font-size:1.05rem}
+/* practice */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.qdots{display:flex;gap:.3rem}.qdots i{width:.8rem;height:.8rem;border-radius:50%;border:2px solid var(--line)}.qdots i.p{background:var(--accent);border-color:var(--accent)}.qdots i.c{border-color:var(--accent)}
+.q .opts button{border-left:5px solid var(--gc,var(--line))}
+.fb{border-radius:8px;padding:.5rem .9rem;margin:.6rem 0;background:var(--hl)}.fb.ok{border-left:5px solid var(--ok)}.fb.no{border-left:5px solid var(--bad)}
+@media print{.tw-tabs,.modes,.bctl,.bbtn,.learn{display:none}}
+
+/* ---------- letters · sifat · compare · quiz ---------- */
+:root{--rg-throat:#b0475a;--rg-jawf:#5b6fb5;--rg-tongue:#1f7a8c;--rg-lips:#8a7a1d;--st:#c2410c;--wk:#1f6f8b}
+:root[data-theme="dark"]{--rg-throat:#f08ca0;--rg-jawf:#9fb1f0;--rg-tongue:#6fd0e0;--rg-lips:#e0cf6a;--st:#f0966a;--wk:#6fc3df}
+.pbar{flex:1 1 10rem;max-width:22rem;height:.6rem;background:var(--hl);border-radius:999px;overflow:hidden;display:block}.pbar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.vsw{display:inline-flex;gap:.3rem}
+.lg i.st{background:var(--st)}.lg i.wk{background:var(--wk)}
+.balkey{background:linear-gradient(90deg,var(--st) 55%,var(--wk) 55%)!important;border-radius:3px!important;width:1.1rem!important;height:.4rem!important}
+.tile{position:relative;border-top:5px solid var(--rc,var(--line))}
+.tile .done,.mc .done{position:absolute;top:.25rem;right:.45rem;color:var(--ok);font-weight:700}
+.tile .g{line-height:1.6}
+.bal{display:flex;height:.4rem;border-radius:3px;overflow:hidden;margin:.25rem auto;width:70%;max-width:6rem;background:var(--line)}
+.bal i{display:block}.bal i.st{background:var(--st)}.bal i.wk{background:var(--wk)}
+.rgs{padding:1.2rem 0}.rgs h2{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.rgdot{width:1rem;height:1rem;border-radius:50%;background:var(--rc);display:inline-block}
+.hero{border-bottom:2px solid var(--ink)}
+.hero .glyph{color:var(--rc,var(--ink))}
+.fact.rgf{background:var(--rc);color:var(--gon);font-weight:600}
+.balrow{display:flex;align-items:center;gap:.6rem;margin:.6rem 0}.balrow .bal{margin:0;width:9rem;max-width:none;height:.55rem}
+/* sifat switches */
+.sws{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.sw{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem}
+.swt{font-size:.85rem;color:var(--muted);margin-bottom:.4rem}
+.segs{display:flex;gap:.35rem}
+.seg{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:.05rem;padding:.35rem .4rem;border:2px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.seg .ar{font-size:1.45rem;line-height:1.5}
+.seg small,.xc small,.sfc small{font-size:.72rem;color:var(--muted);line-height:1.25;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.seg.st{border-color:color-mix(in srgb,var(--st) 35%,var(--line))}.seg.wk{border-color:color-mix(in srgb,var(--wk) 35%,var(--line))}
+.seg.on.st,.xc.on.st{background:var(--st);border-color:var(--st)}.seg.on.wk,.xc.on.wk{background:var(--wk);border-color:var(--wk)}
+.seg.on,.seg.on small,.xc.on,.xc.on small{color:var(--gon)}
+.seg.ok{outline:3px solid var(--ok);outline-offset:1px}.seg.bad{opacity:.55;text-decoration:line-through}
+.sw .m{display:block;margin-top:.4rem}
+.xcs{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}
+.xc{display:flex;flex-direction:column;align-items:center;min-width:5.6rem;padding:.3rem .6rem;border:2px dashed var(--line);border-radius:8px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.xc .ar{font-size:1.3rem;line-height:1.5}
+.xc.on{border-style:solid}
+button.xc{font:inherit}
+.sfc{display:inline-flex;flex-direction:column;align-items:center;padding:.1rem .55rem;border-radius:8px;border:1.5px solid;text-decoration:none;color:var(--ink);background:var(--panel);max-width:7.5rem}
+.sfc.st{border-color:var(--st)}.sfc.wk{border-color:var(--wk)}.sfc .ar{font-size:1.2rem;line-height:1.5}
+.sfcs{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+/* sifat page */
+.sfd{border-left:6px solid var(--sc);padding-left:1rem}
+.sfdh{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.sfdh .big{font-size:3.4rem;line-height:1.4;color:var(--sc)}.sfdh h2{margin:0}
+.mnb .mn{font-size:1.5rem}
+.alpha{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.lt{font-size:1.6rem;width:2.5rem;height:2.5rem;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-decoration:none;color:var(--ink);opacity:.35}
+.lt.on{opacity:1;background:var(--sc);color:var(--gon);border-color:var(--sc)}
+/* compare */
+.confs .lnk{margin:.15rem}.confs .lnk.cur{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.tools button[data-act=cswap]{font-size:1.2rem;padding:.2rem .7rem}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin:1rem 0}
+.vc{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--rc);border-radius:12px;padding:.6rem}
+.vc .g{font-size:4.5rem;line-height:1.4;color:var(--rc)}.vc .bal{width:60%}
+.vm{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1rem;max-width:9rem}.vm b{font-size:2.6rem;line-height:1;color:var(--st)}
+.cmpl{display:grid;grid-template-columns:1fr 12rem 1fr;text-align:center;font-size:1.6rem;margin-top:.8rem}
+.cr2{display:grid;grid-template-columns:1fr 12rem 1fr;gap:.5rem;align-items:center;padding:.4rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--panel);margin:.35rem 0}
+.cr2 .swt{text-align:center;margin:0}.cr2 .swt b{color:var(--st)}
+.cr2.d{background:var(--hl);border-color:var(--st)}
+.cc{display:flex;flex-direction:column;align-items:center;border-radius:8px;padding:.1rem .5rem;border:2px solid var(--line)}
+.cc.st{border-color:var(--st)}.cc.wk{border-color:var(--wk)}.cc .ar{font-size:1.4rem;line-height:1.5}.cc small{font-size:.72rem;color:var(--muted)}
+.dsum{display:flex;flex-wrap:wrap;gap:.6rem}.dd{display:inline-flex;align-items:center;gap:.3rem}
+.venn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8rem}
+.vn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem}.vn.mid{background:var(--hl)}.vn h3{margin:.1rem 0 .4rem;font-size:1rem}
+.dt{margin:1rem 0}.dt summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){.vs{grid-template-columns:1fr 1fr}.vm{grid-column:1/-1;order:3;max-width:none}.cmpl,.cr2{grid-template-columns:1fr 6.5rem 1fr}.venn{grid-template-columns:1fr}}
+/* quiz */
+.q .opts button[style*="--rc"]{border-left:5px solid var(--rc)}
+.q .sfcs{margin:.6rem 0}
+@media print{.vsw,.confs,.tools button{display:none}}
+.xcs .seg{flex:0 0 auto;min-width:4.6rem}
+.dd .m{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- teacher audio ---------- */
+.teach{padding:1rem 0}
+.tb{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem}
+.tb>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.tb>summary::-webkit-details-marker{display:none}
+.tbtn{display:inline-flex;align-items:center;gap:.4rem;background:var(--accent);color:var(--on);border-radius:999px;padding:.4rem 1.1rem;font-weight:600}
+.tb[open] .tbtn{background:var(--ink);color:var(--bg)}
+.mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.8rem 0}
+.mt h3{font-size:.98rem;margin:.2rem 0 .3rem}.mt ul{margin:0;padding-inline-start:1.1rem}.mt li{margin:.2rem 0}
+.jump{padding:0 .45rem;font-size:.75rem;vertical-align:middle}
+.clips{display:grid;gap:.7rem;margin:.7rem 0}
+.clip{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--tc,var(--accent));border-radius:8px;padding:.65rem .9rem}
+.clip.t-explain{--tc:#1f5c73}.clip.t-example{--tc:#1b7a43}.clip.t-mistake{--tc:#b83227}.clip.t-correct_way{--tc:#0b7d84}.clip.t-drill{--tc:#7b3fa3}.clip.t-qa{--tc:#b45f06}.clip.t-summary{--tc:#56657f}.clip.t-advice{--tc:#7a5c12}
+:root[data-theme="dark"] .clip.t-explain{--tc:#7cc3d9}:root[data-theme="dark"] .clip.t-example{--tc:#6fcf93}:root[data-theme="dark"] .clip.t-mistake{--tc:#f28b7f}:root[data-theme="dark"] .clip.t-correct_way{--tc:#5fd0d6}:root[data-theme="dark"] .clip.t-drill{--tc:#c49be0}:root[data-theme="dark"] .clip.t-qa{--tc:#f0a95a}:root[data-theme="dark"] .clip.t-summary{--tc:#a9b6cf}:root[data-theme="dark"] .clip.t-advice{--tc:#e0c070}
+.clh{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ttag{font-size:.75rem;font-weight:700;padding:.05rem .55rem;border-radius:999px;background:var(--tc);color:var(--gon)}
+.ok1{font-size:.78rem;color:var(--ok);font-weight:600}
+.clip .m{margin:.15rem 0}
+.pl{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.35rem 0}.pl audio{flex:1 1 16rem;max-width:30rem;height:2.4rem}
+.rates{display:inline-flex;gap:.25rem}.rates button{padding:.05rem .45rem;font-size:.8rem}
+ul.mis,ul.tip{margin:.35rem 0;padding-inline-start:1.2rem}
+ul.mis li::marker,.mt li.mis::marker{content:"⚠ ";color:var(--bad)}
+ul.tip li::marker,.mt li.tip::marker{content:"✓ ";color:var(--ok)}
+.ain{border:1px dashed var(--line);border-radius:6px;padding:.35rem .7rem;margin:.4rem 0;font-size:.92rem}.ain ul{margin:.2rem 0;padding-inline-start:1.1rem}
+.secs{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0 0}
+.sec{font-size:.82rem;border:1px solid var(--line);border-left:4px solid var(--gc,var(--accent));border-radius:6px;padding:.05rem .5rem;text-decoration:none;color:var(--ink);background:var(--bg)}
+.sec .ar{font-size:1rem}.sec.new{border-left-color:var(--pend);font-style:italic}
+.aud-banner{display:inline-flex;gap:.5rem;align-items:center;margin:.4rem 0;text-decoration:none}
+.chau{font-size:.82rem;text-decoration:none}
+@media print{.teach,.pl{display:none}}
+
+/* ===== v3: palettes ===== */
+:root[data-pal="purple"]{--bg:#f7f3f9;--panel:#fff;--ink:#24152b;--muted:#665870;--line:#ddd0e3;--accent:#5e2a73;--book:#5e2a73;--hl:#f0e6f4}
+:root[data-pal="purple"][data-theme="dark"]{--bg:#160f1a;--panel:#221828;--ink:#f0e8f3;--muted:#b5a3bd;--line:#3d2e45;--accent:#cfa6e3;--on:#160f1a;--book:#cfa6e3;--hl:#2e2236}
+:root[data-pal="green"]{--bg:#f4f8f5;--ink:#13261b;--muted:#52665a;--line:#cadcd0;--accent:#1f6b45;--book:#1f6b45;--hl:#e3f1e8}
+:root[data-pal="green"][data-theme="dark"]{--bg:#0f1a14;--panel:#16261d;--ink:#e6f1ea;--muted:#9db6a6;--line:#2c4936;--accent:#7fd1a4;--on:#0f1a14;--book:#7fd1a4;--hl:#1c3326}
+:root[data-pal="blue"]{--bg:#f4f6fa;--ink:#14203a;--muted:#56617a;--line:#cdd6e4;--accent:#1d4f91;--book:#1d4f91;--hl:#e4ecf7}
+:root[data-pal="blue"][data-theme="dark"]{--bg:#0e1522;--panel:#151f31;--ink:#e6ecf6;--muted:#9eacc6;--line:#2b3a55;--accent:#8db4f0;--on:#0e1522;--book:#8db4f0;--hl:#1b2a44}
+:root[data-pal="maroon"]{--bg:#faf4f5;--ink:#2b1218;--muted:#6e5359;--line:#e5d0d5;--accent:#8a2240;--book:#8a2240;--hl:#f5e4e8}
+:root[data-pal="maroon"][data-theme="dark"]{--bg:#1c0f13;--panel:#29161c;--ink:#f5e8eb;--muted:#bfa0a8;--line:#45272f;--accent:#f0a3b5;--on:#1c0f13;--book:#f0a3b5;--hl:#36202a}
+:root[data-pal="gold"]{--bg:#faf7f1;--ink:#2a2012;--muted:#6b5d49;--line:#e2d6c0;--accent:#7a5214;--book:#7a5214;--hl:#f3ead9}
+:root[data-pal="gold"][data-theme="dark"]{--bg:#1a150d;--panel:#261f14;--ink:#f3ecdf;--muted:#bdae94;--line:#43382a;--accent:#e3c07a;--on:#1a150d;--book:#e3c07a;--hl:#332a1c}
+:root[data-pal="slate"]{--bg:#f5f6f7;--ink:#1b2128;--muted:#5a6470;--line:#d3d8de;--accent:#3b4a5a;--book:#3b4a5a;--hl:#e7eaee}
+:root[data-pal="slate"][data-theme="dark"]{--bg:#121519;--panel:#1b2027;--ink:#e8ebef;--muted:#a3adb8;--line:#333b45;--accent:#a9bccf;--on:#121519;--book:#a9bccf;--hl:#232a33}
+header.bar{border-bottom:3px solid var(--accent)}
+#b-set{font-size:1.15rem;padding:.1rem .6rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+/* settings */
+.sws2{display:flex;flex-wrap:wrap;gap:.6rem}
+.swc{display:inline-flex;align-items:center;gap:.5rem;border:2px solid var(--line);border-radius:999px;padding:.3rem .9rem .3rem .35rem;background:var(--panel);cursor:pointer}
+.swc i{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sw)}
+.swc.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--hl)}
+.swc input[type=color]{width:1.8rem;height:1.8rem;border:0;padding:0;background:none;border-radius:50%}
+.swc[aria-pressed=true]{background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);vertical-align:middle;width:12rem}
+button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+/* quiz CTA + topic quiz */
+.qcta{display:inline-flex;gap:.4rem;align-items:center;margin-top:.6rem;padding:.4rem 1rem;border-radius:999px;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600}
+.qcta.ok{background:var(--hl);color:var(--ok);border:1px solid var(--ok)}
+.qcta small{opacity:.8;font-weight:400}
+.qbox{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;background:var(--hl);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:1rem 1.2rem;margin:1.5rem 0}
+.qbox.ok{border-left-color:var(--ok)}
+.qbox p{margin:.2rem 0 0}
+.lvb{text-decoration:none}.lvb.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.lvb small{opacity:.8}
+.tqh{display:flex;gap:1.2rem;align-items:center;margin:.3rem 0 1rem}
+.tqg{font-size:4.5rem;line-height:1.2;color:var(--gc,var(--accent));min-width:5rem;text-align:center;background:var(--hl);border-radius:16px;padding:0 .6rem}
+.tqh h1{margin:.1rem 0}
+.tag{display:inline-block;font-size:.8rem;padding:.05rem .6rem;border-radius:999px;background:var(--accent);color:var(--on)}
+.passb{color:var(--ok)}
+.lvs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.lvs .lvb{border:1px solid var(--line);border-radius:10px;padding:.4rem .9rem;color:var(--ink);background:var(--panel)}
+.lvs .lvb.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.qq{font-size:1.12rem;line-height:1.8;margin:.6rem 0 1rem}
+.qa-ar{font-size:1.6rem;color:var(--accent);padding:0 .15rem}
+.qa-def{font-size:1.4rem;line-height:2;background:var(--hl);border-radius:10px;padding:.5rem 1rem;margin:.6rem 0}
+.q .ar.big{font-size:2.4rem;text-align:center;margin:.4rem 0}
+.opts.long{grid-template-columns:1fr!important;display:grid;gap:.5rem}
+.opts.long button{text-align:start;line-height:1.6}
+.opts button small{display:block;color:var(--muted);font-size:.8rem}
+.lt{font-size:.95rem}
+.q button.nx{margin-top:.8rem;background:var(--accent);color:var(--on);border-color:var(--accent)}
+.tqr{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.ring{--c:var(--bad);width:8rem;height:8rem;border-radius:50%;display:grid;place-items:center;align-content:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:.7rem;border-radius:50%;background:var(--panel)}
+.ring b,.ring span{position:relative;line-height:1.2}.ring b{font-size:1.6rem}
+.tqr.pass .ring{--c:var(--ok)}
+.revl li{margin:.8rem 0;padding:.6rem .9rem;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+/* quiz hub */
+.hub .prog a{margin-inline-start:auto}
+.hubg{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:.6rem 0;padding:.5rem .9rem}
+.hubg>summary{display:grid;grid-template-columns:9rem 1fr auto;gap:.8rem;align-items:center;cursor:pointer}
+.hubl{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.5rem;margin:.8rem 0 .3rem}
+.hubi{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1rem;padding:.4rem;border:1px solid var(--line);border-top:4px solid var(--gc,var(--line));border-radius:10px;text-decoration:none;color:var(--ink);position:relative}
+.hubi .ar{font-size:1.35rem;color:var(--accent)}
+.hubi small{font-size:.76rem;color:var(--muted);line-height:1.3}
+.hubi.ok{background:var(--hl);border-color:var(--ok)}
+.hubi em{position:absolute;top:.15rem;right:.3rem;font-style:normal;font-size:.75rem}
+.hubi:hover{border-color:var(--accent)}
+/* memorise sheet */
+.mems{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:.9rem;margin-bottom:1rem}
+.mem{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--sc,var(--accent));border-radius:12px;padding:.8rem 1rem}
+.mem.sf-st{--sc:var(--st)}.mem.sf-wk{--sc:var(--wk)}
+.mem header{display:flex;gap:.8rem;align-items:center}
+.mem header>div{flex:1}.mem header b{display:block}
+.mna{font-size:2rem;color:var(--accent);min-width:4.5rem;text-align:center}
+.mem dl{margin:.6rem 0 .2rem;display:grid;grid-template-columns:7.5rem 1fr;gap:.35rem .7rem;font-size:.93rem;line-height:1.7}
+.mem dt{color:var(--muted);font-size:.84rem}
+.mem dd{margin:0}
+.mem dd .ar{font-size:1.2rem}
+.mem .mnl{font-size:1.35rem;letter-spacing:.15rem}
+.mem .mn{font-size:1.3rem;color:var(--accent)}
+.mem dd.hid{filter:blur(6px);user-select:none;transition:filter .2s}
+.mem dd.hid:hover{filter:blur(4px)}
+.sfd .mem{margin:1rem 0}
+.srct{display:inline-block;font-size:.72rem;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:0 .4rem}
+.peek{font-size:.85rem}
+.memtbl table{border-collapse:collapse;width:100%;font-size:.92rem}
+.memtbl td,.memtbl th{border:1px solid var(--line);padding:.3rem .5rem;text-align:start}
+.memtbl td.ar{font-size:1.2rem}
+.tblw{overflow-x:auto;margin-top:.6rem}
+#memo h3{margin:1.2rem 0 .5rem;color:var(--accent)}
+.backl{margin:0 0 .6rem}
+/* mini audio player */
+.mp{display:flex;align-items:center;gap:.7rem;background:var(--hl);border-radius:999px;padding:.3rem .9rem .3rem .3rem;margin:.6rem 0;max-width:34rem}
+.mpb{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--accent);color:var(--on);border:0;padding:0;font-size:1rem;flex:none}
+.mpt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.mpt b{font-size:.9rem}.mpt .m{font-size:.8rem;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfp .mp{border-radius:12px}
+.sfp summary .hp{font-size:.8rem;opacity:.7}
+.sfp summary{grid-template-columns:6.2rem 1fr auto auto}
+.sfp p.how{color:var(--ink);background:var(--hl);border-radius:8px;padding:.4rem .6rem}
+/* calmer teacher box */
+.tbi{padding:.6rem .2rem .2rem}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem;margin:.4rem 0 1rem}
+.kp{border-radius:10px;padding:.7rem 1rem;background:var(--hl)}
+.kp.mis{border-left:4px solid var(--bad)}.kp.tip{border-left:4px solid var(--ok)}
+.kp h3{font-size:1rem;margin:0 0 .4rem}
+.kp ul{list-style:none;padding:0;margin:0}
+.kp li{display:flex;gap:.6rem;justify-content:space-between;align-items:flex-start;padding:.45rem 0;border-top:1px dashed var(--line);line-height:1.75;font-size:.95rem}
+.kp li:first-child{border-top:0}
+.kp .jump{flex:none;border-radius:50%;width:1.9rem;height:1.9rem;padding:0;font-size:.75rem}
+.clt{font-size:1rem;margin:.6rem 0}
+.clips{display:grid;gap:.9rem}
+.clip{padding:.8rem 1rem;line-height:1.7}
+.clip .clh{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.clip .clh b{font-size:1.02rem}
+.clip .cm{font-size:.82rem}
+.cmore{margin-top:.4rem}
+.cmore>summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.cmi{padding:.5rem 0 0}
+.csum{margin:.2rem 0 .7rem;max-width:60rem}
+.exs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 .7rem}
+.exs .ar{font-size:1.25rem;background:var(--hl);border-radius:8px;padding:0 .6rem}
+.cbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem}
+.cb{border-radius:8px;padding:.5rem .8rem;background:var(--hl)}
+.cb h4{margin:0 0 .2rem;font-size:.9rem}
+.cb ul{margin:0;padding-inline-start:1.1rem;font-size:.92rem}
+.cb.mis h4{color:var(--bad)}.cb.tip h4{color:var(--ok)}
+.ain{margin-top:.6rem;font-size:.9rem;border:1px dashed var(--line);border-radius:8px;padding:.5rem .8rem}
+.ain ul{margin:.3rem 0 0;padding-inline-start:1.1rem}
+.rel{margin-top:1rem}.rel>summary{cursor:pointer;color:var(--muted)}
+/* home overview */
+.ovw{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;margin:1rem 0}
+.ovw>summary{cursor:pointer;font-weight:600}
+.ovg{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.2rem;margin-top:.6rem}
+.ovg h3{font-size:1rem;margin:.3rem 0}
+.ovg ul{margin:.2rem 0 .6rem}
+.teeth{border-collapse:collapse;width:100%}.teeth td{border-bottom:1px solid var(--line);padding:.3rem .5rem}.teeth td:first-child{font-size:1.2rem;white-space:nowrap}
+@media (max-width:600px){.mem dl{grid-template-columns:1fr}.hubg>summary{grid-template-columns:1fr auto}.hubg>summary .pbar{display:none}.tqg{font-size:3rem;min-width:3.5rem}}
+@media print{.qbox,.qcta,.mp,#b-set{display:none}}
 </style>
 </head>
 <body>
@@ -138,9 +478,11 @@ footer{color:var(--muted);font-size:.9rem;padding-top:1.5rem}
     <button id="b-en" data-act="en" aria-pressed="false">English</button>
     <button id="b-theme" data-act="theme"></button>
     <button id="b-print" data-act="print"></button>
+    <a class="lnk" id="b-set" href="#/settings" title="Settings">⚙</a>
   </div>
 </header>
 <main id="app"></main>
+<script src="audio/manifest.js" onerror="window.TAJWEED_AUDIO=null"></script>
 <noscript><p style="padding:1rem">ต้องเปิดใช้งาน JavaScript / JavaScript is required.</p></noscript>
 
 <script>
@@ -312,7 +654,7 @@ const DATA = {
    "ar": "ذ",
    "id": "dhal",
    "name": "الذَّال",
-   "th": "",
+   "th": "ซาล",
    "sifat": [
     "جهر",
     "رخاوة",
@@ -502,7 +844,7 @@ const DATA = {
    "ar": "ظ",
    "id": "dha",
    "name": "الظَّاء",
-   "th": "",
+   "th": "ซออ์",
    "sifat": [
     "جهر",
     "رخاوة",
@@ -599,7 +941,7 @@ const DATA = {
    "ar": "ك",
    "id": "kaf",
    "name": "الْكَاف",
-   "th": "",
+   "th": "กาฟ",
    "sifat": [
     "همس",
     "شدة",
@@ -1690,6 +2032,26 @@ const DATA = {
    "The 18 sifat"
   ],
   [
+   "27–31",
+   "บรรดาสระ 11 ชนิด และกฎนูนตายกับตันวีน",
+   "The 11 vowel signs and nun sakinah / tanwin rules"
+  ],
+  [
+   "31–47",
+   "อิซฮาร อิดฆอม อิคฟาอ์ อิกลาบ และกฎที่ต้องหน่วงเสียง",
+   "Izhar, idgham, ikhfa, iqlab and the ghunnah rules"
+  ],
+  [
+   "48–56",
+   "มัด (ความยาว) รวมมัดลาซิมและมัดฟัรก์ และการหยุด",
+   "Madd (lengthening) incl. madd lazim and madd farq, and stopping"
+  ],
+  [
+   "57–61",
+   "อักษรรออ์หนา/บาง ลามในพระนามอัลลอฮ์ และซักตะฮ์",
+   "Heavy/light ra, the lam in Allah's name, and saktah"
+  ],
+  [
    "33–34",
    "ระดับความแรงของเสียง และตารางสรุปซีฟาต",
    "Strength levels and the sifat summary table"
@@ -1780,7 +2142,7 @@ const MKH={
  qaf:{th:"โคนลิ้นส่วนในสุด กับเพดานบนที่ตรงกัน",en:"The deepest back of the tongue against the palate above it."},
  kaf:{th:"โคนลิ้น ถัดจากจุดของ ق ออกมาทางปาก กับเพดานบน",en:"The back of the tongue, slightly forward of ق, against the palate."},
  shajr:{th:"กลางลิ้น กับเพดานบนที่ตรงกัน (ي ในที่นี้คือยาอ์ที่ไม่ใช่มัด)",en:"The middle of the tongue against the palate above it (for ي, the non-madd yaa)."},
- dad:{th:"ขอบลิ้นข้างใดข้างหนึ่ง หรือทั้งสองข้าง กับฟันกรามบน",en:"One edge of the tongue, or both, against the upper molars."},
+ dad:{th:"ขอบลิ้นตั้งแต่ช่วงโคนลิ้น อัดกับโคนฟันกรามบน (5 ซี่) ข้างซ้าย ข้างขวา หรือทั้งสองข้าง · ฝึกด้านซ้ายง่ายที่สุด ทั้งสองข้างดีที่สุด (หนังสือ)",en:"The edge of the tongue from near its root, pressed against the roots of the upper molars (5 teeth): left, right or both sides. The left is easiest to learn; both is best."},
  lam:{th:"ขอบลิ้นส่วนหน้าจนถึงปลายลิ้น กับเหงือกของฟันบน",en:"The front edges of the tongue, up to the tip, against the gum of the upper teeth."},
  nun:{th:"ปลายลิ้น กับเหงือกฟันบน ใต้จุดของ ل เล็กน้อย",en:"The tip of the tongue against the upper gum, just below the point of ل."},
  ra:{th:"ปลายลิ้นค่อนไปทางหลังปลายลิ้น กับเหงือกฟันหน้าบน",en:"The tip of the tongue, using a little of its upper side, against the gum of the upper front teeth."},
@@ -1788,8 +2150,8 @@ const MKH={
  asl:{th:"ปลายลิ้นอยู่ระหว่างฟันหน้าบนกับล่าง ค่อนไปทางฟันล่าง โดยเหลือช่องแคบให้ลมผ่าน",en:"The tongue tip sits between the upper and lower front teeth, closer to the lower ones, leaving a narrow channel."},
  lith:{th:"ด้านบนของปลายลิ้น กับปลายฟันหน้าบน",en:"The upper side of the tongue tip against the edges of the upper front teeth."},
  fa:{th:"ด้านในของริมฝีปากล่าง กับปลายฟันหน้าบน",en:"The inner part of the lower lip against the edges of the upper front teeth."},
- ba:{th:"ริมฝีปากบนและล่างประกบกัน (แน่นกว่า م)",en:"Both lips close together, more firmly than for م."},
- mim:{th:"ริมฝีปากบนและล่างประกบกัน พร้อมเสียงฆุนนะฮ์จากโพรงจมูก",en:"Both lips close together, with ghunnah from the nasal cavity."},
+ ba:{th:"ส่วนเปียกของริมฝีปากบนและล่างประกบกัน แล้วเปิดออก (แน่นกว่า م)",en:"Both lips close together, more firmly than for م."},
+ mim:{th:"ใจกลางริมฝีปากบนและล่างประกบกันอย่างนุ่มนวล พร้อมเสียงฆุนนะฮ์จากโพรงจมูก",en:"Both lips close together, with ghunnah from the nasal cavity."},
  waw:{th:"ริมฝีปากทั้งสองห่อกลม โดยมีช่องเปิด (วาวที่ไม่ใช่มัด)",en:"Both lips round and stay open (the non-madd waw)."}
 };
 const MKOF={alif:"jawf",hamza:"deep",ha_throat:"deep",ayn:"mid",ha:"mid",ghayn:"near",kha:"near",qaf:"qaf",kaf:"kaf",jim:"shajr",shin:"shajr",ya:"shajr",dad:"dad",lam:"lam",nun:"nun",ra:"ra",ta_emphatic:"nit",dal:"nit",ta:"nit",sad:"asl",sin:"asl",zay:"asl",dha:"lith",dhal:"lith",tha:"lith",fa:"fa",ba:"ba",mim:"mim",waw:"waw"};
@@ -1905,8 +2267,8 @@ function sifPanel(l){
  const btn=(k,n)=>`<button data-sfl="${k}" aria-pressed="${g===k}">${n}</button>`;
  return `<aside class="sfp" lang="${g}"><div class="sfh"><b>${th?"ซีฟาตของอักษร":"Sifat of"} <span class="ar" lang="ar">${l.ar}</span></b>
  <span class="sft">${btn("th","ไทย")}${btn("en","English")}</span></div>
- ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span></summary><p>${esc(s.def[g])}</p></details>`}).join("")}
- <p class="m">${th?"กดที่ซีฟาตเพื่อดูคำอธิบาย":"Tap a sifat to see its explanation"}</p></aside>`;
+ ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span>${bestClip("sifa:"+SIFID[k])?'<span class="hp" title="audio">🎧</span>':""}</summary><p>${esc(s.def[g])}</p>${SX[k]?`<p class="how">${esc(SX[k].how)}</p>`:""}${miniPlayer(bestClip("sifa:"+SIFID[k]))}<p><a class="m" href="#/sifat/${encodeURIComponent(k)}">${th?"เปิดหน้าซีฟาตนี้ →":"Open this sifa →"}</a></p></details>`}).join("")}
+ <p class="m">${th?"กดที่ซีฟาตเพื่อดูคำอธิบาย และฟังเสียงอาจารย์ 🎧":"Tap a sifat for its explanation and the teacher's audio 🎧"}</p></aside>`;
 }
 
 function sifCard(s,l){
@@ -1920,111 +2282,222 @@ function sifCard(s,l){
 }
 
 /* ---------- pages ---------- */
+/* ---------- shared helpers (letters · sifat · compare · quiz) ---------- */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rgS=k=>`style="--rc:var(--rg-${k})"`;
+/* the 5 opposite groups of sifat, and the 7 single extras */
+const PAIRS=[["همس","جهر"],["رخاوة","توسط","شدة"],["استفال","استعلاء"],["انفتاح","إطباق"],["ذلاقة","إصمات"]];
+const PT=[["ลม: ไหลออกหรือถูกกัก","Breath: flows or held"],["เสียง: ไหล กลาง หรือถูกกัก","Sound: flows, middle or held"],["ลิ้น: หย่อนลงหรือยกขึ้น","Tongue: lowered or raised"],["ลิ้นกับเพดาน: เปิดหรือประกบ","Tongue and palate: open or closed"],["ความคล่อง: ปลายลิ้น/ริมฝีปาก","Fluency: tip of tongue / lips"]];
+const EXTRA=["قلقلة","لين","تكرير","تفشي","استطالة","صفير","انحراف"];
+const CONF=[["tha","sin"],["sad","sin"],["sad","dad"],["dhal","zay"],["dha","dhal"],["dha","dad"],["ta","ta_emphatic"],["dal","dad"],["dal","ta_emphatic"],["ha","ha_throat"],["ayn","hamza"],["qaf","kaf"],["kha","ghayn"],["jim","shin"]];
+const sfCls=k=>SBY[k].grp==="strong"?"st":"wk";
+const gl=s=>lang==="th"?s.gloss.th:s.gloss.en.split(":")[0];
+const sfChip=(k,link)=>{const s=SBY[k];return `<${link?`a href="#/sifat/${k}"`:"span"} class="sfc ${sfCls(k)}"><span class="ar" lang="ar">${s.ar}</span><small>${esc(gl(s))}</small></${link?"a":"span"}>`};
+const sfChips=l=>`<span class="sfcs">${l.sifat.map(k=>sfChip(k,true)).join("")}</span>`;
+const balance=l=>{const sc=l.sifat.filter(k=>SBY[k].grp==="strong").length,wc=l.sifat.length-sc;return `<span class="bal" title="${sc} ${L().strong} / ${wc} ${L().weak}"><i class="st" style="flex:${sc}"></i><i class="wk" style="flex:${wc}"></i></span>`};
+let lLearned=new Set();
+const saveLL=()=>{try{localStorage.setItem("mk-lletters",JSON.stringify([...lLearned]))}catch(e){}};
+const rtt=(a,b)=>lang==="th"?a:b;
+
+/* ---------- home: the alphabet, by order or by makhraj ---------- */
+let homeView="order";
+const RDESC={
+ throat:["ลำคอ 3 จุด: ลึกสุด ء ه · กลาง ع ح · ต้น غ خ","Throat, 3 points: deepest ء ه · middle ع ح · nearest غ خ"],
+ jawf:["โพรงว่างของปากและลำคอ ใช้กับอะลิฟมัดเท่านั้น","The empty space of mouth and throat, for the madd alif only"],
+ tongue:["ลิ้น 10 จุด: โคนลิ้น กลางลิ้น ขอบลิ้น ปลายลิ้น","Tongue, 10 points: back, middle, edges and tip"],
+ lips:["ริมฝีปาก 2 จุด: ف ด้านในริมฝีปากล่าง · ب م و ริมฝีปากทั้งสอง","Lips, 2 points: ف inner lower lip · ب م و both lips"]
+};
 function homePage(){
- const x=L();
- return `<h1>${x.title}</h1><p class="muted">${x.intro}</p>
+ const x=L(), tot=LET.length, dn=LET.filter(l=>lLearned.has(l.id)).length;
+ const vb=(k,t)=>`<button data-act="hv" data-v="${k}" aria-pressed="${homeView===k}">${t}</button>`;
+ const leg=REGKEYS.map(k=>`<span class="lg" ${rgS(k)}><i style="background:var(--rc)"></i>${T(REG[k])}</span>`).join("");
+ const conf=CONF.map(p=>`<a class="lnk" href="#/compare/${p[0]}/${p[1]}"><span class="ar" lang="ar">${BY[p[0]].ar} · ${BY[p[1]].ar}</span></a>`).join(" ");
+ return `<h1>${x.title}</h1><p class="muted">${x.intro}</p>${CLIPS.length?`<a class="lnk aud-banner" href="#/audio">🎧 ${esc(btnLabel())} · ${CLIPS.length} ${rtt("คลิป","clips")}</a>`:""}
+ <div class="prog"><b>${rtt("ความคืบหน้า","Your progress")}</b><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${dn}"><i style="width:${Math.round(dn/tot*100)}%"></i></span><span>${dn} / ${tot} ${rtt("อักษร","letters")}</span></div>
+ ${mkOverview()}
  <div class="tools"><input type="search" id="q" value="${esc(q)}" placeholder="${esc(x.search)}" aria-label="${esc(x.search)}" autocomplete="off">
- <select id="rf" aria-label="${esc(x.region)}"><option value="all">${x.all}</option>${REGKEYS.map(k=>`<option value="${k}"${regF===k?" selected":""}>${T(REG[k])}</option>`).join("")}</select></div>
- <div class="grid" id="grid">${gridHtml()}</div>
-`;
+ <select id="rf" aria-label="${esc(x.region)}"><option value="all">${x.all}</option>${REGKEYS.map(k=>`<option value="${k}"${regF===k?" selected":""}>${T(REG[k])}</option>`).join("")}</select>
+ <span class="vsw">${vb("order",rtt("ตามลำดับ","In order"))}${vb("region",rtt("ตามมัครอจญ์","By makhraj"))}</span></div>
+ <div class="legend" aria-label="${rtt("สีของฐานเสียง","Makhraj colours")}">${leg}<span class="lg"><i class="balkey"></i>${rtt("แถบเล็ก = สัดส่วนซีฟาตแข็ง/อ่อน","Small bar = strong / weak sifat")}</span></div>
+ <div id="grid">${gridHtml()}</div>
+ <section><h2>${rtt("คู่อักษรที่มักสับสน","Letters that are easily confused")}</h2><p class="m">${rtt("แตะเพื่อเทียบว่าต่างกันที่ฐานเสียงหรือซีฟาตข้อใด","Tap a pair to see exactly where they differ.")}</p><p>${conf}</p></section>`;
+}
+function tile(l){
+ const x=L(), nv=howFor(l).length+vidsFor(l).length, dn=lLearned.has(l.id);
+ return `<a class="tile" ${rgS(l.region)} href="#/l/${l.id}">${dn?`<span class="done" title="${rtt("เรียนแล้ว","Learned")}">✓</span>`:""}<span class="ar g" lang="ar">${l.ar}</span><span class="n ar" lang="ar">${l.name}</span><span class="r">${l.th?esc(l.th)+" · ":""}${T(regionOf(l))}</span>${balance(l)}<span class="r">${l.sifat.length} ${x.count}${nv?" · ▶"+nv:""}</span></a>`;
 }
 function gridHtml(){
  const x=L(), s=strip(q.trim().toLowerCase());
  const list=LET.filter(l=>(regF==="all"||l.region===regF)&&(!s||[l.ar,l.id,strip(l.name),l.th,String(l.order),l.group?strip(l.group.name):""].some(f=>strip(String(f).toLowerCase()).indexOf(s)>=0)));
  if(!list.length)return `<p class="muted">${x.none}</p>`;
- return list.map(l=>{const nv=howFor(l).length+vidsFor(l).length;
-  return `<a class="tile" href="#/l/${l.id}"><span class="ar g" lang="ar">${l.ar}</span><span class="n ar" lang="ar">${l.name}</span><span class="r">${l.th?esc(l.th)+" · ":""}${T(regionOf(l))}</span><span class="r">${l.sifat.length} ${x.count}${nv?" · ▶"+nv:""}</span></a>`}).join("");
+ if(homeView==="order")return `<div class="grid">${list.map(tile).join("")}</div>`;
+ return REGKEYS.map(k=>{const a=list.filter(l=>l.region===k);if(!a.length)return "";
+  return `<section class="rgs" ${rgS(k)}><h2><span class="rgdot"></span>${T(REG[k])} <span class="ar" lang="ar">(${REG[k].ar})</span> <span class="m">${a.length} ${rtt("ตัว","letters")}</span></h2><p class="m">${esc(rtt(RDESC[k][0],RDESC[k][1]))}</p><div class="grid">${a.map(tile).join("")}</div></section>`}).join("");
 }
 
+/* ---------- letter page ---------- */
+let swHide=false,swPick={};
+function switchesHtml(l){
+ return PAIRS.map((pr,pi)=>{
+  const mine=pr.find(k=>l.set.has(k)),key=l.id+"|"+pi,pk=swPick[key];
+  const shown=!swHide||pk!==undefined;
+  const segs=pr.map(k=>{const s=SBY[k];let on=false,st="";
+   if(!swHide)on=k===mine;else if(pk!==undefined){if(k===mine){on=true;st=" ok"}else if(k===pk)st=" bad"}
+   return `<button class="seg ${sfCls(k)}${on?" on":""}${st}" data-act="swp" data-p="${pi}" data-k="${k}" aria-pressed="${on}"><span class="ar" lang="ar">${s.ar}</span><small>${esc(gl(s))}</small></button>`}).join("");
+  const note=shown&&mine?`<span class="m">${esc(T(SBY[mine].def))}</span>`:`<span class="m">${rtt("เดาว่าอักษรนี้อยู่ด้านไหน แล้วแตะ","Guess which side this letter is on, then tap.")}</span>`;
+  return `<div class="sw"><div class="swt">${esc(rtt(PT[pi][0],PT[pi][1]))}</div><div class="segs" dir="ltr">${segs}</div>${note}</div>`}).join("");
+}
 function letterPage(l){
  const x=L(), i=LET.indexOf(l), reg=regionOf(l);
  const sc=l.sifat.filter(k=>SBY[k].grp==="strong").length, wc=l.sifat.length-sc;
- const lv=DATA.strength[l.id];
- const lacks=SIF.filter(s=>!l.set.has(s.key));
+ const lv=DATA.strength[l.id], dn=lLearned.has(l.id);
  const related=(l.groupLetters||[]).filter(id=>id!==l.id);
+ const conf=CONF.filter(p=>p.indexOf(l.id)>=0).map(p=>p[0]===l.id?p[1]:p[0]);
+ const cmp=[...new Set(related.concat(conf))];
  const picker=LET.map(z=>chip(z.id,l.id)).join("");
  const vs=howFor(l);
  let mk=`<div class="chips pick" aria-label="${x.choose}">${picker}</div><div class="mkrow">${diagram(l)}${sifPanel(l)}</div>`;
  if(l.group&&l.region==="tongue")mk+=`<p><b>${x.group}:</b> <span class="ar" lang="ar" style="font-size:1.3rem">${l.group.name}</span></p>`;
+ const has=k=>l.set.has(k);
+ const extras=EXTRA.map(k=>{const s=SBY[k];return `<a class="xc ${has(k)?"on "+sfCls(k):""}" href="#/sifat/${k}"><span class="ar" lang="ar">${s.ar}</span><small>${esc(gl(s))}</small></a>`}).join("");
  return `
- <div class="hero"><p class="glyph ar" lang="ar">${l.ar}</p>
+ <div class="hero" ${rgS(l.region)}><p class="glyph ar" lang="ar">${l.ar}</p>
   <div><h1><span class="ar" lang="ar">${l.name}</span>${l.th?" · "+esc(l.th):""}</h1>
-   <div class="facts"><span class="fact">${T(reg)}</span><span class="fact">${l.sifat.length} ${x.count}</span><span class="fact">${sc} ${x.strong} / ${wc} ${x.weak}</span></div></div></div>
+   <div class="facts"><span class="fact rgf">${T(reg)}</span><span class="fact">${l.sifat.length} ${x.count}</span><span class="fact">${sc} ${x.strong} / ${wc} ${x.weak}</span>${lv?`<span class="fact">${lv==="strongest"?x.lvStrongest:x.lvWeakest}</span>`:""}</div>
+   <p class="balrow">${balance(l)}<span class="m">${rtt("ซีฟาตแข็ง","strong")} ${sc} · ${rtt("อ่อน","weak")} ${wc}</span></p>
+   ${quizCTA("letter:"+l.id,true)}</div></div>
 
+ ${teachBox(["letter:"+l.id],["region:"+l.region])}
  <section><h2>${x.h.mk}</h2>${mk}</section>
 
  ${vs.length?`<section><h2>${x.h.how}</h2><div class="vids">${vs.map(v=>vid(v,false)).join("")}</div></section>`:""}
 
  ${vidsFor(l).length?`<section><h2>${x.h.th}</h2><div class="vids">${vidsFor(l).map(v=>vid(v,false)).join("")}</div></section>`:""}
 
- <section><h2>${x.h.sf}</h2><div class="sifat">${l.sifat.map(k=>sifCard(SBY[k],l)).join("")}</div></section>
+ <section><h2>${rtt("สวิตช์ซีฟาต 5 คู่","The 5 sifat switches")}</h2>
+  <div class="bctl"><button data-act="swh" aria-pressed="${swHide}">${swHide?rtt("แสดงคำตอบทั้งหมด","Show all answers"):rtt("ซ่อนคำตอบ: ทดสอบตัวเอง","Hide answers: test yourself")}</button><span class="m">${rtt("สีส้มแดง = แข็ง · สีน้ำเงิน = อ่อน แตะที่ซีฟาตเพื่อดูอักษรอื่น ๆ ที่มีเหมือนกัน","Orange = strong · blue = weak. Tap a sifat to see every letter that has it.")}</span></div>
+  <div class="sws">${switchesHtml(l)}</div>
+  <h3>${rtt("ซีฟาตพิเศษ 7 ข้อ","The 7 special sifat")}</h3><div class="xcs">${extras}</div></section>
 
- <section><h2>${x.h.mx}</h2><div class="matrix">${SIF.map(s=>`<span class="mx ar${l.set.has(s.key)?" on":""}" lang="ar">${s.ar}</span>`).join("")}</div></section>
+ ${cmp.length?`<section><h2>${rtt("เทียบกับอักษรที่ใกล้เคียง","Compare with similar letters")}</h2>${related.length?`<div class="chips">${related.map(id=>chip(id,l.id)).join("")}</div>`:""}<p>${cmp.map(id=>`<a class="lnk" href="#/compare/${l.id}/${id}"><span class="ar" lang="ar">${l.ar} / ${BY[id].ar}</span></a>`).join(" ")}</p></section>`:""}
 
- <section><h2>${x.h.st}</h2>
-  <p>${sc} ${x.strong} / ${wc} ${x.weak}</p>
-  ${lv?`<p>${lv==="strongest"?x.lvStrongest:x.lvWeakest}</p>`:""}</section>
-
- <section><h2>${x.h.lk}</h2><p class="ar lacks" lang="ar">${lacks.map(s=>s.ar).join(" · ")}</p></section>
-
- ${related.length?`<section><h2>${x.h.rel}</h2><div class="chips">${related.map(id=>chip(id,l.id)).join("")}</div><p>${related.map(id=>`<a class="lnk" href="#/compare/${l.id}/${id}"><span class="ar" lang="ar">${l.ar} / ${BY[id].ar}</span></a>`).join(" ")}</p></section>`:""}
-
+ ${quizCTA("letter:"+l.id)}
  <div class="pn">${i>0?`<a class="lnk" href="#/l/${LET[i-1].id}">← <span class="ar" lang="ar">${LET[i-1].ar}</span> ${x.prev}</a>`:"<span></span>"}
   ${i<LET.length-1?`<a class="lnk" href="#/l/${LET[i+1].id}">${x.next} <span class="ar" lang="ar">${LET[i+1].ar}</span> →</a>`:"<span></span>"}</div>
  <footer>${x.ft}</footer>`;
 }
 
+/* ---------- sifat page ---------- */
+let sfSel="جهر",sfAnd=new Set();
+function sifatPage(k){
+ if(k&&SBY[k])sfSel=k;
+ const s=SBY[sfSel],x=L();
+ const seg=k=>`<button class="seg ${sfCls(k)}${sfSel===k?" on":""}" data-act="sfs" data-k="${k}" aria-pressed="${sfSel===k}"><span class="ar" lang="ar">${SBY[k].ar}</span><small>${esc(gl(SBY[k]))}</small></button>`;
+ const pairs=PAIRS.map((pr,pi)=>`<div class="sw"><div class="swt">${esc(rtt(PT[pi][0],PT[pi][1]))}</div><div class="segs" dir="ltr">${pr.map(seg).join("")}</div></div>`).join("");
+ const extra=EXTRA.map(k=>`<button class="xc ${sfCls(k)}${sfSel===k?" on":""}" data-act="sfs" data-k="${k}" aria-pressed="${sfSel===k}"><span class="ar" lang="ar">${SBY[k].ar}</span><small>${esc(gl(SBY[k]))}</small></button>`).join("");
+ const strip29=LET.map(l=>`<a class="lt ar${s.has.indexOf(l.id)>=0?" on":""}" lang="ar" style="--sc:var(--${sfCls(s.key)})" href="#/l/${l.id}" title="${esc(l.name)}">${l.ar}</a>`).join("");
+ const fin=SIF.map(z=>`<button class="seg ${sfCls(z.key)}${sfAnd.has(z.key)?" on":""}" data-act="sfa" data-k="${z.key}" aria-pressed="${sfAnd.has(z.key)}"><span class="ar" lang="ar">${z.ar}</span></button>`).join("");
+ const hit=sfAnd.size?LET.filter(l=>[...sfAnd].every(k=>l.set.has(k))):[];
+ const finRes=!sfAnd.size?`<p class="muted">${rtt("เลือกซีฟาตตั้งแต่ 1 ข้อขึ้นไป ระบบจะแสดงอักษรที่มีครบทุกข้อ ซีฟาตที่ตรงข้ามกันจะไม่มีอักษรใดตรง","Pick one or more sifat. The finder shows the letters that have all of them. Opposite sifat never match together.")}</p>`
+  :hit.length?`<p><b>${hit.length}</b> ${rtt("อักษร","letter(s)")}</p><div class="chips">${hit.map(l=>chip(l.id,"")).join("")}</div>`:`<p class="miss">${rtt("ไม่มีอักษรที่มีครบทุกข้อ ลองเอาบางข้อออก","No letter has all of these. Try removing one.")}</p>`;
+ const pg=String(s.page||"").replace("BOOK p.",rtt("หนังสือ หน้า ","Book p. "));
+ const back=lastLetter&&BY[lastLetter]?`<p class="backl"><a class="lnk" href="#/l/${lastLetter}">← ${rtt("กลับไปหน้าอักษร","Back to letter")} <span class="ar" lang="ar">${BY[lastLetter].ar}</span></a></p>`:"";
+ return `${back}<h1>${rtt("ซีฟาต: คุณลักษณะของเสียง","Sifat: the attributes of the sound")}</h1>
+ <p class="row"><a class="lnk" href="#memo">📖 ${rtt("สรุปไว้ท่องจำ","Memorise sheet")}</a><a class="lnk" href="#/quiz">📝 ${rtt("แบบทดสอบซีฟาต","Sifat quizzes")}</a></p>
+ <p class="muted">${rtt("ซีฟาต 18 ข้อ แบ่งเป็น 5 คู่ตรงข้ามกับอีก 7 ข้อพิเศษ อักษรทุกตัวต้องเลือกด้านหนึ่งของทุกคู่ แตะซีฟาตเพื่อให้อักษรที่มีมันสว่างขึ้น","The 18 sifat form 5 opposite groups plus 7 specials. Every letter sits on one side of every group. Tap a sifat to light up the letters that have it.")}</p>
+ <div class="legend"><span class="lg"><i class="st"></i>${rtt("แข็ง (قَوِيَّة)","Strong (qawiyyah)")}</span><span class="lg"><i class="wk"></i>${rtt("อ่อน (ضَعِيفَة)","Weak (da'ifah)")}</span></div>
+ <section><h2>${rtt("5 คู่ตรงข้าม","5 opposite groups")}</h2><div class="sws">${pairs}</div></section>
+ <section><h2>${rtt("7 ซีฟาตพิเศษ","7 special sifat")}</h2><div class="xcs">${extra}</div></section>
+ <section class="sfd" style="--sc:var(--${sfCls(s.key)})"><div class="sfdh"><span class="ar big" lang="ar">${s.ar}</span><div><h2>${esc(T(s.gloss))}</h2><span class="m">${esc(pg)}${s.opp&&s.opp!=="—"?` · ${x.opp}: <span class="ar" lang="ar">${s.opp}</span>`:""}</span></div></div>
+  <p>${esc(T(s.def))}</p>
+  ${miniPlayer(bestClip("sifa:"+SIFID[s.key]))}
+  ${memCard(s.key,true)}
+  ${teachBox(["sifa:"+SIFID[s.key]],["topic:sifat_overview"])}
+  <h3>${rtt("อักษรที่มีซีฟาตนี้","Letters with this sifat")} <span class="m">${s.has.length} / ${LET.length}</span></h3><div class="alpha">${strip29}</div>${quizCTA("sifa:"+SIFID[s.key])}</section>
+ <section><h2>${rtt("ตัวช่วยหาอักษรจากซีฟาต","Find a letter from its sifat")}</h2><div class="xcs">${fin}</div><div aria-live="polite">${finRes}</div>${sfAnd.size?`<p><button data-act="sfx">${rtt("ล้างที่เลือก","Clear")}</button></p>`:""}</section>
+ ${memSheet()}`;
+}
+
+/* ---------- compare ---------- */
 function comparePage(a,b){
  const x=L(), c=x.cmp;
- const A=BY[a]||BY.ba, B=BY[b]||BY.fa;
+ const A=BY[a]||BY.tha, B=BY[b]||BY.sin;
  const opt=cur=>LET.map(l=>`<option value="${l.id}"${l.id===cur?" selected":""}>${l.ar}  ${strip(l.name)}</option>`).join("");
- const rows=SIF.map(s=>{const ha=A.set.has(s.key),hb=B.set.has(s.key);
-  return `<tr class="${ha!==hb?"diff":""}"><td><span class="ar" lang="ar">${s.ar}</span> <span class="muted">${esc(T(s.gloss))}</span></td><td class="${ha?"yes":"no"}">${ha?"✓":"—"}</td><td class="${hb?"yes":"no"}">${hb?"✓":"—"}</td></tr>`}).join("");
- const same=SIF.filter(s=>A.set.has(s.key)&&B.set.has(s.key)).map(s=>s.ar), dif=SIF.filter(s=>A.set.has(s.key)!==B.set.has(s.key)).length;
- const gname=l=>l.group?l.group.name:"—";
- return `<h1>${c.title}</h1><p class="muted">${c.hint}</p>
- <div class="tools"><label>${c.a} <select id="ca">${opt(A.id)}</select></label><label>${c.b} <select id="cb">${opt(B.id)}</select></label></div>
- <div class="tblw"><table><thead><tr><th>${c.row}</th><th><a href="#/l/${A.id}" class="ar" style="font-size:2rem;text-decoration:none">${A.ar}</a></th><th><a href="#/l/${B.id}" class="ar" style="font-size:2rem;text-decoration:none">${B.ar}</a></th></tr></thead><tbody>
- <tr><td>${c.region}</td><td>${T(regionOf(A))}</td><td>${T(regionOf(B))}</td></tr>
- <tr><td>${c.grp}</td><td class="ar" lang="ar">${gname(A)}</td><td class="ar" lang="ar">${gname(B)}</td></tr>
- <tr><td>${c.cnt}</td><td>${A.sifat.length}</td><td>${B.sifat.length}</td></tr>${rows}</tbody></table></div>
- <p>${c.same}: <span class="ar" lang="ar">${same.join(" · ")||"—"}</span> · ${c.diff}: ${dif}</p>`;
+ const diffs=SIF.filter(s=>A.set.has(s.key)!==B.set.has(s.key));
+ const conf=CONF.map(p=>`<a class="lnk${(p[0]===A.id&&p[1]===B.id)||(p[1]===A.id&&p[0]===B.id)?" cur":""}" href="#/compare/${p[0]}/${p[1]}"><span class="ar" lang="ar">${BY[p[0]].ar} · ${BY[p[1]].ar}</span></a>`).join(" ");
+ const card=l=>`<a class="vc" ${rgS(l.region)} href="#/l/${l.id}"><span class="ar g" lang="ar">${l.ar}</span><span class="ar" lang="ar">${l.name}</span><span class="m">${T(regionOf(l))}</span>${balance(l)}</a>`;
+ const cell=(l,pr)=>{const k=pr.find(z=>l.set.has(z));return k?`<span class="cc ${sfCls(k)}"><span class="ar" lang="ar">${SBY[k].ar}</span><small>${esc(gl(SBY[k]))}</small></span>`:`<span class="cc">—</span>`};
+ const rows=PAIRS.map((pr,pi)=>{const ka=pr.find(z=>A.set.has(z)),kb=pr.find(z=>B.set.has(z));
+  return `<div class="cr2${ka!==kb?" d":""}">${cell(A,pr)}<span class="swt">${esc(rtt(PT[pi][0],PT[pi][1]))}${ka!==kb?` <b>${rtt("ต่าง","differs")}</b>`:""}</span>${cell(B,pr)}</div>`}).join("");
+ const only=(P,Q)=>SIF.filter(s=>P.set.has(s.key)&&!Q.set.has(s.key)).map(s=>sfChip(s.key,true)).join("")||`<span class="m">—</span>`;
+ const both=SIF.filter(s=>A.set.has(s.key)&&B.set.has(s.key)).map(s=>sfChip(s.key,true)).join("")||`<span class="m">—</span>`;
+ const tbl=SIF.map(s=>{const ha=A.set.has(s.key),hb=B.set.has(s.key);return `<tr class="${ha!==hb?"diff":""}"><td><span class="ar" lang="ar">${s.ar}</span> <span class="muted">${esc(T(s.gloss))}</span></td><td class="${ha?"yes":"no"}">${ha?"✓":"—"}</td><td class="${hb?"yes":"no"}">${hb?"✓":"—"}</td></tr>`}).join("");
+ const same=A.region===B.region;
+ return `<h1>${c.title}</h1><p class="muted">${rtt("เลือกคู่ที่มักสับสน หรือเลือกอักษรเอง แถวที่เน้นคือจุดที่ต้องระวัง","Pick a commonly confused pair or choose your own. Highlighted rows are what to watch.")}</p>
+ <p class="confs">${conf}</p>
+ <div class="tools"><label>${c.a} <select id="ca">${opt(A.id)}</select></label><button data-act="cswap" aria-label="${rtt("สลับ","Swap")}">⇄</button><label>${c.b} <select id="cb">${opt(B.id)}</select></label></div>
+ <div class="vs">${card(A)}<div class="vm"><b>${diffs.length}</b><span>${rtt("ซีฟาตที่ต่างกัน จาก 18","of 18 sifat differ")}</span><span class="m">${same?rtt("ฐานเสียงหลักเดียวกัน","Same main region"):rtt("ฐานเสียงหลักต่างกัน","Different main regions")}</span></div>${card(B)}</div>
+ <section><h2>${rtt("ต่างกันตรงไหน","Where they differ")}</h2>
+  ${diffs.length?`<p class="dsum">${diffs.map(s=>`<span class="dd">${sfChip(s.key,true)}<span class="m" dir="ltr">${rtt("เฉพาะ","only")} <span class="ar" lang="ar">${A.set.has(s.key)?A.ar:B.ar}</span></span></span>`).join("")}</p>`:`<p>${rtt("ซีฟาตเหมือนกันทั้งหมด ให้แยกด้วยฐานเสียง","Identical sifat: tell them apart by makhraj.")}</p>`}
+  <div class="cmpl"><span class="ar" lang="ar">${A.ar}</span><span></span><span class="ar" lang="ar">${B.ar}</span></div>${rows}</section>
+ <section><h2>${rtt("แผนภาพ: เฉพาะตัวแรก · เหมือนกัน · เฉพาะตัวที่สอง","Overlap: only first · shared · only second")}</h2>
+  <div class="venn"><div class="vn"><h3><span class="ar" lang="ar">${A.ar}</span> ${rtt("เท่านั้น","only")}</h3>${only(A,B)}</div><div class="vn mid"><h3>${rtt("เหมือนกัน","Shared")}</h3>${both}</div><div class="vn"><h3><span class="ar" lang="ar">${B.ar}</span> ${rtt("เท่านั้น","only")}</h3>${only(B,A)}</div></div></section>
+ <details class="dt"><summary>${rtt("ดูตารางเต็ม","Full table")}</summary><div class="tblw"><table><thead><tr><th>${c.row}</th><th><a href="#/l/${A.id}" class="ar" style="font-size:2rem;text-decoration:none">${A.ar}</a></th><th><a href="#/l/${B.id}" class="ar" style="font-size:2rem;text-decoration:none">${B.ar}</a></th></tr></thead><tbody>
+ <tr><td>${c.region}</td><td>${T(regionOf(A))}</td><td>${T(regionOf(B))}</td></tr>${tbl}</tbody></table></div></details>`;
 }
 
 /* ---------- quiz ---------- */
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-let quiz=null;
-function makeQuiz(){
- const qs=[];
- for(let n=0;n<10;n++){
-  const t=n%3, l=pick(LET);
-  if(t===0){qs.push({t:"mk",l:l.id,opts:REGKEYS,ans:l.region})}
-  else if(t===1){const s=pick(SIF), has=Math.random()<.5;
-   const cand=LET.filter(z=>z.set.has(s.key)===has);const L2=pick(cand);
-   qs.push({t:"has",l:L2.id,s:s.key,opts:["yes","no"],ans:has?"yes":"no"})}
-  else{const s=pick(SIF.filter(z=>z.has.length<LET.length&&z.has.length>0));
-   const good=BY[pick(s.has)], bad=shuffle(LET.filter(z=>!z.set.has(s.key))).slice(0,3);
-   qs.push({t:"which",s:s.key,opts:shuffle([good].concat(bad)).map(z=>z.id),ans:good.id})}
- }
- quiz={qs,i:0,score:0,pick:null};
+let quiz=null,qMode="mix",qBest=0;
+try{qBest=+localStorage.getItem("mk-qbest")||0}catch(e){}
+function genQ(t){
+ if(t==="mk"){const l=pick(LET);return {t,l:l.id,opts:REGKEYS,ans:l.region}}
+ if(t==="has"){const s=pick(SIF),has=Math.random()<.5,L2=pick(LET.filter(z=>z.set.has(s.key)===has));return {t,l:L2.id,s:s.key,opts:["yes","no"],ans:has?"yes":"no"}}
+ if(t==="which"){const s=pick(SIF.filter(z=>z.has.length<LET.length&&z.has.length>0)),good=BY[pick(s.has)],bad=shuffle(LET.filter(z=>!z.set.has(s.key))).slice(0,3);return {t,s:s.key,opts:shuffle([good].concat(bad)).map(z=>z.id),ans:good.id}}
+ if(t==="mystery"){const l=pick(LET),cnt=k=>SBY[k].has.length,rare=l.sifat.slice().sort((a,b)=>cnt(a)-cnt(b)).slice(0,6),clues=shuffle(rare).slice(0,3);
+  const d=shuffle(LET.filter(z=>z.id!==l.id&&!clues.every(k=>z.set.has(k)))).slice(0,3);
+  return {t,clues,l:l.id,opts:shuffle([l].concat(d)).map(z=>z.id),ans:l.id}}
+ let a,b,own;
+ for(let n=0;n<30;n++){const p=pick(CONF);a=Math.random()<.5?p[0]:p[1];b=a===p[0]?p[1]:p[0];own=SIF.filter(s=>BY[a].set.has(s.key)&&!BY[b].set.has(s.key));if(own.length)break}
+ const ans=pick(own).key,pool=SIF.filter(s=>!(BY[a].set.has(s.key)&&!BY[b].set.has(s.key)));
+ return {t:"diff",a,b,opts:shuffle([ans].concat(shuffle(pool).slice(0,3).map(s=>s.key))),ans};
 }
+function makeQuiz(){
+ const ts=shuffle({mix:["mk","has","which","mystery","diff"],mk:["mk"],sifat:["has","which"],mystery:["mystery"],diff:["diff"]}[qMode]);
+ const qs=[];for(let n=0;n<10;n++)qs.push(genQ(ts[n%ts.length]));
+ quiz={qs,i:0,score:0,streak:0,best:0,pick:null,wrong:[]};
+}
+function qSubjects(q){return q.t==="which"?[q.ans]:q.t==="diff"?[q.a,q.b]:[q.l]}
 function quizPage(){
- const x=L(), Q=x.quiz;
+ const x=L(),Q=x.quiz;
  if(!quiz)makeQuiz();
- if(quiz.i>=quiz.qs.length)return `<h1>${Q.title}</h1><div class="q"><h2>${Q.done}</h2><p class="big">${quiz.score} / ${quiz.qs.length}</p><button data-act="restart">${Q.start}</button></div>`;
- const q0=quiz.qs[quiz.i];
- let head="",opts="";
- if(q0.t==="mk"){head=`${Q.mk("")}<div class="ar big" lang="ar">${BY[q0.l].ar}</div>`;opts=q0.opts.map(k=>[k,T(REG[k])])}
- else if(q0.t==="has"){head=`${Q.has(`<span class="ar" lang="ar" style="font-size:1.8rem">${BY[q0.l].ar}</span>`,`<span class="ar" lang="ar" style="font-size:1.4rem">${SBY[q0.s].ar}</span>`)}`;opts=[["yes",Q.yes],["no",Q.no]]}
- else{head=Q.which(`<span class="ar" lang="ar" style="font-size:1.4rem">${SBY[q0.s].ar}</span>`);opts=q0.opts.map(id=>[id,`<span class="ar" lang="ar" style="font-size:1.8rem">${BY[id].ar}</span> ${esc(strip(BY[id].name))}`])}
+ const hub=quizHub();
+ const MODES=[["mix",rtt("ผสม","Mixed")],["mk",rtt("ฐานเสียง","Makhraj")],["sifat",rtt("ซีฟาต","Sifat")],["mystery",rtt("อักษรปริศนา","Mystery letter")],["diff",rtt("แยกคู่ที่สับสน","Confusable pairs")]];
+ const modes=`<div class="modes slim" role="group" aria-label="${rtt("โหมด","Mode")}">${MODES.map(m=>`<button data-act="qm" data-v="${m[0]}" aria-pressed="${qMode===m[0]}">${m[1]}</button>`).join("")}</div>`;
+ if(quiz.i>=quiz.qs.length){
+  const subj=[...new Set(quiz.wrong.reduce((a,q)=>a.concat(qSubjects(q)),[]))];
+  return `<h1>${Q.title}</h1>${hub}${modes}<div class="q"><h2>${Q.done}</h2><p class="big">${quiz.score} / ${quiz.qs.length}</p>
+  <p>${rtt("ต่อเนื่องสูงสุดรอบนี้","Best streak this round")}: <b>${quiz.best}</b> · ${rtt("คะแนนสูงสุดของคุณ","Your best score")}: <b>${qBest}</b></p>
+  ${subj.length?`<h3>${rtt("ทบทวนอักษรเหล่านี้","Review these letters")}</h3><div class="chips">${subj.map(id=>chip(id,"")).join("")}</div>`:`<p>${rtt("ถูกทุกข้อ ยอดเยี่ยม","All correct. Excellent.")}</p>`}
+  <p><button data-act="restart">${Q.start}</button></p></div>`;
+ }
+ const q0=quiz.qs[quiz.i],A_=s=>`<span class="ar" lang="ar" style="font-size:1.5rem">${s}</span>`;
+ let head="",opts=[];
+ if(q0.t==="mk"){head=`${Q.mk("")}<div class="ar big" lang="ar">${BY[q0.l].ar}</div>`;opts=q0.opts.map(k=>[k,T(REG[k]),k])}
+ else if(q0.t==="has"){head=Q.has(`<span class="ar" lang="ar" style="font-size:1.8rem">${BY[q0.l].ar}</span>`,A_(SBY[q0.s].ar));opts=[["yes",Q.yes],["no",Q.no]]}
+ else if(q0.t==="which"){head=Q.which(A_(SBY[q0.s].ar));opts=q0.opts.map(id=>[id,`<span class="ar" lang="ar" style="font-size:1.8rem">${BY[id].ar}</span> ${esc(strip(BY[id].name))}`])}
+ else if(q0.t==="mystery"){head=`${rtt("ฉันคืออักษรใด? ฉันมีซีฟาตเหล่านี้","Who am I? I have these sifat")}<div class="sfcs">${q0.clues.map(k=>sfChip(k)).join("")}</div>`;opts=q0.opts.map(id=>[id,`<span class="ar" lang="ar" style="font-size:1.8rem">${BY[id].ar}</span> ${esc(strip(BY[id].name))}`])}
+ else{head=`${rtt("ซีฟาตใดที่","Which sifat does")} <span class="ar" lang="ar" style="font-size:1.8rem">${BY[q0.a].ar}</span> ${rtt("มี แต่","have that")} <span class="ar" lang="ar" style="font-size:1.8rem">${BY[q0.b].ar}</span> ${rtt("ไม่มี?","does not?")}`;opts=q0.opts.map(k=>[k,`<span class="ar" lang="ar" style="font-size:1.5rem">${SBY[k].ar}</span> ${esc(gl(SBY[k]))}`])}
  const done=quiz.pick!==null;
- const btns=opts.map(o=>`<button data-act="ans" data-v="${o[0]}"${done?" disabled":""} class="${done?(o[0]===q0.ans?"right":(o[0]===quiz.pick?"wrong":"")):""}">${o[1]}</button>`).join("");
+ const btns=opts.map(o=>`<button data-act="ans" data-v="${o[0]}"${done?" disabled":""} ${o[2]?rgS(o[2]):""} class="${done?(o[0]===q0.ans?"right":(o[0]===quiz.pick?"wrong":"")):""}">${o[1]}</button>`).join("");
  let fb="";
- if(done){const ok=quiz.pick===q0.ans;
-  const subj=q0.t==="which"?BY[q0.ans]:BY[q0.l];
-  fb=`<p><b>${ok?Q.right:Q.wrong}</b> · <span class="ar" lang="ar">${subj.ar}</span>: <span class="ar" lang="ar">${subj.sifat.map(k=>SBY[k].ar).join(" · ")}</span></p><button data-act="nextq">${Q.next}</button>`}
- return `<h1>${Q.title}</h1><div class="q"><p class="m">${Q.q} ${quiz.i+1} ${Q.of} ${quiz.qs.length} · ${Q.score} ${quiz.score}</p><p>${head}</p><div class="opts">${btns}</div>${fb}</div>`;
+ if(done){const ok=quiz.pick===q0.ans;let ex="";
+  if(q0.t==="diff"){const own=SIF.filter(s=>BY[q0.a].set.has(s.key)!==BY[q0.b].set.has(s.key));ex=`<div class="sfcs">${own.map(s=>sfChip(s.key,true)).join("")}</div><p class="m">${rtt("ซีฟาตที่ต่างกันของสองอักษรนี้","All sifat that differ between these two")} · <a href="#/compare/${q0.a}/${q0.b}">${rtt("เปิดหน้าเทียบ","open compare")}</a></p>`}
+  else{const subj=q0.t==="which"?BY[q0.ans]:BY[q0.l];ex=`<p><a class="ar" lang="ar" style="font-size:1.6rem;text-decoration:none" href="#/l/${subj.id}">${subj.ar}</a> ${T(regionOf(subj))}</p>${sfChips(subj)}`}
+  fb=`<div class="fb ${ok?"ok":"no"}"><p><b>${ok?Q.right:Q.wrong}</b></p>${ex}</div><button data-act="nextq">${quiz.i+1<quiz.qs.length?Q.next:rtt("ดูผล","See result")}</button>`}
+ const dots=quiz.qs.map((z,i)=>`<i class="${i<quiz.i?"p":i===quiz.i?"c":""}"></i>`).join("");
+ return `<h1>${Q.title}</h1>${hub}${modes}<div class="q"><div class="qhead"><span class="qdots" aria-label="${quiz.i+1}/${quiz.qs.length}">${dots}</span><span class="m">${Q.score} ${quiz.score} · ${rtt("ต่อเนื่อง","Streak")} ${quiz.streak}🔥</span></div>
+ <p>${head}</p><div class="opts">${btns}</div>${fb}</div>`;
 }
 
 function howPage(){
@@ -2055,8 +2528,996 @@ function sourcesPage(){
 `;
 }
 
+
+/* ---------- tajweed (book ch. 6–16): learning path · rule finder · harakah counter · colour reading · practice ---------- */
+const RL={th:{nav:"หลักตัจญ์วีด"},en:{nav:"Tajweed rules"}};
+const tt=(a,b)=>lang==="th"?a:b;
+const RG={
+ hr:{ch:"6",th:"สระ",en:"Vowels",v:["สระ","Vowel"],s:["สระ 11 ชนิด: อัศลียะฮ์ 3 (ดั้งเดิม ไม่เปลี่ยนเสียง) และฟัรอียะฮ์ 8 (กิ่งก้านสาขา)","11 vowel signs: 3 original (asliyyah) and 8 derived (far'iyyah)."]},
+ izh:{ch:"7",th:"อิซฮาร",en:"Izhar",v:["ชัด","Clear"],s:["อ่านให้ชัดตามฐานเสียง ไม่กล้ำ ไม่หน่วงเสียง","Pronounce clearly from the makhraj: no merging, no ghunnah."]},
+ idg:{ch:"8",th:"อิดฆอม",en:"Idgham",v:["กลืน","Merge"],s:["กลืนอักษรแรกเข้าไปในอักษรถัดไป บางชนิดมีฆุนนะฮ์","Merge the first letter into the next; some kinds keep ghunnah."]},
+ ikh:{ch:"9",th:"อิคฟาอ์",en:"Ikhfa",v:["ซ่อน","Hide"],s:["ซ่อนเสียงนูนหรือมีม อยู่ระหว่างชัดกับกลืน พร้อมฆุนนะฮ์","Hide the nun or mim, between clear and merged, with ghunnah."]},
+ iql:{ch:"10",th:"อิกลาบ",en:"Iqlab",v:["เปลี่ยน","Convert"],s:["นูนตายหรือตันวีนพบ ب เปลี่ยนเป็นเสียงมีม","Nun sakinah or tanwin before ب turns into a mim sound."]},
+ gh:{ch:"11–12",th:"ฆุนนะฮ์",en:"Ghunnah",v:["เสียงจมูก","Nasal"],s:["กฎที่จำเป็นต้องหน่วงเสียงจากโพรงจมูก","Rules that require the nasal sound (ghunnah)."]},
+ md:{ch:"13",th:"มัด (ความยาว)",en:"Madd (length)",v:["ยืด","Stretch"],s:["ความยาวของเสียง ตั้งแต่ 2 ถึง 6 ฮารอกะห์","How long a sound is held: from 2 to 6 harakat."]},
+ ra:{ch:"14",th:"อักษรรออ์",en:"The letter ر",v:["หนา / บาง","Heavy / light"],s:["รออ์อ่านบาง 3 ลักษณะ อ่านหนา 6 ลักษณะ","ر is light in 3 cases and heavy in 6."]},
+ lam:{ch:"15",th:"ลามในพระนามอัลลอฮ์",en:"The lam in اللّٰه",v:["หนา / บาง","Heavy / light"],s:["หนาหลังฟัตหะฮ์หรือดอมมะฮ์ บางหลังกัสเราะฮ์","Heavy after fathah or dammah, light after kasrah."]},
+ sk:{ch:"16",th:"ซักตะฮ์",en:"Saktah",v:["หยุดสั้น","Pause"],s:["หยุดเสียงชั่วครู่โดยไม่หายใจ มี 4 แห่งในสายฮัฟศ์","A brief pause without breath, in 4 places (Hafs)."]}
+};
+const GK=Object.keys(RG);
+const gS=g=>`style="--gc:var(--g-${g})"`;
+
+/* rule catalogue: [id,group,arabic,th,en,descTh,descEn,letters,len(th|en),examples,noteTh,noteEn] */
+const RULES=[
+["fatha","hr","الْفَتْحَة","ฟัตหะฮ์ (เปิด)","Fathah (open)","เปิดปากอย่างเดียวเมื่อตกบนอักษรใด ๆ ไม่ให้หู่ริมฝีปากช่วย ต้องระวังเป็นพิเศษกับอักษร خ ص ض غ ط ق ظ ر ให้ออกเสียงตามฐานเกิดของมัน","Open the mouth only, on any letter; do not let the lips round. Take special care on the heavy letters خ ص ض غ ط ق ظ ر.","خ ص ض غ ط ق ظ ر","",["لَا يَجُوزُ ضَمُّ الشَّفَتَيْنِ","وَوَجَدَكَ عَائِلًا فَأَغْنَى"],"",""],
+["kasra","hr","الْكَسْرَة","กัสเราะฮ์ (แตก/แบะ)","Kasrah (split)","แบะริมฝีปากล่าง พร้อมหย่อนปลายลิ้นลงมาสู่โคนฟัน ต้องแบะริมฝีปากอย่างเดียวไม่ว่าอักษรใด เป็นสระอัศลียะฮ์ที่ไม่เปลี่ยนเสียง","Spread the lower lip and let the tongue tip drop to the teeth roots. It is an original vowel and never changes its sound.","","",["بِنِعْمَةِ","عَلَيْهِمْ"],"อ่าน “อ้าลัยฮิม” ไม่ใช่ “อ้าลัยเฮิม”","Read “alayhim”, not “alayhem”."],
+["damma","hr","الضَّمَّة","ดอมมะฮ์ (รวม)","Dammah (gather)","หู่ริมฝีปากทั้งสองข้างแล้วจึงออกเสียง ไม่เปลี่ยนแปลงใด ๆ","Round and gather both lips before sounding the letter; nothing changes.","","",["يَدُعُّ الْيَتِيمَ","وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى"],"อ่าน “ยาดุ๊อุลยาตีม” ไม่ใช่ “ยาด๊ะอุล”","Read “yadu‘ul yatim” with a true dammah."],
+["tanwin","hr","التَّنْوِين","ตันวีน (สระซ้อน 3 แบบ)","Tanwin (the 3 doubled vowels)","ฟัตหะตัยน์ (เปิดสอง) กัสเราะตัยน์ (แบะสอง) ดอมมะตัยน์ (หู่สอง) เปิดเสียงขึ้นโพรงจมูก เสียงนูนสกดท้ายอักษร","Fathatayn, kasratayn and dammatayn: the vowel followed by a nun sound that rises to the nasal cavity.","","",["سَمِيعًا بَصِيرًا","مَاءٍ وَاحِدٍ","أَزْوَاجٌ مُطَهَّرَةٌ"],"",""],
+["sukun","hr","السُّكُون","สุกูน (หยุดนิ่ง)","Sukun (stopping)","อักษรที่มีสุกูนหยุดหรือตายนิ่ง ไม่มีเสียงขึ้นมาอีก อักษร قلقلة เมื่อมีสุกูนจะมีเสียงสะท้อน และอักษรฮัมซุนเมื่อมีสุกูนต้องมีเสียงพ่นลม","The letter stops dead. Qalqalah letters echo when silent, and the whispered letters keep their breath.","","",["فَحَثَّهُ شَخْصٌ سَكَتَ"],"",""],
+["shadda","hr","الشَّدَّة","ชัดดะฮ์ (ซ้ำอักษร) 4 ชนิด","Shaddah (doubling): 4 kinds","สระที่เน้นหนักจนกระทั่งกลายเป็นเสียงขึ้นมาอีก 4 ชนิด: เน้นมาก (ل ร ทุกกรณี) · เน้นช้า ๆ (ن م ไม่ต้องรีบ) · ไม่มีการเน้น (ชัดดะฮ์ของอิดฆอม) · เน้นปานกลาง (อักษรอื่น)","Four kinds: very heavy (ل ر always), slow (ن م, with ghunnah), none (the shaddah that marks idgham), and normal (all other letters).","","",["كُلٌّ لَهُ قَانِتُونَ","إِنَّ مَعَ الْعُسْرِ يُسْرًا","مِنْ وَاقٍ","فَسَوَّى"],"",""],
+["izh_halq","izh","الْإِظْهَار الْحَلْقِيّ","อิซฮารฮัลกี","Izhar halqi (throat)","ออกเสียงนูนตาย/ตันวีนให้ชัด เมื่อพบอักษรที่มีฐานเกิดจากลำคอ 6 ตัว ไม่หน่วงเสียง","Pronounce the nun clearly when it meets one of the 6 throat letters. No ghunnah.","ء ه ع ح غ خ","ไม่หน่วงเสียง|No ghunnah",["كُلٌّ آمَنَ","عَزِيزٌ غَفُورٌ","عَلِيمٌ حَكِيمٌ","فَمَنْ خَافَ","مِنْ غِلٍّ","يَوْمَئِذٍ خَاشِعَةٌ"],"คำรวม: أَخْحَ هَعَ غْ","Mnemonic letters: ء ه ع ح غ خ"],
+["izh_shaf","izh","الْإِظْهَار الشَّفَوِيّ","อิซฮารชะฟะวี","Izhar shafawi (lips)","อ่านชัดที่สองริมฝีปาก ได้แก่ มีมสุกูนพบกับอักษรอาหรับทั้งหมด นอกจาก م และ ب","Mim sakinah is clear before every letter except م and ب.","ทุกอักษร ยกเว้น ب م|All except ب م","ไม่หน่วงเสียง|No ghunnah",["فَلَهُمْ أَجْرٌ","لَعَلَّكُمْ تُفْلِحُونَ","لَهُمْ جَنَّاتٌ","أَمْ حَسِبْتُمْ","وَلَهُمْ رِزْقُهُمْ"],"",""],
+["izh_ashadd","izh","الْإِظْهَار الشَّفَوِيّ الْأَشَدّ","อิซฮารชะฟะวีอัชฎัด","Izhar shafawi (strongest)","มีมสุกูนพบอักษร و หรือ ف ให้อ่านชัดเจนพร้อมเน้น โดยไม่กล้ำและไม่หน่วงเสียง","Mim sakinah before و or ف is read extra clearly, without merging.","و ف","ไม่หน่วงเสียง|No ghunnah",["لَكُمْ دِينُكُمْ وَلِيَ دِينِ","هُمْ فِيهَا خَالِدُونَ"],"",""],
+["izh_mutlaq","izh","الْإِظْهَار الْمُطْلَق","อิซฮารมุฏลัก","Izhar mutlaq","ลามสุกูนหรือรออ์สุกูนพบอักษรนูน ทั้งในคำเดียวกันหรือต่างคำ ต้องอ่านชัดโดยสิ้นเชิง เพราะฐานเกิดใกล้กันจนอาจเข้าใจผิดว่าเป็นอิดฆอม","Lam sakinah or ra sakinah meeting ن, in one word or across words, is read fully clear: the makharij are close, so it could be mistaken for idgham.","لْ رْ + ن","ไม่หน่วงเสียง|No ghunnah",["وَجَعَلْنَا النَّهَارَ مَعَاشًا","أَرْسَلْنَا","قُلْ نَعَمْ","وَقَرْنَ فِي بُيُوتِكُنَّ","إِنَّا أَنْزَلْنَاهُ"],"",""],
+["izh_qamar","izh","إِظْهَار الْقَمَرِيَّة","อิซฮารก่อมะรียะฮ์","Izhar qamariyyah (moon letters)","ลามของ ال เมื่อพบอักษรก่อมะรียะฮ์ 14 ตัว ให้อ่านลามชัด “เปรียบเหมือนดวงจันทร์ที่ยังเห็นอยู่บนท้องฟ้า”","The lam of ال is pronounced before the 14 moon letters, like the moon staying visible in the sky.","ا ب ج ح خ ع غ ف ق ك م و ه ي","ไม่หน่วงเสียง|No ghunnah",["الْحَمْدُ","الْغَفُورُ","الْأَرْضُ","الْكَرِيمُ","الْجَنَّةُ","الْفَتَّاحُ","الْمَلِكُ"],"คำรวม: اِبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ","Mnemonic: اِبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ"],
+["izh_am","izh","الْإِظْهَار الْعَامّ","อิซฮารอาม","Izhar 'aam (general)","การอ่านชัดทั่วไปของอักษรตายทุกตัว ออกเสียงให้ชัดทั้งมัครอจญ์ ซีฟาต สระ และลำดับเสียงสูงต่ำ","General clear pronunciation of all silent letters, with correct makhraj, sifat and vowel.","","",["بَلْ هُمْ قَوْمٌ يَعْدِلُونَ","وَاضْرِبْ لَهُمْ مَثَلًا","أَصْحَابَ الْقَرْيَةِ"],"",""],
+["izh_jaiz","izh","الْإِظْهَار الْجَائِز","อิซฮารญาอิซ","Izhar ja'iz (permitted)","มีมสุกูนพบอักษรยา ให้อ่านชัดทั้งสองตัว ห้ามกล้ำหรืออ่านปนกันแบบอิดฆอม (แยกชื่อออกมาจากอิซฮารชะฟะวี)","Mim sakinah before ي: both letters stay clear; merging is forbidden. Named separately from izhar shafawi.","مْ + ي","ไม่หน่วงเสียง|No ghunnah",["أَلَمْ يَجِدْكَ","أَلَمْ يَجْعَلْ كَيْدَهُمْ"],"",""],
+["izh_idgham","izh","إِظْهَار الْإِدْغَام","อิซฮารอิดฆอม","Izhar al-idgham","นูนตายพบ ي หรือ و ในคำเดียวกัน ต้องอ่านนูนชัด ไม่กล้ำ มี 4 คำในอัลกุรอานเท่านั้น","Nun sakinah before ي or و in the same word is clear. Only 4 words in the Qur'an.","ي و","ไม่หน่วงเสียง|No ghunnah",["دُنْيَا","بُنْيَانٌ","قِنْوَانٌ","صِنْوَانٌ"],"",""],
+["idg_gh","idg","الْإِدْغَام مَعَ الْغُنَّة","อิดฆอมมะอัลฆุนนะฮ์","Idgham with ghunnah","กล้ำพร้อมหน่วงเสียง นูนตายหรือตันวีนพบ ي و م ن","Merge with ghunnah when nun sakinah or tanwin meets ي و م ن.","ي و م ن","2–3 ฮารอกะห์|2–3 harakat",["مِنْ يَقُولُ","مِنْ وَلِيٍّ","كُلٌّ يَجْرِي","مِنْ مَرْقَدِنَا","يَوْمَئِذٍ نَاعِمَةٌ","رَحِيمٌ وَدُودٌ"],"คำรวม: يَنْمُو","Mnemonic: يَنْمُو"],
+["idg_mim","idg","إِدْغَام الْمِثْلَيْنِ الصَّغِير","อิดฆอมมีมเล็ก","Idgham saghir (mim + mim)","มีมสุกูนพบมีมมีสระ กล้ำพร้อมหน่วงเสียง","Mim sakinah meets a voweled mim: merge with ghunnah.","م + م","2–3 ฮารอกะห์|2–3 harakat",["وَلَكُمْ مَا كَسَبْتُمْ","إِنَّهَا عَلَيْهِمْ مُؤْصَدَةٌ","يَرْزُقُكُمْ مِنَ السَّمَاءِ"],"",""],
+["idg_bila","idg","الْإِدْغَام بِلَا غُنَّة","อิดฆอมบิลาฆุนนะฮ์","Idgham without ghunnah","กล้ำโดยไม่หน่วงเสียง นูนตายหรือตันวีนพบ ل หรือ ر","Merge with no ghunnah when nun sakinah or tanwin meets ل or ر.","ل ر","ไม่หน่วงเสียง|No ghunnah",["مِنْ رَبِّهِمْ","يَوْمَئِذٍ لَخَبِيرٌ","هُمَزَةٍ لُمَزَةٍ"],"",""],
+["idg_mith","idg","إِدْغَام الْمُتَمَاثِلَيْنِ","อิดฆอมมุตะมาซิลัยน์","Idgham mutamathilayn","กล้ำอักษรที่เหมือนกัน (นอกจากมีม) ไม่หน่วงเสียง เงื่อนไข: ไม่ใช่ฮาซากาตะฮ์ ไม่ใช่มีมตายพบมีม ไม่ใช่อักษรมัด และอักษรแรกต้องสุกูน","Two identical letters (not mim) merge without ghunnah. The first must be silent and not a madd letter.","بْ + ب · تْ + ت · لْ + ل","ไม่หน่วงเสียง|No ghunnah",["اضْرِبْ بِعَصَاكَ","فَمَا رَبِحَتْ تِجَارَتُهُمْ","يُدْرِكْكُمُ الْمَوْتُ","وَقَدْ دَخَلُوا بِالْكُفْرِ"],"",""],
+["idg_muq","idg","إِدْغَام الْمُتَقَارِبَيْنِ","อิดฆอมมุตะก่อริบัยน์","Idgham mutaqaribayn","ลามสุกูนพบ ر เป็นอักษรที่ใกล้กันในมัครอจญ์และซีฟาต","Lam sakinah merges into ر (close makhraj and sifat).","لْ + ر","",["بَلْ رَفَعَهُ اللَّهُ إِلَيْهِ"],"",""],
+["idg_jtam","idg","إِدْغَام الْمُتَجَانِسَيْنِ التَّامّ","อิดฆอมมุตะญานิสัยน์ ตาม","Idgham mutajanisayn (complete)","กล้ำสมบูรณ์ของอักษรชนิดเดียวกัน ตัวแรกมีซีฟาตเล็กหรืออ่อนกว่าตัวหลัง","Same-makhraj letters merge completely; the first has the weaker sifat.","تْ + د · ثْ + ذ · تْ + ط · ذْ + ظ","",["قَالَتْ طَائِفَةٌ","أُجِيبَتْ دَعْوَتُكُمَا","يَلْهَثْ ذَلِكَ","إِذْ ظَلَمْتُمْ"],"",""],
+["idg_jnaq","idg","إِدْغَام الْمُتَجَانِسَيْنِ النَّاقِص","อิดฆอมมุตะญานิสัยน์ นากิศ","Idgham mutajanisayn (incomplete)","กล้ำไม่สมบูรณ์ ตัวแรกใหญ่กว่า จึงกล้ำได้ 50% ในอัลกุรอานมี 4 คำ","Incomplete merging: the first letter is stronger, so it merges only partly.","طْ + ت · قْ + ك","",["أَحَطْتُ","بَسَطْتَ","فَرَّطْتُمْ","أَلَمْ نَخْلُقْكُمْ"],"",""],
+["idg_shams","idg","إِدْغَام الشَّمْسِيَّة","อิดฆอมชัมซียะฮ์","Idgham shamsiyyah (sun letters)","ลามของ ال กล้ำเข้าอักษรชัมซียะฮ์ 14 ตัว และอักษรนั้นต้องมีชัดดะฮ์เสมอ","The lam of ال merges into the following sun letter, which carries a shaddah.","ت ث د ذ ر ز س ش ص ض ط ظ ل ن","",["الطَّيِّبُ","الثَّابِتُ","الصَّالِحُونَ","الرَّحْمَنُ","الشَّمْسُ","اللَّيْلُ","الزَّكَاةُ","الظَّهِيرَةُ"],"",""],
+["idg_am","idg","الْإِدْغَام الْعَامّ","อิดฆอมอาม","Idgham 'aam (general)","กล้ำของอักษรที่ถูกสะกดด้วยชัดดะฮ์ทั่ว ๆ ไป ให้พิจารณาที่ชัดดะฮ์และซีฟาตของอักษรนั้น","The general doubling of any letter carrying a shaddah; judge by its sifat.","","",["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","فَاتَّقُوا النَّارَ الَّتِي"],"",""],
+["ikh_haq","ikh","الْإِخْفَاء الْحَقِيقِيّ","อิคฟาอ์ฮะกีกี (15 อักษร)","Ikhfa haqiqi (15 letters)","ซ่อนเสียงนูนสุกูนหรือตันวีนเมื่อพบอักษรอิคฟาอ์ 15 ตัว อยู่ระหว่างอิซฮารกับอิดฆอม ไม่มีชัดดะฮ์ หน่วงเสียง","Hide the nun between izhar and idgham, without a shaddah, with ghunnah.","ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك","2–3 ฮารอกะห์|2–3 harakat",["صَبْرًا جَمِيلًا","إِنْ جَاءَكُمْ","فَإِنْ زَلَلْتُمْ","أَنْ سَلَامٌ عَلَيْكُمْ","يَوْمَئِذٍ زُرْقًا"],"ห้ามยกปลายลิ้นแตะโคนฟันบนก่อน ت د ط และห้ามยกโคนลิ้นจนเป็นเสียง “ง” ก่อน ق ك","Do not touch the gum before ت د ط, and do not let it become “ng” before ق ك."],
+["ikh_a","ikh","الْإِخْفَاء الْأَعْلَى","อิคฟาอ์ระดับสูง (ใกล้)","Ikhfa a'la (near)","ซ่อนเสียงใกล้นูน ให้เสียงขึ้นโพรงจมูกมากกว่าออกทางปาก","Hidden close to the nun; more sound through the nose.","ط د ت","2–3 ฮารอกะห์|2–3 harakat",["حَيَاةً طَيِّبَةً","قِنْوَانٌ دَانِيَةٌ","جَنَّاتٍ تَجْرِي"],"ก่อน ت د ط ห้ามยกปลายลิ้นแตะโคนฟันบนจนนูนชัดขึ้นมา","Before ت د ط do not press the tongue tip on the upper gum so the nun becomes audible."],
+["ikh_d","ikh","الْإِخْفَاء الْأَدْنَى","อิคฟาอ์ระดับต่ำ (ไกล)","Ikhfa adna (far)","ซ่อนเสียงไกลจากนูน ให้เสียงออกทางปากมากกว่า ไม่ต้องยกลิ้นไปถึง ق ك จนกว่าเสียงนูนจะหมด","Hidden far from the nun; more through the mouth. The tongue does not reach ق ك until the nun sound ends.","ق ك","2–3 ฮารอกะห์|2–3 harakat",["كُلِّ شَيْءٍ قَدِيرٌ","مِنْ قَبْلِكُمْ","مِنْ كُلِّ أَمْرٍ"],"ห้ามยกโคนลิ้นแตะเพดานจนกลายเป็นเสียง “ง” (เช่น อ่านผิดเป็น “อิงกุนตุม” แทน إِنْ كُنْتُمْ)","Do not raise the back of the tongue into an “ng” sound (e.g. “ingkuntum” for إِنْ كُنْتُمْ is wrong)."],
+["ikh_w","ikh","الْإِخْفَاء الْأَوْسَط","อิคฟาอ์ระดับกลาง","Ikhfa awsat (middle)","ซ่อนเสียงโดยเสียงออกปากและขึ้นจมูกเท่า ๆ กัน","Hidden with sound shared equally by mouth and nose.","ث ج ذ ز س ش ص ض ظ ف","2–3 ฮารอกะห์|2–3 harakat",["مِنْ ثَمَرٍ","أَنْ سَيَكُونُ","فَأَنْذَرْتُكُمْ","مِنْ ذَكَرِهَا"],"",""],
+["ikh_shaf","ikh","الْإِخْفَاء الشَّفَوِيّ","อิคฟาอ์ชะฟะวี","Ikhfa shafawi","มีมสุกูนพบ ب ซ่อนเสียงที่ริมฝีปาก หน่วงเสียง (อุลามาอ์บางท่านเรียกว่าอิคฟาอ์ญาซี)","Mim sakinah before ب: hidden at the lips with ghunnah.","مْ + ب","2–3 ฮารอกะห์|2–3 harakat",["تَرْمِيهِمْ بِحِجَارَةٍ","فَاحْكُمْ بَيْنَهُمْ","جَزَيْنَاهُمْ بِمَا كَفَرُوا"],"",""],
+["ikh_harf","ikh","إِخْفَاء إِدْغَام الْحَرْف","อิคฟาอ์อิดฆอมุลฮัรฟ์","Ikhfa idgham al-harf","การซ่อนเสียงโดยปราศจากรูปร่างตัวอักษร อ่านแบบอิชมามหรือซ่อนเสียงกึ่งหนึ่ง คำเดียวในสูเราะฮ์ยูซุฟ อายะฮ์ 11","Hiding with no written letter; read with ishmam. One word, Yusuf 12:11.","","2–3 ฮารอกะห์|2–3 harakat",["مَا لَكَ لَا تَأْمَنَّا عَلَى يُوسُفَ"],"",""],
+["iqlab","iql","الْإِقْلَاب","อิกลาบ","Iqlab","นูนตายหรือตันวีนพบอักษร ب เปลี่ยนเป็นเสียงมีมซ่อนอยู่ ก่อนอักษรบา พร้อมหน่วงเสียง","Nun sakinah or tanwin before ب becomes a hidden mim, with ghunnah.","ب","2–3 ฮารอกะห์|2–3 harakat",["مِنْ بَعْدِهَا","مِنْ بَقْلِهَا","سَمِيعٌ بَصِيرٌ","رَءُوفٌ بِالْعِبَادِ","زَوْجٍ بَهِيجٍ"],"",""],
+["gh_wajib","gh","وَاجِب الْغُنَّة","วายิบุลฆุนนะฮ์","Wajib al-ghunnah","นูนและมีมที่มีชัดดะฮ์ ต้องหน่วงเสียงไม่ต่ำกว่า 3 และไม่เกิน 3½ ฮารอกะห์ เพราะเสียงจมูกสกดแล้วเป็นสองตัว","Nun and mim with shaddah: ghunnah of 3 to 3½ harakat.","نّ مّ","3–3½ ฮารอกะห์|3–3½ harakat",["ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ","فَأُمُّهُ هَاوِيَةٌ","إِنَّ رَبِّي لَغَفُورٌ رَحِيمٌ"],"",""],
+["gh_special","gh","كَلِمَة مُسْتَثْنَاة","คำพิเศษ (ยาบุนัยยัรกับ มะอานา)","Special word (Hud 11:42)","เอาอักษรริมฝีปากกลืนกันได้ในสายอาซิมและฮัฟศ์ ออกเสียงด้วยอิชมาม ในสูเราะฮ์ฮูด อายะฮ์ 42 หน่วงเสียง 2–3 ฮารอกะห์","Read with ishmam in Hud 11:42; ghunnah 2–3 harakat.","","2–3 ฮารอกะห์|2–3 harakat",["يَا بُنَيَّ ارْكَبْ مَعَنَا"],"อ่านว่า “ยาบุนัยยัรกัมมะอานา”","Read as “ya bunayya rkam ma'ana”."],
+["md_asli","md","الْمَدّ الطَّبِيعِيّ","มัดอัศลี / ตอบีอี","Madd asli / tabi'i","ความยาวดั้งเดิมจาก ا و ي ที่ไม่มีฮัมซะฮ์หรือสุกูนตามหลัง อ่านยาว 2 ฮารอกะห์","The natural 2-count from ا و ي with no hamzah or sukun after them.","ا و ي","2 ฮารอกะห์|2 harakat",["قَالُوا","قِيلَ لَكُمْ","وَمَا لَنَا","رَبِّي","وَاسْجُدُوا"],"",""],
+["md_iwad","md","مَدّ الْعِوَض","มัดอีวัด","Madd 'iwad","หยุดบนฟัตหะตัยน์ ให้อ่านหยุดบนอาลิฟ ออกเสียงยาว 2 ฮารอกะห์ ตัว ة หยุดเป็นฮาสุกูน","Stopping on fathatayn: read a long alif, 2 harakat. A final ة stops as ha sakinah.","","2 ฮารอกะห์|2 harakat",["عَلِيمًا حَكِيمًا","شَيْخًا كَبِيرًا","سَمِيعًا بَصِيرًا","صَفًّا صَفًّا"],"",""],
+["md_badal","md","مَدّ الْبَدَل","มัดบะดัล","Madd badal","ความยาวที่เปลี่ยนจากคำเดิม (ฮัมซะฮ์สองตัวเป็นอักษรมัด) อ่านยาว 2 ฮารอกะห์","A madd letter replaces an original hamzah; 2 harakat.","","2 ฮารอกะห์|2 harakat",["آمَنُوا","إِيمَانٌ","أُوتُوا"],"",""],
+["md_silah","md","مَدّ الصِّلَة","มัดศิละฮ์","Madd silah","ความยาวที่ติดมากับ ه สรรพนามระหว่างสองสระ: ตอบีอี 2 ฮารอกะห์ · ญาอิซ (กุบรอ) 2 หรือ 4–5 · ตัมกีน 2 ฮารอกะห์","The pronoun ه lengthened between vowels: tabi'i 2; ja'iz 2 or 4–5; tamkin 2.","ه","2 / 4–5 ฮารอกะห์|2 / 4–5 harakat",["فَآثَرْنَ بِهِ نَقْعًا","يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ","لَهُو وَهُو"],"ถ้าก่อน ه เป็นสุกูน ไม่อ่านยาว ยกเว้นคำเดียว: فِيهِ مُهَانًا (ฟุรกอน 25:69)","No lengthening after a silent letter, except فِيهِ مُهَانًا (Furqan 25:69)."],
+["md_tamkin","md","مَدّ التَّمْكِين","มัดตัมกีน","Madd tamkin","เสียงยาวที่สองอักษรเหมือนกัน: ยา สุกูนมีสระกัสเราะฮ์ พบยาที่มีสระ อ่านชัดเจน ไม่กล้ำ ยาว 2 ฮารอกะห์","Two identical letters (ya sakinah after kasrah meeting a voweled ya): read apart, 2 harakat.","ي ي","2 ฮารอกะห์|2 harakat",["قَوْمِي يَعْلَمُونَ","آمَنُوا وَعَمِلُوا الصَّالِحَاتِ"],"",""],
+["md_munf","md","الْمَدّ الْمُنْفَصِل","มัดมุนฟะศิล (ญาอิซ)","Madd munfasil (ja'iz)","อักษรมัดอยู่ท้ายคำ และฮัมซะฮ์อยู่ต้นคำถัดไป อ่าน 2 / 3–4 / 5 ฮารอกะห์ ห้ามอ่านปนความยาวในการอ่านครั้งเดียว","Madd letter ends a word and hamzah begins the next: 2 / 3–4 / 5 harakat; keep one length per reading.","","2 / 3–4 / 5 ฮารอกะห์|2 / 3–4 / 5 harakat",["قُوا أَنْفُسَكُمْ وَأَهْلِيكُمْ نَارًا","وَفِي أَنْفُسِكُمْ أَفَلَا تُبْصِرُونَ","هَؤُلَاءِ"],"",""],
+["md_mutt","md","الْمَدّ الْمُتَّصِل","มัดมุตตะศิล (วายิบ)","Madd muttasil (wajib)","อักษรมัดและฮัมซะฮ์อยู่ในคำเดียวกัน อ่านไม่ต่ำกว่า 4 และไม่เกิน 5 ฮารอกะห์ (หยุด 6 ได้)","Madd letter and hamzah in the same word: 4–5 harakat (6 when stopping).","","4–5 ฮารอกะห์|4–5 harakat",["إِذَا جَاءَ نَصْرُ اللَّهِ","لَهُمْ سُوءُ الْعَذَابِ","أُولَئِكَ عَلَى هُدًى","وَجِيءَ يَوْمَئِذٍ"],"",""],
+["md_taz","md","مَدّ التَّعْظِيم","มัดตะอ์ซีม","Madd ta'zim","เสียงยาวในการให้เกียรติ ในกะลิมะฮ์เตาฮีดเท่านั้น อ่านเหมือนมัดมุนฟะศิล 2 / 3–4 / 5 ฮารอกะห์","Lengthening for glorification, only in the tawhid phrase; read like madd munfasil.","","2 / 3–4 / 5 ฮารอกะห์|2 / 3–4 / 5 harakat",["لَا إِلَهَ إِلَّا اللَّهُ","لَا إِلَهَ إِلَّا أَنْتَ","لَا إِلَهَ إِلَّا هُوَ"],"",""],
+["md_arid","md","الْمَدّ الْعَارِض لِلسُّكُون","มัดอาริฎลิสสุกูน","Madd 'arid lissukun","เสียงยาวที่ถูกขวางกั้นด้วยสุกูนเมื่อหยุด อ่านสั้น 2 กลาง 3–4 ยาว 5–6 ฮารอกะห์","Stopping after a madd letter: short 2, medium 3–4 or long 5–6 harakat.","","2 / 3–4 / 5–6 ฮารอกะห์|2 / 3–4 / 5–6 harakat",["الْعَالَمِينَ","تُكَذِّبُونَ","يَعْلَمُونَ"],"ตัวท้ายฟัตหะฮ์ 3 แนวทาง · กัสเราะฮ์ 4 (เพิ่มรูม) · ดอมมะฮ์ 7 (เพิ่มรูมและอิชมาม)","Final fathah: 3 ways · kasrah: 4 (adds rawm) · dammah: 7 (adds rawm and ishmam)."],
+["md_layn","md","الْمَدّ اللِّين","มัดลีน","Madd layn","หยุดบน و หรือ ي สุกูนที่ตามหลังฟัตหะฮ์ มีกฎเช่นเดียวกับมัดอาริฎ แต่ลักษณะการเกิดต่างกัน","Waw or ya sakinah after a fathah, when stopping: same lengths as madd 'arid.","","2 / 3–4 / 5–6 ฮารอกะห์|2 / 3–4 / 5–6 harakat",["لَا رَيْبَ","وَآمَنَهُمْ مِنْ خَوْفٍ","وَلَا نَوْمٌ","كُلِّ شَيْءٍ"],"",""],
+["md_lkm","md","الْمَدّ اللَّازِم الْكَلِمِيّ الْمُثَقَّل","มัดลาซิมกะลิมีมุษักกอล","Madd lazim kalimi muthaqqal","อักษรมัดตามด้วยอักษรที่มีชัดดะฮ์ในคำเดียวกัน จำเป็นต้องอ่านยาว 6 ฮารอกะห์ และเน้นเสียงอักษรที่ตามหลังมัด","A madd letter followed by a letter with shaddah in the same word: always 6 harakat, and the next letter is stressed.","","6 ฮารอกะห์|6 harakat",["وَلَا الضَّالِّينَ","الصَّاخَّةُ","الْحَاقَّةُ مَا الْحَاقَّةُ","أَتُحَاجُّونِّي"],"",""],
+["md_lkk","md","الْمَدّ اللَّازِم الْكَلِمِيّ الْمُخَفَّف","มัดลาซิมกะลิมีมุค็อฟฟัฟ","Madd lazim kalimi mukhaffaf","อักษรมัดตามด้วยสุกูนเดิมในคำเดียวกัน อ่านยาว 6 ฮารอกะห์ ไม่เน้นเสียง มี 2 แห่งในอัลกุรอาน คือสูเราะฮ์ยูนุส อายะฮ์ 51 และ 91","A madd letter followed by an original sukun in the same word: 6 harakat, no stress. Only 2 places: Yunus 10:51 and 10:91.","","6 ฮารอกะห์|6 harakat",["آلْآنَ وَقَدْ كُنْتُمْ بِهِ تَسْتَعْجِلُونَ","آلْآنَ وَقَدْ عَصَيْتَ قَبْلُ"],"",""],
+["md_lharf","md","الْمَدّ اللَّازِم الْحَرْفِيّ","มัดลาซิมฮัรฟี (อักษรต้นสูเราะฮ์)","Madd lazim harfi (opening letters)","อักษรย่อต้นสูเราะฮ์ 14 ตัว แบ่งการอ่าน 3 แบบ: ا ไม่อ่านยาว · ح ي ط ه ر (คำรวม حَيٌّ طَهُرَ) ยาว 2 · ن ق ص ع س ل ك م (คำรวม نَقَصَ عَسَلُكُمْ) ยาว 6 ฮารอกะห์","The 14 opening letters of surahs, read 3 ways: ا not lengthened · ح ي ط ه ر (حَيٌّ طَهُرَ) 2 harakat · ن ق ص ع س ل ك م (نَقَصَ عَسَلُكُمْ) 6 harakat.","ن ق ص ع س ل ك م","2 / 6 ฮารอกะห์|2 / 6 harakat",["الٓمٓ","طسٓمٓ","حمٓ","يسٓ","نٓ"],"طسٓمٓ อ่าน طَا ยาว 2 · سِينْ ยาว 6 · مِيمْ ยาว 6 และนูนตายพบมีมเกิดอิดฆอมมะอัลฆุนนะฮ์ · الٓمٓ อ่าน อะลิฟสั้น · لَامْ ยาว 6 กล้ำมีมเข้ามีม · مِيمْ ยาว 6","طسٓمٓ: طَا 2 · سِينْ 6 · مِيمْ 6, with idgham ma'a ghunnah from nun into mim. الٓمٓ: short alif · لَامْ 6 merging mim into mim · مِيمْ 6."],
+["md_farq","md","مَدّ الْفَرْق","มัดฟัรก์ (แยกความหมาย)","Madd farq","ฮัมซะฮ์คำถามมาพบ ال ของคำนาม เพื่อแยกประโยคคำถามออกจากประโยคบอกเล่า อ่านยาว 6 ฮารอกะห์ หรืออ่านแบบตัสฮีล (อ่านกึ่ง ๆ)","The question hamzah meets the ال of a noun, keeping a question distinct from a statement: 6 harakat, or read with tas-hil.","","6 ฮารอกะห์|6 harakat",["آلذَّكَرَيْنِ (الأنعام ١٤٣)","آللَّهُ خَيْرٌ (النمل ٥٩)","آللَّهُ أَذِنَ لَكُمْ (يونس ٥٩)"],"",""],
+["ra_tarq","ra","تَرْقِيقُ الرَّاء","รออ์อ่านบาง","Light ر (tarqiq)","รออ์อ่านบางมี 3 ลักษณะ: (1) รออ์มีกัสเราะฮ์ (2) รออ์ท้ายคำเมื่อหยุด และมียาสุกูนอยู่ก่อน (3) รออ์สุกูนที่มีกัสเราะฮ์เดิมอยู่ก่อน ยกเว้นเมื่อรออ์สุกูนพบอักษรอิสติอ์ลาอ์ (خُصَّ ضَغْطٍ قِظْ) ต้องอ่านหนา","ر is light in 3 cases: (1) it carries a kasrah; (2) it ends a word when stopping, with ya sakinah before it; (3) it is silent after an original kasrah — unless an isti'la letter (خُصَّ ضَغْطٍ قِظْ) follows, which makes it heavy.","رِ","",["مِنْ شَرِّ مَا","رِزْقًا","رِجَالًا","خَيْرٌ (وَقْف)","قَدِيرٌ (وَقْف)","فِرْعَوْنَ","شِرْعَةً","الْفِرْدَوْسَ","مِرْيَةٍ"],"วิธีปฏิบัติ: ไม่ยกโคนลิ้น ปลายลิ้นแตะเหงือกฟันหน้าบน","How: keep the back of the tongue low; the tip touches the upper gum."],
+["ra_tafkh","ra","تَفْخِيمُ الرَّاء","รออ์อ่านหนา","Heavy ر (tafkhim)","รออ์อ่านหนามี 6 ลักษณะ: (1) รออ์มีฟัตหะฮ์หรือดอมมะฮ์ (2) รออ์สุกูนหลังฟัตหะฮ์หรือดอมมะฮ์ (3) รออ์สุกูนหลังกัสเราะฮ์ชั่วคราว (ฮัมซะฮ์วัศล์) (4) รออ์สุกูนหลังกัสเราะฮ์ แล้วตามด้วยอักษรอิสติอ์ลาอ์ที่มีฟัตหะฮ์/ดอมมะฮ์ในคำเดียวกัน (5) รออ์ท้ายคำเมื่อหยุด โดยไม่มียาสุกูนอยู่ก่อน (6) ถ้าอักษรอิสติอ์ลาอ์ที่ตามมามีกัสเราะฮ์ อ่านได้ทั้งหนาและบาง","ر is heavy in 6 cases: (1) fathah or dammah on it; (2) silent after fathah or dammah; (3) silent after a temporary kasrah (hamzat wasl); (4) silent after kasrah but followed by an isti'la letter with fathah/dammah in the same word; (5) at the end of a word when stopping, with no ya sakinah before it; (6) if that isti'la letter has a kasrah, both ways are allowed.","رَ رُ","",["غَفَرَ","تَشْكُرُ","رَءُوفٌ","رَحِيمٌ","الْقُرْآنَ","الْعَرْشِ","تَرْمِيهِمْ","إِنِ ارْتَبْتُمْ","أَمِ ارْتَابُوا","مِرْصَادًا","قِرْطَاسٍ","فِرْقَةٍ","الْأُمُورُ","وَبِئْسَ الْقَرَارُ"],"วิธีปฏิบัติ: ยกโคนลิ้นขึ้นหาเพดาน ให้เสียงหนาเต็มปาก","How: raise the back of the tongue toward the palate so the sound fills the mouth."],
+["ra_both","ra","جَوَازُ الْوَجْهَيْن","รออ์อ่านได้ทั้งหนาและบาง","ر: both ways allowed","หลังรออ์สุกูน (ที่มีกัสเราะฮ์อยู่ก่อน) มีอักษรอิสติอ์ลาอ์ (خُصَّ ضَغْطٍ قِظْ) ที่มีกัสเราะฮ์ อ่านหนาหรือบางก็ได้","When the silent ر after a kasrah is followed by an isti'la letter that has a kasrah, it may be read heavy or light.","","",["فَكَانَ كُلُّ فِرْقٍ كَالطَّوْدِ الْعَظِيمِ"],"",""],
+["lam_tafkh","lam","تَفْخِيمُ اللَّام","ลามพระนามอัลลอฮ์อ่านหนา","Heavy lam in اللّٰه","อักษรลามของพระนามอัลลอฮ์ ที่อยู่หลังอักษรที่มีฟัตหะฮ์หรือดอมมะฮ์ อ่านหนา","The lam of اللّٰه after a letter with fathah or dammah is heavy.","","",["إِنَّ اللَّهَ","قَدْ يَعْلَمُ اللَّهُ","لَهُمُ اللَّهُ","إِلَى اللَّهِ","وَاللَّهُ سَمِيعٌ عَلِيمٌ"],"วิธีปฏิบัติ: ต้องยกโคนลิ้นและข้างลิ้นช่วยในการออกเสียง","How: raise the back and sides of the tongue to help the sound."],
+["lam_tarq","lam","تَرْقِيقُ اللَّام","ลามพระนามอัลลอฮ์อ่านบาง","Light lam in اللّٰه","อักษรลามของพระนามอัลลอฮ์ ที่อยู่หลังอักษรที่มีกัสเราะฮ์ อ่านบาง","The lam of اللّٰه after a letter with kasrah is light.","","",["بِسْمِ اللَّهِ","الْحَمْدُ لِلَّهِ","وَاتَّخَذُوا مِنْ دُونِ اللَّهِ","أَلَا إِنَّ لِلَّهِ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ"],"วิธีปฏิบัติ: ไม่ต้องยกโคนลิ้นและข้างลิ้น","How: do not raise the back or sides of the tongue."],
+["saktah","sk","السَّكْت","ซักตะฮ์ (หยุดชั่วครู่)","Saktah (brief pause)","ตัดเสียงที่ท้ายคำชั่วครู่โดยไม่หายใจ สั้นกว่าการหยุด (วักฟ์) แล้วอ่านต่อ ในสายฮัฟศ์มี 4 แห่ง","Cut the sound at the end of a word for a moment without taking a breath — shorter than a stop (waqf) — then continue. There are 4 places in Hafs.","","",["عِوَجًا ۜ قَيِّمًا (الكهف ١)","مِنْ مَرْقَدِنَا ۜ هَذَا (يس ٥٢)","وَقِيلَ مَنْ ۜ رَاقٍ (القيامة ٢٧)","كَلَّا بَلْ ۜ رَانَ (المطففين ١٤)"],"وَقْف = หยุดพร้อมหายใจแล้วอ่านต่อ · سَكْت = หยุดสั้น ๆ ไม่หายใจ · قَطْع = หยุดแล้วเลิกอ่าน","وَقْف = stop with a breath, then continue · سَكْت = brief pause, no breath · قَطْع = stop and end the reading."]
+];
+const RBY={};RULES.forEach((r,i)=>{RBY[r[0]]=i});
+const _t=a=>{const p=a.split("|");return lang==="th"?p[0]:(p[1]||p[0])};
+const RN=r=>tt(r[3],r[4]), RD=r=>tt(r[5],r[6]), RV=g=>tt(RG[g].v[0],RG[g].v[1]);
+const R_=id=>RULES[RBY[id]];
+
+/* progress */
+let learned=new Set();
+function saveLearned(){try{localStorage.setItem("mk-learned",JSON.stringify([...learned]))}catch(e){}}
+
+/* harakah beats */
+function beat(n,o){let h="";for(let i=0;i<n;i++)h+="<i></i>";for(let i=0;i<(o||0);i++)h+="<i class=o></i>";return `<span class="beat" aria-label="${n}${o?"–"+(n+o):""}">${h}</span>`}
+const lenOf=r=>r[8]?_t(r[8]):"";
+function lenBeat(r){const s=r[8]?r[8].split("|")[0]:"";if(!s||s.indexOf("ไม่")>=0)return "";const n=(s.replace(/½/g,".5").match(/\d+(\.5)?/g)||[]).map(Number);if(!n.length)return "";const lo=Math.floor(n[0]),hi=Math.ceil(Math.max.apply(null,n));return beat(lo,hi-lo)}
+
+/* the "formula" of a rule: what meets what */
+const NT="نْ ـً ـٍ ـٌ", MV="ـَا ـُو ـِي";
+const FORM={
+ izh_halq:{a:NT,b:"ء ه ع ح غ خ"}, izh_shaf:{a:"مْ",b:["อักษรอื่น (ยกเว้น ب م)","other letters (not ب م)"]}, izh_ashadd:{a:"مْ",b:"و ف"},
+ izh_mutlaq:{a:"لْ رْ",b:"ن"}, izh_qamar:{a:"الْ",b:"ا ب ج ح خ ع غ ف ق ك م و ه ي"}, izh_jaiz:{a:"مْ",b:"ي"},
+ izh_idgham:{a:"نْ",b:"ي و",n:["คำเดียวกัน","same word"]},
+ idg_gh:{a:NT,b:"ي و م ن"}, idg_mim:{a:"مْ",b:"م"}, idg_bila:{a:NT,b:"ل ر"}, idg_muq:{a:"لْ",b:"ر"},
+ idg_mith:{a:["อักษรสุกูน","a silent letter"],b:["อักษรเดียวกัน","the same letter"]},
+ idg_shams:{a:"الْ",b:"ت ث د ذ ر ز س ش ص ض ط ظ ل ن"},
+ ikh_haq:{a:NT,b:"ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك"}, ikh_a:{a:NT,b:"ط د ت"}, ikh_d:{a:NT,b:"ق ك"},
+ ikh_w:{a:NT,b:"ث ج ذ ز س ش ص ض ظ ف"}, ikh_shaf:{a:"مْ",b:"ب"}, iqlab:{a:NT,b:"ب"}, gh_wajib:{a:"نّ مّ"},
+ md_asli:{a:MV,b:["ไม่มี ء หรือ ـْ ตามหลัง","no ء or ـْ after it"]}, md_iwad:{a:"ـً",b:["หยุด","stop"]},
+ md_munf:{a:MV,b:"ء",n:["ต้นคำถัดไป","next word"]}, md_mutt:{a:MV,b:"ء",n:["คำเดียวกัน","same word"]},
+ md_arid:{a:MV,b:["หยุดท้ายคำ","stop at word end"]}, md_layn:{a:"ـَوْ ـَيْ",b:["หยุดท้ายคำ","stop at word end"]},
+ md_lkm:{a:MV,b:"ـّ",n:["คำเดียวกัน","same word"]}, md_lkk:{a:MV,b:"ـْ",n:["คำเดียวกัน","same word"]},
+ md_farq:{a:"أَ",b:"الْ"}, md_silah:{a:"ـَ ـُ ـِ",b:"ـهُ ـهِ",n:["ระหว่างสองสระ","between two vowels"]},
+ ra_tafkh:{a:"رَ رُ",b:["หรือ رْ หลัง ـَ ـُ","or رْ after ـَ ـُ"]}, ra_tarq:{a:"رِ",b:["หรือ رْ หลัง ـِ เดิม","or رْ after an original ـِ"]},
+ lam_tafkh:{a:"ـَ ـُ",b:"اللّٰه"}, lam_tarq:{a:"ـِ",b:"اللّٰه"}
+};
+function eqHtml(r){
+ if(r[1]==="hr"||r[1]==="sk")return "";
+ const f=FORM[r[0]], L=lenOf(r);
+ const box=x=>Array.isArray(x)?`<span class="box">${esc(tt(x[0],x[1]))}</span>`:x.indexOf("|")>=0?`<span class="box">${esc(_t(x))}</span>`:`<span class="box ar" lang="ar">${x}</span>`;
+ const left=f?box(f.a):(r[7]?box(r[7]):"");
+ if(!left)return "";
+ const right=f&&f.b?`<span class="op">+</span>${box(f.b)}${f.n?`<span class="m">(${esc(tt(f.n[0],f.n[1]))})</span>`:""}`:"";
+ return `<div class="eq" ${gS(r[1])}>${left}${right}<span class="op">→</span><span class="out">${esc(RV(r[1]))}${L?` · ${esc(L)}`:""}</span></div>`;
+}
+
+/* side-view mouth for heavy / light (ر and the lam of اللّٰه) */
+TOP.rah=[[420,388],[438,306],[418,242],[372,184],[300,200],[226,176],[192,171]];
+TOP.lamh=[[420,388],[438,306],[418,242],[372,184],[300,200],[214,184],[183,168]];
+function mouth(k,thick,cap){
+ const pts=TOP[k],cv=spline(pts);
+ const tongue=`M${pts[0]} ${cv.join(" ")} C${pts[6][0]-4} ${pts[6][1]+14} ${pts[6][0]+12} ${pts[6][1]+24} 200 284 C232 296 230 326 262 350 C304 386 356 392 396 414 Z`;
+ const tip=pts[6];
+ return `<figure class="mkfig mini"><svg viewBox="40 30 480 470" role="img" aria-label="${esc(cap)}">
+ <defs><marker id="d-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="d-arhead"/></marker></defs>
+ <path d="M560 24 H176 C150 40 104 78 78 100 C72 112 86 124 108 124 C130 126 142 134 138 152 L138 192 L160 184 C185 160 215 160 250 139 C300 118 362 138 398 160 C416 170 430 190 428 232 C436 244 446 232 446 214 C470 232 486 262 486 300 L482 540 H560 Z" class="d-skin"/>
+ <path d="M142 286 L152 304 C162 330 150 352 120 356 C108 362 108 380 122 392 C150 440 220 452 290 450 C350 450 380 480 386 540 H436 L436 470 C432 440 424 424 396 414 C356 392 304 386 262 350 C230 326 232 296 200 284 L172 292 Z" class="d-skin"/>
+ <path d="M98 108 C150 84 190 66 300 66 C410 66 466 96 482 190 C470 150 440 130 390 118 C300 94 220 128 160 132 C130 132 108 122 98 108 Z" class="d-cav"/>
+ <path d="M146 178 C160 172 168 178 164 188 L145 232 C142 238 134 237 134 230 C134 212 138 190 146 178 Z" class="d-tooth"/>
+ <path d="M146 306 C158 308 170 300 166 290 L150 264 C147 258 139 260 140 267 C139 282 140 298 146 306 Z" class="d-tooth"/>
+ <path d="${tongue}" class="d-tongue"/>
+ <path d="M138 152 C112 156 84 172 82 196 C81 214 98 226 120 222 C136 219 140 206 138 192 Z" class="d-lip"/>
+ <path d="M142 284 C122 270 92 272 84 292 C76 316 98 338 126 340 C146 340 156 322 152 304 Z" class="d-lip"/>
+ <circle cx="${tip[0]}" cy="${tip[1]-1}" r="12" class="d-halo"/><circle cx="${tip[0]}" cy="${tip[1]-1}" r="5" class="d-dot"/>
+ ${thick?`<path d="M${pts[2][0]-30} ${pts[2][1]+70} C${pts[2][0]-26} ${pts[2][1]+40} ${pts[3][0]} ${pts[3][1]+40} ${pts[3][0]} ${pts[3][1]+12}" class="d-flow" marker-end="url(#d-ar)"/>`:`<path d="M330 226 L330 262" class="d-flow" marker-end="url(#d-ar)"/>`}
+ </svg><figcaption>${esc(cap)}</figcaption></figure>`;
+}
+function mouthFor(id){
+ if(id==="ra_tafkh")return mouth("rah",true,tt("ยกโคนลิ้นขึ้น เสียงหนา","Back of the tongue raised: heavy"));
+ if(id==="ra_tarq")return mouth("ra",false,tt("โคนลิ้นอยู่ต่ำ เสียงบาง","Back of the tongue low: light"));
+ if(id==="lam_tafkh")return mouth("lamh",true,tt("ยกโคนลิ้นและข้างลิ้น","Raise the back and sides of the tongue"));
+ if(id==="lam_tarq")return mouth("lam",false,tt("ไม่ยกโคนลิ้นและข้างลิ้น","Do not raise the back of the tongue"));
+ return "";
+}
+
+/* shared bits */
+const QUOTES=[
+ ["ท่านทั้งหลายจงทำความสะอาดปาก เพราะปากเป็นทางออกของอัลกุรอาน","Keep your mouths clean, for the mouth is the path of the Qur'an."],
+ ["ผู้ที่ดีที่สุดในหมู่สูเจ้า คือผู้ที่ศึกษาอัลกุรอานและสอนอัลกุรอาน","The best of you are those who learn the Qur'an and teach it."],
+ ["ท่านทั้งหลายจงอ่านอัลกุรอาน เพราะมันจะมาเป็นผู้ช่วยเหลือในวันกิยามะฮ์","Read the Qur'an, for it will come as an intercessor on the Day of Resurrection."],
+ ["ท่านทั้งหลายจงเสริมรัศมีแก่บ้าน ด้วยการละหมาดและอ่านอัลกุรอาน","Bring light to your homes with prayer and reading the Qur'an."],
+ ["ผู้ที่มีความชำนาญในการอ่านอัลกุรอาน จะได้อยู่กับมะลาอิกะฮ์ที่มีเกียรติ และผู้ที่อ่านไม่คล่อง ติดขัดและมีความยากลำบาก เขาจะได้รับ 2 ผลบุญ","The one skilled in the Qur'an is with the noble angels, and the one who stumbles over it with difficulty receives two rewards."]
+];
+function quoteBox(i){const q=QUOTES[i%QUOTES.length];return `<blockquote class="qt">“${esc(tt(q[0],q[1]))}”<span class="m">${tt("— จากหนังสือ ตัจญ์วีด","— from the book ตัจญ์วีด")}</span></blockquote>`}
+function resCard(id,head,extra){
+ const r=R_(id),lb=lenBeat(r),L=lenOf(r);
+ return `<div class="rcard" ${gS(r[1])}>
+ <div class="rh">${head?`<span class="ar hd" lang="ar">${head}</span><span class="op">→</span>`:""}<span class="out">${esc(RV(r[1]))}</span></div>
+ <h3><a href="#/rules/${id}">${esc(RN(r))}</a> <span class="ar" lang="ar">${r[2]}</span></h3>
+ <p>${esc(RD(r))}</p>
+ ${lb?`<p class="bl">${lb} <span>${esc(L)}</span></p>`:L?`<p class="m">${esc(L)}</p>`:""}
+ ${extra||""}
+ <p class="ar exs" lang="ar">${r[9].slice(0,3).join("  ·  ")}</p></div>`;
+}
+
+/* ---------- 1. learning path ---------- */
+function miniCard(r){
+ const d=learned.has(r[0]),lb=lenBeat(r);
+ return `<a class="mc${d?" isdone":""}" ${gS(r[1])} href="#/rules/${r[0]}">${d?`<span class="done" title="${tt("เรียนแล้ว","Learned")}">✓</span>`:""}
+ <span class="a ar" lang="ar">${r[2]}</span><span class="t">${esc(RN(r))}</span>${lb?`<span class="lb">${lb}</span>`:""}</a>`;
+}
+function pathPage(){
+ const tot=RULES.length,dn=RULES.filter(r=>learned.has(r[0])).length;
+ const legend=GK.filter(g=>g!=="hr").map(g=>`<span class="lg" ${gS(g)}><i></i>${esc(RV(g))} · ${esc(tt(RG[g].th,RG[g].en))}</span>`).join("");
+ const chs=GK.map((g,i)=>{const rs=RULES.filter(r=>r[1]===g),d=rs.filter(r=>learned.has(r[0])).length,G=RG[g];
+  return `<div class="ch${d===rs.length?" full":""}" ${gS(g)}><span class="node" aria-hidden="true">${d===rs.length?"✓":G.ch.split("–")[0]}</span>
+  <div class="chh"><h2>${tt("บทที่","Ch.")} ${G.ch} · ${esc(tt(G.th,G.en))}</h2><span class="tag">${esc(RV(g))}</span><span class="m">${d}/${rs.length}</span>${(()=>{const n=CLIPS.filter(c=>auMatch(c,"chapter:"+g)).length;return n?`<a class="chau lnk" href="#/audio/chapter:${g}">🎧 ${n} ${rtt("คลิป","clips")}</a>`:""})()}</div>
+  <p class="m">${esc(tt(G.s[0],G.s[1]))}</p>
+  <div class="mini-grid">${rs.map(miniCard).join("")}</div>${i===3?quoteBox(0):i===7?quoteBox(4):""}</div>`}).join("");
+ return `<div class="prog"><b>${tt("ความคืบหน้า","Your progress")}</b><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${dn}"><i style="width:${Math.round(dn/tot*100)}%"></i></span><span>${dn} / ${tot} ${tt("กฎ","rules")}</span></div>
+ <p class="m">${tt("สีหนึ่งสีคือการกระทำหนึ่งอย่าง ใช้สีเดียวกันทั้งหน้าเว็บ เพื่อให้จำได้ง่าย:","One colour = one action, used the same way everywhere on this site:")}</p><div class="legend">${legend}</div>
+ <div class="path">${chs}</div>`;
+}
+
+/* ---------- 2. rule finder ---------- */
+let fMode="nun",fSel="",raA=[],lamA="";
+const AR28="ء ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ");
+const NL={izh:"ء ه ع ح غ خ",idg:"ي و م ن",idn:"ل ر",iql:"ب",ikh:"ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك"};
+function nlRule(c){for(const k in NL)if(NL[k].split(" ").indexOf(c)>=0)return k;return ""}
+const nunRule=c=>({izh:"izh_halq",idg:"idg_gh",idn:"idg_bila",iql:"iqlab",ikh:"ikh_haq"})[nlRule(c)];
+const mimRule=c=>c==="م"?"idg_mim":c==="ب"?"ikh_shaf":(c==="و"||c==="ف")?"izh_ashadd":c==="ي"?"izh_jaiz":"izh_shaf";
+const MOON="ء ا ب ج ح خ ع غ ف ق ك م و ه ي".split(" ");
+const alRule=c=>MOON.indexOf(c)>=0?"izh_qamar":"idg_shams";
+const disp=c=>c==="ء"?"أ":c;
+function finderPage(){
+ const modes=[["nun",NT,tt("นูนตาย / ตันวีน","Nun sakinah / tanwin")],["mim","مْ",tt("มีมตาย","Mim sakinah")],["al","الْ",tt("ลามของ ال","The lam of ال")],["ra","ر",tt("รออ์ หนาหรือบาง","ر: heavy or light")],["lam","اللّٰه",tt("ลามในพระนามอัลลอฮ์","The lam in اللّٰه")]];
+ const mb=`<div class="modes" role="group" aria-label="${tt("เลือกสถานการณ์","Choose a situation")}">${modes.map(m=>`<button data-act="fm" data-v="${m[0]}" aria-pressed="${fMode===m[0]}"><span class="ar" lang="ar">${m[1]}</span><span>${m[2]}</span></button>`).join("")}</div>`;
+ let body="";
+ if(fMode==="nun"||fMode==="mim"||fMode==="al"){
+  const src={nun:"نْ",mim:"مْ",al:"الْ"}[fMode];
+  const q={nun:tt("นูนตายหรือตันวีน ตามด้วยอักษรใด?","Which letter follows the nun sakinah or tanwin?"),mim:tt("มีมตาย ตามด้วยอักษรใด?","Which letter follows the mim sakinah?"),al:tt("ال ตามด้วยอักษรใด?","Which letter follows ال?")}[fMode];
+  const pk=AR28.map(c=>{const id=fMode==="nun"?nunRule(c):fMode==="mim"?mimRule(c):alRule(c);return `<button class="ar lp" lang="ar" ${fSel===c?gS(R_(id)[1]):""} data-act="fp" data-v="${c}" aria-pressed="${fSel===c}">${disp(c)}</button>`}).join("");
+  let res=`<p class="muted">${tt("เลือกอักษรด้านบน ลองเดาชื่อกฎในใจก่อนกด","Pick a letter above. Try to name the rule in your head before you tap.")}</p>`;
+  if(fSel){
+   const id=fMode==="nun"?nunRule(fSel):fMode==="mim"?mimRule(fSel):alRule(fSel);
+   let extra="";
+   if(id==="ikh_haq"){const lv="ط د ت".indexOf(fSel)>=0?"ikh_a":"ق ك".indexOf(fSel)>=0?"ikh_d":"ikh_w";const L2=R_(lv);extra=`<p class="res2">${tt("ระดับ:","Level:")} <a href="#/rules/${lv}">${esc(RN(L2))}</a> · ${esc(RD(L2))}</p>${L2[10]?`<p class="warn">⚠ ${esc(tt(L2[10],L2[11]))}</p>`:""}`}
+   if(fMode==="nun"&&(fSel==="ي"||fSel==="و"))extra=`<p class="warn">⚠ ${tt("ถ้า نْ กับ ي/و อยู่ในคำเดียวกัน (دُنْيَا بُنْيَانٌ قِنْوَانٌ صِنْوَانٌ) ให้อ่านชัด: อิซฮารอิดฆอม","If نْ and ي/و are in the same word (دُنْيَا بُنْيَانٌ قِنْوَانٌ صِنْوَانٌ) read it clear: izhar al-idgham.")} <a href="#/rules/izh_idgham">→</a></p>`;
+   res=resCard(id,`${src} + ${disp(fSel)}`,extra);
+  }
+  body=`<h2>${q}</h2><div class="pick">${pk}</div><div aria-live="polite">${res}</div>`;
+ }
+ else if(fMode==="ra")body=raFinder();
+ else body=lamFinder();
+ return `<p class="m">${tt("เลือกสถานการณ์ที่เจอขณะอ่าน แล้วตอบทีละขั้น เครื่องมือจะบอกว่าใช้กฎใด อ่านอย่างไร และยาวกี่ฮารอกะห์","Choose what you meet while reading and answer step by step: the finder names the rule, how to read it and how long.")}</p>${mb}${body}`;
+}
+function stepQ(s,q,opts,cur){return `<div class="step"><p><span class="sn">${s}</span> ${q}</p><div class="opts2">${opts.map(o=>`<button data-act="ra" data-s="${s-1}" data-v="${o[0]}" aria-pressed="${cur===o[0]}">${o[1]}</button>`).join("")}</div></div>`}
+function raFinder(){
+ const A=s=>`<span class="ar" lang="ar">${s}</span>`;
+ let h=stepQ(1,tt("รออ์มีสระอะไร?","What is on the ر?"),[["fa",`${A("رَ")} ${tt("ฟัตหะฮ์","fathah")}`],["da",`${A("رُ")} ${tt("ดอมมะฮ์","dammah")}`],["ka",`${A("رِ")} ${tt("กัสเราะฮ์","kasrah")}`],["su",`${A("رْ")} ${tt("สุกูน หรือหยุดอ่านที่รออ์","sukun, or stopping on it")}`]],raA[0]);
+ let res=null;
+ const v=raA[0],p=raA[1],n=raA[2];
+ if(v==="fa"||v==="da")res=["ra_tafkh",tt("รออ์ที่มีฟัตหะฮ์หรือดอมมะฮ์ อ่านหนาเสมอ","A ر with fathah or dammah is always heavy."),"غَفَرَ · تَشْكُرُ · رَحِيمٌ"];
+ else if(v==="ka")res=["ra_tarq",tt("รออ์ที่มีกัสเราะฮ์ อ่านบาง","A ر with kasrah is light."),"رِزْقًا · رِجَالًا · مِنْ شَرِّ مَا"];
+ else if(v==="su"){
+  h+=stepQ(2,tt("ก่อนรออ์เป็นอะไร?","What comes before the ر?"),[["fd",`${A("ـَ ـُ")} ${tt("ฟัตหะฮ์ / ดอมมะฮ์","fathah / dammah")}`],["ko",`${A("ـِ")} ${tt("กัสเราะฮ์เดิม","original kasrah")}`],["kt",`${A("اِ")} ${tt("กัสเราะฮ์ชั่วคราว (ฮัมซะฮ์วัศล์)","temporary kasrah (hamzat wasl)")}`],["ys",`${A("ـيْ")} ${tt("ยาสุกูน (เมื่อหยุด)","ya sakinah (when stopping)")}`]],p);
+  if(p==="fd")res=["ra_tafkh",tt("รออ์สุกูนหลังฟัตหะฮ์หรือดอมมะฮ์ (รวมถึงหยุดท้ายคำ) อ่านหนา","A silent ر after fathah or dammah (also when stopping) is heavy."),"الْقُرْآنَ · الْعَرْشِ · تَرْمِيهِمْ · الْأُمُورُ"];
+  else if(p==="kt")res=["ra_tafkh",tt("กัสเราะฮ์ที่มาก่อนเป็นกัสเราะฮ์ชั่วคราว ไม่ใช่ของเดิม จึงอ่านหนา","The kasrah before it is only temporary, so the ر is heavy."),"إِنِ ارْتَبْتُمْ · أَمِ ارْتَابُوا"];
+  else if(p==="ys")res=["ra_tarq",tt("หยุดที่รออ์ท้ายคำ โดยมียาสุกูนอยู่ก่อน อ่านบาง","Stopping on a final ر with ya sakinah before it: light."),"خَيْرٌ · قَدِيرٌ"];
+  else if(p==="ko"){
+   h+=stepQ(3,tt("หลังรออ์ในคำเดียวกัน มีอักษรอิสติอ์ลาอ์ (خُصَّ ضَغْطٍ قِظْ) หรือไม่?","In the same word, is there an isti'la letter (خُصَّ ضَغْطٍ قِظْ) after the ر?"),[["no",tt("ไม่มี","No")],["up",`${tt("มี และมีฟัตหะฮ์/ดอมมะฮ์","Yes, with fathah/dammah")}`],["dn",`${tt("มี และมีกัสเราะฮ์","Yes, with kasrah")}`]],n);
+   if(n==="no")res=["ra_tarq",tt("รออ์สุกูนหลังกัสเราะฮ์เดิม อ่านบาง","A silent ر after an original kasrah is light."),"فِرْعَوْنَ · شِرْعَةً · الْفِرْدَوْسَ · مِرْيَةٍ"];
+   else if(n==="up")res=["ra_tafkh",tt("อักษรอิสติอ์ลาอ์ที่ตามมาทำให้รออ์หนา","The following isti'la letter makes the ر heavy."),"مِرْصَادًا · قِرْطَاسٍ · فِرْقَةٍ"];
+   else if(n==="dn")res=["ra_both",tt("อ่านหนาหรือบางก็ได้","Both heavy and light are allowed."),"كُلُّ فِرْقٍ"];
+  }
+ }
+ let out=`<p class="muted">${tt("ตอบคำถามทีละขั้น","Answer one step at a time.")}</p>`;
+ if(res){const thick=res[0]!=="ra_tarq";out=`<div class="mkrow">${resCard(res[0],"",`<p class="res2">${esc(res[1])}</p><p class="ar exs" lang="ar">${res[2]}</p>`)}${res[0]==="ra_both"?mouth("rah",true,tt("หนา","Heavy"))+"":mouthFor(res[0])}</div>`}
+ return `<h2>${tt("รออ์ อ่านหนาหรือบาง?","Is the ر heavy or light?")}</h2>${h}<div aria-live="polite">${out}</div>`;
+}
+function lamFinder(){
+ const A=s=>`<span class="ar" lang="ar">${s}</span>`;
+ const h=`<div class="step"><p><span class="sn">1</span> ${tt("อักษรก่อนคำว่า اللّٰه มีสระอะไร?","What vowel comes right before اللّٰه?")}</p><div class="opts2">${[["fa",`${A("ـَ")} ${tt("ฟัตหะฮ์","fathah")}`],["da",`${A("ـُ")} ${tt("ดอมมะฮ์","dammah")}`],["st",tt("เริ่มอ่านที่คำว่า اللّٰه","Starting at اللّٰه")],["ka",`${A("ـِ")} ${tt("กัสเราะฮ์","kasrah")}`]].map(o=>`<button data-act="lamA" data-v="${o[0]}" aria-pressed="${lamA===o[0]}">${o[1]}</button>`).join("")}</div></div>`;
+ let out=`<p class="muted">${tt("เลือกคำตอบด้านบน","Pick an answer above.")}</p>`;
+ if(lamA){const id=lamA==="ka"?"lam_tarq":"lam_tafkh";const why=lamA==="st"?tt("เริ่มต้นด้วยฮัมซะฮ์วัศล์ที่มีฟัตหะฮ์ (أَللّٰهُ) จึงอ่านหนา","Starting, it opens with hamzat wasl carrying fathah (أَللّٰهُ), so it is heavy."):"";
+  out=`<div class="mkrow">${resCard(id,"",why?`<p class="res2">${esc(why)}</p>`:"")}${mouthFor(id)}</div>`}
+ return `<h2>${tt("ลามในพระนามอัลลอฮ์ หนาหรือบาง?","Is the lam in اللّٰه heavy or light?")}</h2>${h}<div aria-live="polite">${out}</div>`;
+}
+
+/* ---------- 3. harakah counter ---------- */
+let tempo=650,snd=false,bTimers=[],actx=null;
+const BEATS=[["md","md_asli",[2]],["md","md_iwad",[2]],["md","md_badal",[2]],["md","md_silah",[2,4,5]],["md","md_munf",[2,4,5]],["md","md_taz",[2,4,5]],["md","md_mutt",[4,5]],["md","md_arid",[2,4,6]],["md","md_layn",[2,4,6]],["md","md_lkm",[6]],["md","md_lkk",[6]],["md","md_lharf",[2,6]],["md","md_farq",[6]],["gh","idg_gh",[2,3]],["gh","ikh_haq",[2,3]],["gh","iqlab",[2,3]],["gh","gh_wajib",[3]]];
+function beatsPage(){
+ const row=b=>{const r=R_(b[1]);let tr="";for(let k=1;k<=6;k++)tr+=`<i>${k}</i>`;
+  return `<div class="brow" ${gS(r[1])}><div class="bn"><a href="#/rules/${b[1]}">${esc(RN(r))}</a><span class="ar" lang="ar">${r[2]}</span><span class="m">${esc(lenOf(r))}</span></div>
+  <span class="track" id="tr-${b[1]}" aria-hidden="true">${tr}</span>
+  <span class="bbtn">${b[2].map(n=>`<button data-act="beat" data-id="${b[1]}" data-n="${n}" aria-label="${tt("นับ","Count")} ${n}">▶ ${n}</button>`).join("")}</span></div>`};
+ const sec=(g,t)=>`<h2>${t}</h2><div class="blist">${BEATS.filter(b=>b[0]===g).map(row).join("")}</div>`;
+ return `<div class="bctl">
+ <label>${tt("ความเร็ว: 1 ฮารอกะห์ =","Speed: 1 harakah =")} <input type="range" id="tempo" min="350" max="1100" step="50" value="${tempo}"> <b id="tempo-v">${(tempo/1000).toFixed(2)}</b> ${tt("วินาที","s")}</label>
+ <button data-act="snd" aria-pressed="${snd}">${tt("เสียงนับ","Tick sound")}</button></div>
+ <p class="tip">${tt("1 ฮารอกะห์ ≈ เวลาที่ใช้งอหรือกางนิ้วหนึ่งนิ้วด้วยความเร็วปกติ กด ▶ แล้วอ่านตัวอย่างลากเสียงไปพร้อมจุดที่สว่างขึ้น หยุดเมื่อจุดหมด ความเร็วที่ตั้งไว้ควรเท่ากันตลอดการอ่านครั้งหนึ่ง","1 harakah ≈ the time to fold or open one finger at a normal pace. Press ▶ and stretch the example's sound while the dots light up; stop when they end. Keep the same speed throughout one recitation.")}</p>
+ ${sec("md",tt("มัด: ยืดยาวเท่าไร","Madd: how long to stretch"))}
+ ${sec("gh",tt("ฆุนนะฮ์: หน่วงเสียงจมูกนานเท่าไร","Ghunnah: how long to hold the nasal sound"))}
+ <p class="m">${tt("ความยาวที่มีหลายค่า (เช่น 2 / 4 / 5) ให้เลือกค่าเดียวและใช้ค่านั้นตลอดการอ่านครั้งเดียวกัน","Where several lengths are allowed (e.g. 2 / 4 / 5), choose one and keep it for the whole recitation.")}</p>`;
+}
+function tick(first){if(!snd)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();o.frequency.value=first?880:620;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.14)}catch(e){}}
+function runBeat(id,n){
+ bTimers.forEach(clearTimeout);bTimers=[];
+ document.querySelectorAll(".track").forEach(t=>{t.classList.remove("run","end");t.querySelectorAll("i").forEach(i=>i.className="")});
+ const t=document.getElementById("tr-"+id);if(!t)return;const is=t.querySelectorAll("i");t.classList.add("run");
+ is.forEach((x,k)=>{if(k>=n)x.className="x"});
+ for(let k=0;k<n;k++)bTimers.push(setTimeout(()=>{is[k].className="on";tick(k===0)},k*tempo));
+ bTimers.push(setTimeout(()=>{t.classList.remove("run");t.classList.add("end")},n*tempo));
+}
+
+/* ---------- 4. colour reading ---------- */
+const SURAS=[
+ {n:["อัลฟาติหะฮ์","Al-Fatihah"],ar:"الْفَاتِحَة",l:[
+  "بِسْمِ lam_tarq:اللَّهِ idg_shams:الرَّحْمَٰنِ md_arid:الرَّحِيمِ #1",
+  "izh_qamar:الْحَمْدُ lam_tarq:لِلَّهِ ra_tafkh:رَبِّ md_arid:الْعَالَمِينَ #2",
+  "idg_shams:الرَّحْمَٰنِ ra_tafkh:الرَّحِيمِ #3",
+  "md_asli:مَالِكِ يَوْمِ idg_shams:الدِّينِ #4",
+  "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ md_arid:نَسْتَعِينُ #5",
+  "اهْدِنَا idg_shams:الصِّرَاطَ md_arid:الْمُسْتَقِيمَ #6",
+  "ra_tafkh:صِرَاطَ idg_shams:الَّذِينَ izh_halq:أَنْعَمْتَ izh_shaf:عَلَيْهِمْ ra_tarq:غَيْرِ izh_qamar:الْمَغْضُوبِ izh_ashadd:عَلَيْهِمْ وَلَا md_lkm:الضَّالِّينَ #7"]},
+ {n:["อัลอิคลาศ","Al-Ikhlas"],ar:"الْإِخْلَاص",l:[
+  "قُلْ هُوَ lam_tafkh:اللَّهُ أَحَدٌ #1",
+  "lam_tafkh:اللَّهُ idg_shams:الصَّمَدُ #2",
+  "izh_jaiz:لَمْ يَلِدْ izh_jaiz:وَلَمْ md_asli:يُولَدْ #3",
+  "izh_jaiz:وَلَمْ idg_bila:يَكُنْ md_silah:لَهُ izh_halq:كُفُوًا أَحَدٌ #4"]},
+ {n:["อัลเกาษัร","Al-Kawthar"],ar:"الْكَوْثَر",l:[
+  "gh_wajib:إِنَّا md_asli:أَعْطَيْنَاكَ izh_qamar:الْكَوْثَرَ #1",
+  "فَصَلِّ ra_tafkh:لِرَبِّكَ izh_halq:وَانْحَرْ #2",
+  "gh_wajib:إِنَّ md_asli:شَانِئَكَ هُوَ izh_qamar:الْأَبْتَرُ #3"]},
+ {n:["อันนาส","An-Nas"],ar:"النَّاس",l:[
+  "قُلْ md_asli:أَعُوذُ ra_tafkh:بِرَبِّ idg_shams:النَّاسِ #1",
+  "مَلِكِ md_arid:النَّاسِ #2",
+  "إِلَٰهِ gh_wajib:النَّاسِ #3",
+  "ikh_haq:مِنْ ra_tarq:شَرِّ izh_qamar:الْوَسْوَاسِ gh_wajib:الْخَنَّاسِ #4",
+  "idg_shams:الَّذِي يُوَسْوِسُ md_asli:فِي ra_tarq:صُدُورِ النَّاسِ #5",
+  "مِنَ izh_qamar:الْجِنَّةِ md_arid:وَالنَّاسِ #6"]}
+];
+let crHide=false,crG="all",crSel="",crFound=new Set(),crMiss=0,crSura=0;
+const toAr=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function colorPage(){
+ const S=SURAS[crSura];let total=0,found=0;const used=new Set();
+ const lines=S.l.map((line,li)=>line.split(" ").map((tk,wi)=>{
+  if(tk[0]==="#")return `<span class="ay" aria-label="${tt("อายะฮ์","ayah")} ${tk.slice(1)}">${toAr(tk.slice(1))}</span>`;
+  const p=tk.indexOf(":"),k=`${li}-${wi}`;
+  if(p<0)return `<button class="cw" data-act="cw" data-k="${k}" data-r="">${tk}</button>`;
+  const id=tk.slice(0,p),w=tk.slice(p+1),r=R_(id);total++;used.add(r[1]);if(crFound.has(k))found++;
+  const lit=crHide?crFound.has(k):(crG==="all"||crG===r[1]);
+  return `<button class="cw${lit?" lit":""}${crSel===k?" sel":""}" ${gS(r[1])} data-act="cw" data-k="${k}" data-r="${id}">${w}</button>`}).join(" ")).join(" ");
+ const tabs=SURAS.map((s,i)=>`<button data-act="crs" data-v="${i}" aria-pressed="${crSura===i}">${esc(tt(s.n[0],s.n[1]))}</button>`).join("");
+ const lg=`<div class="legend">${crHide?"":`<button class="lgb" data-act="crg" data-v="all" aria-pressed="${crG==="all"}">${tt("ทุกสี","All colours")}</button>`+GK.filter(g=>used.has(g)).map(g=>`<button class="lgb" ${gS(g)} data-act="crg" data-v="${g}" aria-pressed="${crG===g}"><i></i>${esc(RV(g))}</button>`).join("")}</div>`;
+ let info=`<p class="muted">${crHide?tt("โหมดทดสอบ: สีถูกซ่อน แตะคำที่คิดว่ามีกฎตัจญ์วีด","Test mode: colours are hidden. Tap each word you think carries a tajweed rule."):tt("แตะคำที่มีสีเพื่อดูว่าใช้กฎใด สีบนทั้งคำ แต่กฎเกิดที่อักษรสุกูน อักษรมัด หรือ ال ในคำนั้น","Tap a coloured word to see its rule. The whole word is coloured; the rule sits on its silent letter, madd letter or ال.")}</p>`;
+ if(crSel){const tk=S.l[+crSel.split("-")[0]].split(" ")[+crSel.split("-")[1]],p=tk.indexOf(":");
+  info=p<0?`<p class="miss">${crHide?tt("คำนี้ไม่ได้ทำเครื่องหมายไว้ในชุดฝึกนี้ ลองคำอื่น","This word isn't marked in this set. Try another."):tt("คำนี้ไม่ได้ทำเครื่องหมายไว้ในชุดฝึกนี้","This word isn't marked in this set.")}</p>`:resCard(tk.slice(0,p),"","")}
+ const score=crHide?`<p class="score"><b>${found} / ${total}</b> ${tt("คำที่พบ","found")} · ${crMiss} ${tt("ครั้งที่แตะพลาด","misses")}${found===total?` · <b>${tt("ครบแล้ว! ✓","All found! ✓")}</b>`:""}</p>`:"";
+ return `<div class="modes slim">${tabs}</div>
+ <div class="bctl"><button data-act="crh" aria-pressed="${crHide}">${crHide?tt("แสดงสีทั้งหมด","Show all colours"):tt("ซ่อนสี: ทดสอบตัวเอง","Hide colours: test yourself")}</button></div>
+ ${lg}${score}
+ <div class="crwrap"><h3 class="ar" lang="ar">${S.ar}</h3><p class="cr ar${crHide?" hide":""}" lang="ar" dir="rtl">${lines}</p></div>
+ <div class="crinfo" aria-live="polite">${info}</div>
+ <p class="m">${tt("หมายเหตุ: ทำเครื่องหมายเฉพาะกฎหลักหนึ่งข้อต่อคำ ตามบทเรียนในหนังสือ คำหนึ่งอาจมีหลายกฎ","Note: one main rule is marked per word, following the book's chapters. A word can carry more than one rule.")}</p>`;
+}
+
+/* ---------- 5. practice ---------- */
+let drill=null,drBest=0;
+try{drBest=+localStorage.getItem("mk-drbest")||0}catch(e){}
+function mkDrill(){
+ const qs=[];
+ shuffle(["nun","nun","mim","al","madd","madd","ra","ra","lam","nun"]).forEach(k=>{
+  if(k==="nun"){const c=pick(AR28);qs.push({k,head:`نْ + ${c}`,ans:nunRule(c),opts:["izh_halq","idg_gh","idg_bila","iqlab","ikh_haq"]})}
+  else if(k==="mim"){const c=pick(AR28.filter(x=>x!=="ي"));qs.push({k,head:`مْ + ${c}`,ans:mimRule(c),opts:["izh_shaf","izh_ashadd","ikh_shaf","idg_mim"]})}
+  else if(k==="al"){const c=pick(AR28);qs.push({k,head:`الْ + ${disp(c)}`,ans:alRule(c),opts:["izh_qamar","idg_shams"]})}
+  else if(k==="madd"){const pool=["md_iwad","md_badal","md_munf","md_mutt","md_lkm","md_lkk","md_lharf","md_farq","md_taz"],id=pick(pool),fam=famOf(id);qs.push({k,head:pick(MDQ[id]),ans:id,opts:shuffle([id].concat(shuffle(pool.filter(x=>x!==id&&fam.indexOf(x)<0&&!(id==="md_munf"&&x==="md_taz")&&!(id==="md_taz"&&x==="md_munf"))).slice(0,3)))})}
+  else if(k==="ra"){const id=pick(["ra_tafkh","ra_tarq"]);qs.push({k,head:pick(R_(id)[9]),ans:id,opts:["ra_tafkh","ra_tarq"]})}
+  else{const id=pick(["lam_tafkh","lam_tarq"]);qs.push({k,head:pick(R_(id)[9]),ans:id,opts:["lam_tafkh","lam_tarq"]})}
+ });
+ drill={qs,i:0,score:0,streak:0,best:0,pick:null,wrong:[]};
+}
+function drillPage(){
+ if(!drill)mkDrill();
+ const D=drill;
+ if(D.i>=D.qs.length){
+  const rev=[...new Set(D.wrong)];
+  return `<div class="q"><h2>${tt("จบรอบแล้ว","Round finished")}</h2><p class="big">${D.score} / ${D.qs.length}</p>
+  <p>${tt("ต่อเนื่องสูงสุดรอบนี้","Best streak this round")}: <b>${D.best}</b> · ${tt("สถิติของคุณ","Your record")}: <b>${drBest}</b></p>
+  ${rev.length?`<h3>${tt("ทบทวนกฎเหล่านี้","Review these rules")}</h3><div class="mini-grid">${rev.map(id=>miniCard(R_(id))).join("")}</div>`:`<p>${tt("ถูกทุกข้อ ยอดเยี่ยม","All correct. Excellent.")}</p>`}
+  <p><button data-act="dnew">${tt("เริ่มรอบใหม่","New round")}</button></p></div>`;
+ }
+ const q=D.qs[D.i];
+ const prompt={nun:tt("นูนตาย/ตันวีน พบอักษรนี้ ใช้กฎใด?","Nun sakinah/tanwin meets this letter. Which rule?"),mim:tt("มีมตาย พบอักษรนี้ ใช้กฎใด?","Mim sakinah meets this letter. Which rule?"),al:tt("ลามของ ال พบอักษรนี้ อ่านอย่างไร?","The lam of ال meets this letter. Which rule?"),madd:tt("ตัวอย่างนี้เป็นมัดชนิดใด?","Which madd does this example show?"),ra:tt("รออ์ในตัวอย่างนี้ อ่านหนาหรือบาง?","Is the ر in this example heavy or light?"),lam:tt("ลามในพระนามอัลลอฮ์ อ่านหนาหรือบาง?","Is the lam in اللّٰه heavy or light?")}[q.k];
+ const lab=id=>{const r=R_(id);if(q.k==="ra"||q.k==="lam")return id.indexOf("tafkh")>0?`${tt("หนา","Heavy")} <span class="ar" lang="ar">تَفْخِيم</span>`:`${tt("บาง","Light")} <span class="ar" lang="ar">تَرْقِيق</span>`;return `${esc(RN(r))} <span class="ar" lang="ar">${r[2]}</span>`};
+ const done=D.pick!==null;
+ const btns=q.opts.map(id=>`<button data-act="dans" data-v="${id}" ${gS(R_(id)[1])} class="${done?(id===q.ans?"right":(id===D.pick?"wrong":"")):""}"${done?" disabled":""}>${lab(id)}</button>`).join("");
+ let fb="";
+ if(done){const ok=D.pick===q.ans,r=R_(q.ans);
+  fb=`<div class="fb ${ok?"ok":"no"}"><p><b>${ok?tt("ถูกต้อง","Correct"):tt("ยังไม่ถูก","Not quite")}</b> · <a href="#/rules/${q.ans}">${esc(RN(r))}</a></p>${eqHtml(r)}<p class="m">${esc(RD(r))}</p></div><button data-act="dnext">${D.i+1<D.qs.length?tt("ข้อถัดไป →","Next →"):tt("ดูผล","See result")}</button>`}
+ const dots=D.qs.map((x,i)=>`<i class="${i<D.i?"p":i===D.i?"c":""}"></i>`).join("");
+ return `<div class="q"><div class="qhead"><span class="qdots" aria-label="${D.i+1}/${D.qs.length}">${dots}</span><span class="m">${tt("คะแนน","Score")} ${D.score} · ${tt("ต่อเนื่อง","Streak")} ${D.streak}🔥</span></div>
+ <p>${prompt}</p><p class="ar big" lang="ar">${q.head}</p><div class="opts">${btns}</div>${fb}</div>`;
+}
+
+/* ---------- rule page ---------- */
+function rulePage(id){
+ const i=RBY[id],r=RULES[i],G=RG[r[1]],p=RULES[i-1],n=RULES[i+1],done=learned.has(id);
+ const ex=r[9].map(e=>`<div class="rc" ${gS(r[1])}><p class="ar" lang="ar" style="font-size:1.8rem;line-height:1.9;margin:0">${e}</p></div>`).join("");
+ const note=tt(r[10],r[11]),lb=lenBeat(r),mh=mouthFor(id);
+ const nav=(x,l)=>x?`<a class="lnk" href="#/rules/${x[0]}">${l}: ${esc(RN(x))}</a>`:"<span></span>";
+ const sib=RULES.filter(x=>x[1]===r[1]&&x[0]!==id);
+ return `<p><a href="#/rules">← ${tt("หลักตัจญ์วีด","Tajweed rules")}</a> · <span class="m">${tt("บทที่","Ch.")} ${G.ch} · ${esc(tt(G.th,G.en))}</span></p>
+ <div class="rhero" ${gS(r[1])}><div><span class="tag">${esc(RV(r[1]))}</span><h1>${esc(RN(r))}</h1><p class="ar" lang="ar" style="font-size:2.2rem;margin:.1rem 0">${r[2]}</p></div>
+ ${quizCTA("rule:"+id,true)}</div>
+ ${eqHtml(r)}
+ ${teachBox(["rule:"+id],["chapter:"+r[1]])}
+ ${lb?`<p class="bl" ${gS(r[1])}>${lb} <span>${esc(lenOf(r))}</span> · <a href="#/rules/beats">${tt("ฝึกนับจังหวะ ▶","Practise the count ▶")}</a></p>`:""}
+ <section><h2>${tt("อธิบาย","Explanation")}</h2><div class="${mh?"mkrow":""}"><div><p>${esc(RD(r))}</p>${note?`<p class="res">${esc(note)}</p>`:""}</div>${mh}</div></section>
+ <section><h2>${tt("ตัวอย่างจากหนังสือ","Examples from the book")}</h2><div class="rl">${ex}</div></section>
+ ${sib.length?`<section><h2>${tt("กฎอื่นในบทเดียวกัน","Other rules in this chapter")}</h2><div class="mini-grid">${sib.map(miniCard).join("")}</div></section>`:""}
+ ${quizCTA("rule:"+id)}
+ <div class="pn">${nav(p,L().prev)}${nav(n,L().next)}</div>`;
+}
+
+function rulesPage(id){
+ if(id&&RBY[id]!==undefined)return rulePage(id);
+ const tab=["finder","beats","color","drill"].indexOf(id)>=0?id:"path";
+ const tabs=[["path",tt("เส้นทางเรียน","Learning path"),"①"],["finder",tt("หากฎ","Rule finder"),"②"],["beats",tt("นับฮารอกะห์","Harakah counter"),"③"],["color",tt("อ่านตามสี","Colour reading"),"④"],["drill",tt("ฝึกทาย","Practice"),"⑤"]];
+ const body={path:pathPage,finder:finderPage,beats:beatsPage,color:colorPage,drill:drillPage}[tab]();
+ return `<h1>${tt("หลักตัจญ์วีด","Tajweed rules")}</h1>
+ <p class="muted">${tt("จากหนังสือ ตัจญ์วีด (ชมรมอัลกุรอาน) บทที่ 6–16 · เรียนตามเส้นทาง หากฎจากสถานการณ์จริง ฝึกนับจังหวะ อ่านตามสี แล้วทดสอบตัวเอง","From the book ตัจญ์วีด (ชมรมอัลกุรอาน), chapters 6–16 · follow the path, find rules from real situations, practise the count, read in colour, then test yourself.")}</p>
+ <nav class="tw-tabs" aria-label="${tt("หลักตัจญ์วีด","Tajweed")}">${tabs.map(t=>`<a href="#/rules${t[0]==="path"?"":"/"+t[0]}"${t[0]===tab?' aria-current="page"':""}><span aria-hidden="true">${t[2]}</span> ${t[1]}</a>`).join("")}</nav>
+ ${body}`;
+}
+
+
+
+/* ---------- teacher audio (clips made by tajweed_audio.py → audio/manifest.js) ---------- */
+const AUDIO=window.TAJWEED_AUDIO||null;
+const CLIPS=(AUDIO&&AUDIO.clips)||[];
+const SIFID={"همس":"hams","جهر":"jahr","شدة":"shiddah","رخاوة":"rakhawah","توسط":"tawassut","استعلاء":"istila","استفال":"istifal","إطباق":"itbaq","انفتاح":"infitah","إصمات":"ismat","ذلاقة":"dhalaqah","قلقلة":"qalqalah","لين":"lin","تكرير":"takrir","تفشي":"tafashshi","استطالة":"istitalah","صفير":"safir","انحراف":"inhiraf"};
+const SIFKEY={};Object.keys(SIFID).forEach(k=>{SIFKEY[SIFID[k]]=k});
+const CTYPE={explain:["อธิบาย","Explanation"],example:["ตัวอย่าง","Examples"],mistake:["ข้อผิดพลาดที่พบบ่อย","Common mistake"],correct_way:["วิธีออกเสียงที่ถูก","Correct way"],drill:["ฝึกตาม","Drill"],qa:["ถาม-ตอบ","Q & A"],summary:["สรุป","Summary"],advice:["ข้อคิด","Advice"]};
+const teacherName=()=>AUDIO?rtt(AUDIO.teacher.th,AUDIO.teacher.en):"";
+const btnLabel=()=>AUDIO?rtt(AUDIO.button.th,AUDIO.button.en):"";
+const mmss=t=>{t=Math.max(0,Math.round(t));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+function secInfo(id){
+ const [k,v]=String(id).split(/:(.*)/);
+ if(k==="rule"&&RBY[v]!==undefined){const r=R_(v);return {href:"#/rules/"+v,label:RN(r),ar:r[2],g:r[1]}}
+ if(k==="sifa"&&SIFKEY[v]){const s=SBY[SIFKEY[v]];return {href:"#/sifat/"+encodeURIComponent(s.key),label:gl(s),ar:s.ar}}
+ if(k==="letter"&&BY[v])return {href:"#/l/"+v,label:BY[v].th||v,ar:BY[v].ar};
+ if(k==="region"&&REG[v])return {href:"#/",label:T(REG[v]),ar:REG[v].ar};
+ if(k==="chapter"&&RG[v])return {href:"#/rules",label:rtt("บทที่ ","Ch. ")+RG[v].ch+" "+rtt(RG[v].th,RG[v].en),g:v};
+ return {href:"",label:v?v.replace(/[-_]/g," "):id,isNew:k==="new"};
+}
+function secChip(id,c){const s=secInfo(id);const t=`${s.ar?`<span class="ar" lang="ar">${s.ar}</span> `:""}${esc(s.label)}`;
+ return s.href?`<a class="sec" ${s.g?gS(s.g):""} href="${s.href}">${t}</a>`:`<span class="sec new">${s.isNew?"✦ ":""}${s.isNew&&c?esc(c.title_th):t}</span>`}
+function clipCard(c,showSecs){
+ const ty=CTYPE[c.type]||[c.type,c.type],li=(a,cls,h)=>a&&a.length?`<div class="cb ${cls}"><h4>${h}</h4><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
+ const more=(c.summary_th?1:0)+(c.examples||[]).length+(c.mistakes_th||[]).length+(c.tips_th||[]).length;
+ return `<div class="clip t-${c.type}" id="c-${c.id}">
+ <div class="clh"><span class="ttag">${esc(rtt(ty[0],ty[1]))}</span><b>${esc(rtt(c.title_th,c.title_en||c.title_th))}</b>${c.approved?`<span class="ok1">✓ ${rtt("อาจารย์ตรวจแล้ว","checked")}</span>`:""}</div>
+ <p class="m cm">${rtt("บทเรียนที่","Lecture")} ${c.lecture} · ${mmss(c.start)}–${mmss(c.end)} · ⏱ ${mmss(c.dur)}</p>
+ <div class="pl"><audio id="a-${c.id}" controls preload="none" src="${esc(c.file)}"></audio><span class="rates">${[0.75,1,1.25].map(v=>`<button data-act="rate" data-id="${c.id}" data-v="${v}" aria-pressed="${v===1}">${v}×</button>`).join("")}</span></div>
+ ${more?`<details class="cmore"><summary>${rtt("สรุปเนื้อหาคลิปนี้","What this clip covers")}</summary><div class="cmi">
+ ${c.summary_th?`<p class="csum">${esc(c.summary_th)}</p>`:""}
+ ${c.examples&&c.examples.length?`<div class="exs">${c.examples.map(e=>`<span class="ar" lang="ar">${esc(e)}</span>`).join("")}</div>`:""}
+ <div class="cbs">${li(c.mistakes_th,"mis","⚠ "+rtt("ระวัง","Watch out"))}${li(c.tips_th,"tip","✓ "+rtt("วิธีที่ถูก","Do this"))}</div>
+ ${c.ai_notes_th&&c.ai_notes_th.length?`<div class="ain"><b>💡 ${rtt("หมายเหตุเสริมจาก AI","AI note")}</b> <span class="m">${rtt("(ไม่ใช่คำพูดของอาจารย์)","(not the teacher's words)")}</span><ul>${c.ai_notes_th.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+ </div></details>`:""}
+ ${showSecs?`<p class="secs">${c.sections.map(id=>secChip(id,c)).join(" ")}</p>`:""}</div>`;
+}
+function clipsFor(prim,sec){
+ sec=sec||[];
+ const P=CLIPS.filter(c=>c.sections.some(s=>prim.indexOf(s)>=0)).sort((a,b)=>(prim.indexOf(b.sections[0])>=0)-(prim.indexOf(a.sections[0])>=0)||a.lecture-b.lecture||a.order-b.order);
+ const S=CLIPS.filter(c=>P.indexOf(c)<0&&c.sections.some(s=>sec.indexOf(s)>=0)).sort((a,b)=>a.lecture-b.lecture||a.order-b.order);
+ return [P,S];
+}
+function teachBox(prim,sec){
+ if(!CLIPS.length)return "";
+ const [P,S]=clipsFor(prim,sec);if(!P.length&&!S.length)return "";
+ const all=P.concat(S),seen=new Set();
+ const collect=f=>{const o=[];(P.length?P:S).forEach(c=>(c[f]||[]).forEach(m=>{if(!seen.has(m)){seen.add(m);o.push([m,c.id])}}));return o};
+ const mis=collect("mistakes_th"),tip=collect("tips_th");
+ const row=x=>`<li><span>${esc(x[0])}</span><button class="jump" data-act="playclip" data-id="${x[1]}" title="${rtt("ฟังช่วงนี้","Listen")}" aria-label="${rtt("ฟังช่วงนี้","Listen")}">▶</button></li>`;
+ const list=(a,cls,h)=>a.length?`<div class="kp ${cls}"><h3>${h} <span class="m">${a.length}</span></h3><ul>${a.slice(0,3).map(row).join("")}</ul>${a.length>3?`<details><summary class="m">${rtt("ดูเพิ่มอีก","Show")} ${a.length-3} ${rtt("ข้อ","more")}</summary><ul>${a.slice(3).map(row).join("")}</ul></details>`:""}</div>`:"";
+ return `<section class="teach"><details class="tb"><summary><span class="tbtn">🎧 ${esc(btnLabel())}</span><span class="m">${P.length+S.length} ${rtt("คลิป","clips")} · ${mmss(all.reduce((a,c)=>a+c.dur,0))} ${rtt("นาที","min")}</span></summary>
+ <div class="tbi">${mis.length||tip.length?`<div class="kps">${list(mis,"mis","⚠ "+rtt("ข้อผิดพลาดที่อาจารย์เตือน","Mistakes the teacher warns about"))}${list(tip,"tip","✓ "+rtt("วิธีที่ถูกต้อง","The correct way"))}</div>`:""}
+ <h3 class="clt">${rtt("คลิปเรื่องนี้","Clips on this topic")}</h3><div class="clips">${P.map(c=>clipCard(c,false)).join("")}</div>
+ ${S.length?`<details class="rel"><summary>${rtt("คลิปภาพรวมที่เกี่ยวข้อง","Related overview clips")} (${S.length})</summary><div class="clips">${S.map(c=>clipCard(c,true)).join("")}</div></details>`:""}</div></details></section>`;
+}
+function audioCount(prim){return CLIPS.filter(c=>c.sections.some(s=>prim.indexOf(s)>=0)).length}
+
+/* audio lessons page */
+let auLec="all",auType="all",auQ="";
+function auMatch(c,f){
+ if(!f)return true;
+ if(c.sections.indexOf(f)>=0)return true;
+ if(f.indexOf("chapter:")===0){const g=f.slice(8);return c.sections.some(s=>s.indexOf("rule:")===0&&RBY[s.slice(5)]!==undefined&&R_(s.slice(5))[1]===g)}
+ return false;
+}
+function auList(f){
+ const q=auQ.trim().toLowerCase();
+ const list=CLIPS.filter(c=>(auLec==="all"||c.lecture===+auLec)&&(auType==="all"||(auType==="new"?c.sections.some(s=>s.indexOf("new:")===0):c.type===auType))&&auMatch(c,f)&&
+  (!q||[c.title_th,c.title_en,c.summary_th].concat(c.examples||[],c.mistakes_th||[],c.tips_th||[]).join(" ").toLowerCase().indexOf(q)>=0));
+ if(!list.length)return `<p class="muted">${rtt("ไม่พบคลิปที่ตรงกับตัวกรอง","No clip matches the filters.")}</p>`;
+ return (AUDIO.lectures||[]).filter(L=>list.some(c=>c.lecture===L.no)).map(L=>`<section><h2>${rtt("บทเรียนที่","Lecture")} ${L.no}${L.title_th?` · ${esc(L.title_th)}`:""} <span class="m">${mmss(L.duration)}</span></h2>${L.summary_th?`<p class="m">${esc(L.summary_th)}</p>`:""}
+ <div class="clips">${list.filter(c=>c.lecture===L.no).map(c=>clipCard(c,true)).join("")}</div></section>`).join("");
+}
+function audioPage(f){
+ f=f||"";
+ if(!AUDIO||!CLIPS.length)return `<h1>${rtt("บทเรียนเสียง","Audio lessons")}</h1>
+ <div class="res"><p><b>${rtt("ยังไม่มีไฟล์เสียง","No audio yet")}</b></p><p>${rtt("วางโฟลเดอร์ audio (ที่มี manifest.js และ clips) ไว้ข้างไฟล์ index.html นี้ แล้วรีเฟรชหน้า ดูวิธีทำใน README.md ของชุดเครื่องมือ","Put the audio folder (with manifest.js and clips) next to this index.html and refresh. See README.md in the toolkit.")}</p></div>`;
+ const types=[["all",rtt("ทั้งหมด","All")]].concat(Object.keys(CTYPE).filter(t=>CLIPS.some(c=>c.type===t)).map(t=>[t,rtt(CTYPE[t][0],CTYPE[t][1])]));
+ if(CLIPS.some(c=>c.sections.some(s=>s.indexOf("new:")===0)))types.push(["new",rtt("✦ หัวข้อที่ยังไม่มีในเว็บ","✦ Topics not yet on the site")]);
+ const fi=f?secInfo(f):null;
+ return `<h1>${rtt("บทเรียนเสียง","Audio lessons")}</h1>
+ <p class="muted">${esc(AUDIO.course_title_th||"")} · ${esc(teacherName())} · ${CLIPS.length} ${rtt("คลิป","clips")} ${rtt("จาก","from")} ${(AUDIO.lectures||[]).length} ${rtt("บทเรียน","lectures")}</p>
+ ${fi?`<p>${rtt("กรองเฉพาะ:","Filtered to:")} ${secChip(f)} <a class="lnk" href="#/audio">${rtt("ล้างตัวกรอง","Clear filter")}</a></p>`:""}
+ <div class="tools"><input type="search" id="auq" value="${esc(auQ)}" placeholder="${rtt("ค้นหาในชื่อ สรุป ตัวอย่าง หรือข้อผิดพลาด…","Search titles, summaries, examples, mistakes…")}" autocomplete="off">
+ <select id="aulec" aria-label="${rtt("บทเรียน","Lecture")}"><option value="all">${rtt("ทุกบทเรียน","All lectures")}</option>${(AUDIO.lectures||[]).map(L=>`<option value="${L.no}"${String(auLec)===String(L.no)?" selected":""}>${rtt("บทเรียนที่","Lecture")} ${L.no}${L.title_th?" · "+esc(L.title_th):""}</option>`).join("")}</select></div>
+ <div class="modes slim">${types.map(t=>`<button data-act="aut" data-v="${t[0]}" aria-pressed="${auType===t[0]}">${t[1]}</button>`).join("")}</div>
+ <div id="aulist">${auList(f)}</div>`;
+}
+document.addEventListener("play",e=>{if(e.target.tagName==="AUDIO")document.querySelectorAll("audio").forEach(a=>{if(a!==e.target)a.pause()})},true);
+
+
+/* =====================================================================
+   v3: settings (colour, pass mark) · topic quizzes · sifat memorise sheet
+   ===================================================================== */
+
+/* ---------- settings ---------- */
+const PALS=[
+ ["purple","ม่วง (ค่าเริ่มต้น)","Purple (default)","#5e2a73"],
+ ["teal","เขียวน้ำทะเล","Teal","#1f5c73"],
+ ["green","เขียว","Green","#1f6b45"],
+ ["blue","น้ำเงิน","Blue","#1d4f91"],
+ ["maroon","แดงเลือดหมู","Maroon","#8a2240"],
+ ["gold","น้ำตาลทอง","Brown gold","#7a5214"],
+ ["slate","เทาเข้ม","Slate","#3b4a5a"]
+];
+let SET={pal:"purple",custom:"",pass:70,minLv:"e"};
+try{Object.assign(SET,JSON.parse(localStorage.getItem("mk-set")||"{}"))}catch(e){}
+const saveSET=()=>{try{localStorage.setItem("mk-set",JSON.stringify(SET))}catch(e){}};
+function applyPalette(){
+ const r=document.documentElement;
+ r.dataset.pal=SET.custom?"custom":SET.pal;
+ if(SET.custom){r.style.setProperty("--accent",SET.custom);r.style.setProperty("--book",SET.custom);
+  r.style.setProperty("--hl",`color-mix(in srgb, ${SET.custom} 13%, var(--panel))`);
+  r.style.setProperty("--line",`color-mix(in srgb, ${SET.custom} 22%, #d8d8d8)`)}
+ else ["--accent","--book","--hl","--line"].forEach(p=>r.style.removeProperty(p));
+}
+applyPalette();
+
+/* ---------- topic-quiz progress ---------- */
+const LV=[["e","ง่าย","Easy",6,"🥉"],["m","กลาง","Medium",8,"🥈"],["h","ยาก","Hard",10,"🥇"]];
+const LVI=k=>LV.findIndex(x=>x[0]===k);
+let TQS={};
+try{TQS=JSON.parse(localStorage.getItem("mk-tq")||"{}")}catch(e){}
+const saveTQ=()=>{try{localStorage.setItem("mk-tq",JSON.stringify(TQS))}catch(e){}};
+const tqBest=(t,lv)=>(TQS[t]&&TQS[t][lv])||0;
+const tqPassLv=(t,lv)=>tqBest(t,lv)>=SET.pass;
+const tqPassed=t=>LV.some(x=>LVI(x[0])>=LVI(SET.minLv)&&tqPassLv(t,x[0]));
+const tqMedals=t=>LV.filter(x=>tqPassLv(t,x[0])).map(x=>x[4]).join("");
+function syncProgress(){
+ learned=new Set(RULES.filter(r=>tqPassed("rule:"+r[0])).map(r=>r[0]));
+ lLearned=new Set(LET.filter(l=>tqPassed("letter:"+l.id)).map(l=>l.id));
+}
+
+/* ---------- extra sifat knowledge for the memorise sheet ----------
+   src: b = the book (ตัจญ์วีด ชมรมอัลกุรรออ์), l = the teacher's lectures, s = standard tajweed texts */
+const SX={
+ "همس":{n:10,lg:["الْخَفَاء","แผ่วเบา ซ่อนเร้น"],is:["جَرَيَانُ النَّفَسِ عِنْدَ النُّطْقِ بِالْحَرْفِ لِضَعْفِ الِاعْتِمَادِ عَلَى الْمَخْرَجِ","ลมหายใจไหลออกมาพร้อมเสียง เพราะการกดที่ฐานเกิดเบา"],
+  how:"อักษรสุกูนจะมีลมพ่นออกชัด (أَثْ أَسْ أَكْ أَتْ) ถ้ามีสระให้พ่นเบา ๆ พอดี ลองอังมือหน้าปากเพื่อเช็กลม",mn:"فَحَثَّهُ شَخْصٌ سَكَتْ",mt:"มีคนหนึ่งกระตุ้นเตือนเขา เขาจึงนิ่งเงียบ",src:"bl"},
+ "جهر":{n:19,lg:["الْإِعْلَان","ประกาศ เปิดเผย"],is:["انْحِبَاسُ جَرَيَانِ النَّفَسِ عِنْدَ النُّطْقِ بِالْحَرْفِ لِقُوَّةِ الِاعْتِمَادِ عَلَى الْمَخْرَجِ","กักลมไว้ไม่ให้ไหลออก เพราะกดที่ฐานเกิดแน่น เหลือแต่เสียงที่ชัด"],
+  how:"ปิดทางลม ให้ได้ยินแต่เสียง ระวังอย่าพ่นลมท้ายอายะฮ์ที่ลงด้วยสระยาว เช่น يَسْعَىٰ لَيَطْغَىٰ จนมีเสียง هـ ต่อท้าย",mn:"عَظُمَ وَزْنُ قَارِئٍ ذِي غَضٍّ جَدٍّ طَلَبَ",mt:"น้ำหนักของผู้อ่านที่ลดสายตาและจริงจังในการแสวงหา (ความรู้) นั้นยิ่งใหญ่",src:"bl"},
+ "شدة":{n:8,lg:["الْقُوَّة","พลัง ความหนักแน่น"],is:["انْحِبَاسُ جَرَيَانِ الصَّوْتِ عِنْدَ النُّطْقِ بِالْحَرْفِ لِكَمَالِ الِاعْتِمَادِ عَلَى الْمَخْرَجِ","เสียงถูกกักไว้ไม่ไหล เพราะกดที่ฐานเกิดเต็มที่"],
+  how:"เห็นชัดเมื่อสุกูนหรือชัดดะฮ์: เสียงหยุดทันที (أَجْ أَقْ أَطْ أَبْ) ك และ ت กักเสียงก่อนแล้วจึงมีลมฮัมส์ตาม",mn:"أَجِدُ قِطٌّ بَكَتْ",mt:"ฉันพบแมวที่ร้องไห้",src:"l"},
+ "رخاوة":{n:16,lg:["اللِّينَة","อ่อน นิ่มนวล"],is:["جَرَيَانُ الصَّوْتِ","เสียงไหลออกมา (คือเสียงไหล ไม่ใช่ลมไหล)"],
+  how:"ใส่อะลิฟนำหน้าแล้วอ่านสุกูน เสียงจะลากต่อได้ (أَخْ أَذْ أَشْ أَضْ) อย่าหยุดกึกเหมือนอักษรชิดดะฮ์",mn:"خُذْ غَثَّ حَظٍّ فَضٍّ شَوْصٍ زَيِّ سَاهِ",src:"b"},
+ "توسط":{n:5,lg:["صِفَةٌ بَيْنَ الشِّدَّةِ وَالرَّخَاوَةِ","ระหว่างความหนักแน่นกับความอ่อน"],is:["عَدَمُ كَمَالِ احْتِبَاسِ الصَّوْتِ وَعَدَمُ كَمَالِ جَرَيَانِ الصَّوْتِ","เสียงไม่ถูกกักสนิท และไม่ไหลเต็มที่ อยู่กึ่งกลาง"],
+  how:"เสียงไหลได้นิดหนึ่งแล้วหยุดเอง ไม่กักสนิทและไม่ลากยาว (أَلْ أَنْ أَعْ أَمْ أَرْ) อีกชื่อหนึ่งคือ بَيْنِيَّة",mn:"لِنْ عُمَرَ",mt:"จงอ่อนโยนเถิด โอ้อุมัร",src:"b"},
+ "استعلاء":{n:7,lg:["الْعُلُوُّ","สูง ยกขึ้น"],is:["ارْتِفَاعُ أَقْصَى اللِّسَانِ إِلَى الْحَنَكِ الْأَعْلَى عِنْدَ النُّطْقِ بِالْحَرْفِ","ยกโคนลิ้นขึ้นสู่เพดานบนขณะออกเสียง เสียงจึงหนา (ตัฟคีม)"],
+  how:"ยกโคนลิ้นทุกสระ ถ้าไม่ยก ص กลายเป็น س · ض เป็น د · ط เป็น ت · ق เป็น ك หนาที่สุดเมื่อมีฟัตหะฮ์ตามด้วยอะลิฟ",mn:"خُصَّ ضَغْطٍ قِظْ",mt:"จงเลือกพักในฤดูร้อนในบ้านที่คับแคบ",src:"bl"},
+ "استفال":{n:22,lg:["الِانْخِفَاضُ","ต่ำ หย่อนลง"],is:["انْخِفَاضُ أَقْصَى اللِّسَانِ عَنِ الْحَنَكِ الْأَعْلَى عِنْدَ النُّطْقِ بِالْحَرْفِ","กดโคนลิ้นลงให้ห่างจากเพดานบน เสียงจึงบาง (ตัรกีก)"],
+  how:"ไม่ยกโคนลิ้น ระวัง ر และ ن ที่ปลายลิ้นต้องยกขึ้น อย่าให้โคนลิ้นยกตามจนเสียงหนา จำแค่อักษรอิสติอ์ลาอ์ 7 ตัว ที่เหลือคืออิสติฟาลทั้งหมด",mn:"ثَبَتَ عِزُّ مَنْ يُجَوِّدُ حَرْفَهُ إِذْ سَلَّ شَكَا",src:"ls"},
+ "إطباق":{n:4,lg:["الْإِلْصَاق","ชิดแนบสนิท (เสียงอ้วน)"],is:["تَلَاصُقُ مَا يُحَاذِي اللِّسَانَ مِنَ الْحَنَكِ الْأَعْلَى عَلَى اللِّسَانِ عِنْدَ النُّطْقِ بِالْحَرْفِ","ข้างลิ้นแนบสนิทกับเพดานบน ยกโคนลิ้นและข้างลิ้นช่วย เสียงจึงสูงและอ้วน"],
+  how:"ยกโคนลิ้นและขอบลิ้นแนบเพดาน ไม่ต้องห่อปากช่วย อักษรอิฏบากทุกตัวเป็นอิสติอ์ลาอ์ด้วย แต่ไม่กลับกัน",mn:"ص ض ط ظ",src:"bl"},
+ "انفتاح":{n:25,lg:["الِافْتِرَاق","เปิด แยกออก (เสียงผอม)"],is:["انْفِتَاحُ مَا بَيْنَ اللِّسَانِ وَالْحَنَكِ الْأَعْلَى حَتَّى تَخْرُجَ الرِّيحُ مِنْ بَيْنِهِمَا عِنْدَ النُّطْقِ","มีช่องเปิดระหว่างลิ้นกับเพดานบน ลมจึงผ่านออกมาได้ ไม่ต้องเอาลิ้นแนบเพดาน"],
+  how:"เปิดช่องระหว่างลิ้นกับเพดานให้เสียงผ่านสบาย ไม่อมเสียง จำแค่อิฏบาก 4 ตัว ที่เหลือ 25 ตัวคืออินฟิตาห์",mn:"مَنْ أَخَذَ وَجَدَ سَعَةً فَزَكَّا حَقٌّ لَهُ شُرْبُ غَيْثٍ",src:"b"},
+ "ذلاقة":{n:6,lg:["حِدَّةُ اللِّسَانِ","ความคล่องของปลายลิ้น"],is:["خِفَّةُ الْحَرْفِ وَسُرْعَةُ النُّطْقِ بِهِ لِخُرُوجِهِ مِنْ ذَلَقِ اللِّسَانِ أَوِ الشَّفَةِ","ออกเสียงได้คล่องและไว เพราะเกิดจากปลายลิ้นหรือริมฝีปาก (อาจารย์เรียกว่าเสียงขาดไว)"],
+  how:"ออกเสียงกระชับ ฉับไว ไม่หน่วง ฟังชัดเมื่อสุกูน: أَفْ أَرْ أَمْ أَنْ أَلْ أَبْ",mn:"فَرَّ مِنْ لُبٍّ",mt:"เขาหนีจากคนมีปัญญา",src:"ls"},
+ "إصمات":{n:23,lg:["الْمَنْع","การห้าม ปิดกั้น"],is:["ثِقَلُ الْحَرْفِ وَعَدَمُ سُرْعَةِ النُّطْقِ بِهِ لِخُرُوجِهِ بَعِيدًا عَنْ ذَلَقِ اللِّسَانِ وَالشَّفَةِ","อักษรที่หนักแน่น ไม่ไหลไว เพราะเกิดห่างจากปลายลิ้นและริมฝีปาก (อาจารย์เรียกว่าเสียงมีเยื่อใย)"],
+  how:"อักษรที่เหลือทั้งหมดนอกจาก فَرَّ مِنْ لُبٍّ เทียบ أَحْ (อิศมาต) กับ مِلْ (ซะลาเกาะฮ์) จะเห็นความต่าง",mn:"جُزْ غِشَّ سَاخِطٍ صِدْ ثِقَةً إِذْ وَعْظُهُ يَحُضُّكَ",src:"ls"},
+ "قلقلة":{n:5,lg:["التَّحَرُّكُ وَالِاضْطِرَابُ","กระดิก สั่นคลอน"],is:["صَوْتٌ زَائِدٌ قَوِيٌّ جَهْرِيٌّ يَحْدُثُ فِي مَخْرَجِ الْحُرُوفِ السَّاكِنَةِ بَعْدَ ضَغْطِهَا","เสียงที่ถูกอัดแน่นจนเกิดเสียงสะท้อนขึ้นใหม่ เมื่ออักษรเหล่านี้เป็นสุกูน"],
+  how:"กุบรอ (หยุดท้ายคำ) สะท้อนมาก · ศุฆรอ (กลางคำ) สะท้อนน้อย · ระดับสูง ق ط · กลาง ج د · ต่ำ ب เสียงต้องสะท้อนทันทีจากการกดแล้วปล่อย ไม่ใช่หยุดแล้วเติมเสียงทีหลัง",mn:"قُطْبُ جَدٍّ",mt:"แกนกลางของปู่",src:"bl"},
+ "لين":{n:2,lg:["السُّهُولَة","ง่าย อ่อนนุ่ม"],is:["إِخْرَاجُ الْحَرْفِ مِنْ مَخْرَجِهِ بِسُهُولَةٍ وَعَدَمِ كُلْفَةٍ","ออกเสียงจากฐานเกิดได้ง่าย นุ่มนวล ไม่ฝืน"],
+  how:"و และ ي สุกูนที่มีฟัตหะฮ์อยู่ก่อน เช่น خَوْفٍ قُرَيْشٍ ออกเสียงนุ่มเป็นธรรมชาติ ไม่ห่อปากแรง",mn:"وْ يْ (بَعْدَ فَتْحٍ)",src:"ls"},
+ "تكرير":{n:1,lg:["إِعَادَةُ الشَّيْءِ مَرَّةً بَعْدَ أُخْرَى","ทำซ้ำ"],is:["ارْتِعَادُ رَأْسِ اللِّسَانِ عِنْدَ النُّطْقِ بِالرَّاءِ","ปลายลิ้นสั่นขณะออกเสียง ر"],
+  how:"เรียนไว้เพื่อ ‘ระวัง’ ไม่ใช่เพื่อทำ: แตะปลายลิ้นแล้วปล่อยเบา ๆ ครั้งเดียว อย่ารัวลิ้นแบบ ร.เรือ โดยเฉพาะ ر ที่มีชัดดะฮ์",mn:"ر",src:"ls"},
+ "تفشي":{n:1,lg:["الِانْتِشَار","แผ่กระจาย"],is:["انْتِشَارُ الرِّيحِ فِي الْفَمِ عِنْدَ النُّطْقِ بِالشِّينِ","ลมแผ่กระจายทั่วปากขณะออกเสียง ش"],
+  how:"ให้ลมแผ่ไปตามร่องลิ้นตลอดเสียง ش เช่น أَشْهَدُ يَشْهَدُ",mn:"ش",src:"ls"},
+ "استطالة":{n:1,lg:["الِامْتِدَاد","ยืดออก"],is:["امْتِدَادُ الصَّوْتِ مِنْ أَوَّلِ حَافَةِ اللِّسَانِ إِلَى آخِرِهَا عِنْدَ النُّطْقِ بِالضَّادِ","เสียงยืดไปตลอดขอบลิ้นตั้งแต่ต้นจนปลาย ขณะออกเสียง ض"],
+  how:"อัดขอบลิ้นแนบฟันกรามบนแล้วปล่อยเสียงไหลช้า ๆ ห้ามกระเด้งแบบกอลเกาะละฮ์ และอย่าให้ล้นไปเป็น ظ หรือ د",mn:"ض",src:"bl"},
+ "صفير":{n:3,lg:["صَوْتٌ يُشْبِهُ صَوْتَ الطَّائِرِ","เสียงคล้ายนกร้อง (เสียงหวีด)"],is:["صَوْتٌ زَائِدٌ يَخْرُجُ مِنْ بَيْنِ طَرَفِ اللِّسَانِ وَالثَّنَايَا عِنْدَ النُّطْقِ بِحُرُوفِهِ","เสียงหวีดเพิ่มขึ้น ออกระหว่างปลายลิ้นกับฟันหน้า"],
+  how:"กัดฟันหน้าเบา ๆ ไม่ใช้ริมฝีปาก ปล่อยเสียงหวีดให้ชัด ص หวีดหนา · س หวีดพ่นลม · ز หวีดก้อง",mn:"ص س ز",src:"ls"},
+ "انحراف":{n:2,lg:["الْمَيْل","เบี่ยง เอียง"],is:["مَيْلُ الْحَرْفِ بَعْدَ خُرُوجِهِ مِنْ مَخْرَجِهِ حَتَّى يَتَّصِلَ بِمَخْرَجِ غَيْرِهِ","อักษรเบี่ยงออกจากฐานเกิดไปชิดฐานอื่น"],
+  how:"ل เสียงเบี่ยงไปทางขอบลิ้น · ر เสียงเบี่ยงไปทางหลังลิ้นและค่อนไปทาง ل ปล่อยให้เป็นธรรมชาติ",mn:"ل ر",src:"ls"}
+};
+const SRCN={b:["หนังสือ","book"],l:["คำสอนอาจารย์","lectures"],s:["ตำราตัจญ์วีดทั่วไป","standard texts"]};
+const srcTag=k=>`<span class="srct">${(SX[k].src||"").split("").map(c=>esc(rtt(SRCN[c][0],SRCN[c][1]))).join(" · ")}</span>`;
+
+/* book corrections to glosses (ch.5) */
+(()=>{const g=(k,th,en)=>{SBY[k].gloss.th=th;if(en)SBY[k].gloss.en=en};
+ g("إطباق","เสียงอ้วน (ลิ้นประกบเพดาน)","Itbaq: the tongue presses the palate (thick)");
+ g("انفتاح","เสียงผอม (ลิ้นเปิดจากเพดาน)","Infitah: the tongue stays open from the palate (thin)");
+ g("رخاوة","เสียงหลวม (เสียงไหล)");g("توسط","เสียงระหว่างกลาง");g("استعلاء","ยกโคนลิ้นสูง (เสียงหนา)");g("استفال","กดโคนลิ้นต่ำ (เสียงบาง)");
+ Object.keys(SX).forEach(k=>{if(SX[k].mn&&!/^[ا-ي]( [ا-ي])*$/.test(SX[k].mn.replace(/[ً-ْ]/g,"")))SBY[k].mn=SX[k].mn});
+ SBY["رخاوة"].def.th="เสียงไหลออกมา (ไม่ใช่ลมไหล) ไม่ถูกกักแน่น";
+})();
+
+/* ---------- best teacher clip for a section ---------- */
+const TPRI={explain:0,correct_way:1,summary:2,example:3,mistake:4,drill:5,qa:6,advice:7};
+function bestClip(sec){
+ const c=CLIPS.filter(c=>c.sections.indexOf(sec)>=0);
+ if(!c.length)return null;
+ return c.slice().sort((a,b)=>(a.sections[0]!==sec)-(b.sections[0]!==sec)||(TPRI[a.type]??9)-(TPRI[b.type]??9)||(a.dur>420)-(b.dur>420)||a.dur-b.dur)[0];
+}
+function miniPlayer(c,label){
+ if(!c)return "";
+ return `<div class="mp"><button class="mpb" data-act="mplay" data-id="${c.id}" aria-label="${rtt("เล่น","Play")}">▶</button>
+ <div class="mpt"><b>${esc(label||rtt("ฟังอาจารย์อธิบาย","Hear the teacher explain"))}</b><span class="m">${esc(rtt(c.title_th,c.title_en||c.title_th))} · ${mmss(c.dur)}</span></div>
+ <audio id="m-${c.id}" preload="none" src="${esc(c.file)}"></audio></div>`;
+}
+
+/* ---------- topic quiz engine ---------- */
+const TQK={sifa:["ซีฟาต","Sifa"],letter:["อักษร","Letter"],rule:["หลักตัจญ์วีด","Tajweed rule"]};
+function topicInfo(t){
+ const [k,v]=t.split(":");
+ if(k==="sifa"&&SIFKEY[v]){const s=SBY[SIFKEY[v]];return {k,label:gl(s),ar:s.ar,href:"#/sifat/"+encodeURIComponent(s.key)}}
+ if(k==="letter"&&BY[v])return {k,label:BY[v].th||v,ar:BY[v].ar,href:"#/l/"+v};
+ if(k==="rule"&&RBY[v]!==undefined){const r=R_(v);return {k,label:RN(r),ar:r[2],href:"#/rules/"+v,g:r[1]}}
+ return null;
+}
+const ARs=s=>`<span class="ar" lang="ar">${s}</span>`;
+const ARb=s=>`<span class="ar qa-ar" lang="ar">${s}</span>`;
+function mkOpts(ans,pool,n,lab){pool=[...new Set(pool.filter(x=>x!==ans))];const o=shuffle([ans].concat(shuffle(pool).slice(0,(n||4)-1)));return o.map(x=>[x,lab?lab(x):x])}
+const sfLab=k=>`${ARs(SBY[k].ar)} <small>${esc(gl(SBY[k]))}</small>`;
+const ltLab=id=>`${ARs(BY[id].ar)} <small>${esc(BY[id].th||"")}</small>`;
+const rlLab=id=>`${esc(RN(R_(id)))} ${ARs(R_(id)[2])}`;
+const tipsFor=sec=>{const o=[];CLIPS.filter(c=>c.sections[0]===sec||c.sections.indexOf(sec)>=0&&c.sections.length<=3).forEach(c=>(c.tips_th||[]).forEach(t=>o.push([t,c.id])));return o};
+const misFor=sec=>{const o=[];CLIPS.filter(c=>c.sections.indexOf(sec)>=0).forEach(c=>(c.mistakes_th||[]).forEach(t=>o.push([t,c.id])));return o};
+function teacherQ(sec,kind){
+ const mine=kind==="tip"?tipsFor(sec):misFor(sec);if(!mine.length)return null;
+ const [txt,cid]=pick(mine);
+ const others=[];CLIPS.filter(c=>c.sections.indexOf(sec)<0&&c.sections.some(s=>s.split(":")[0]===sec.split(":")[0])).forEach(c=>(kind==="tip"?c.tips_th:c.mistakes_th||[]).forEach(t=>others.push(t)));
+ if(others.length<3)return null;
+ const head=kind==="tip"?rtt("ข้อใดคือคำแนะนำของอาจารย์ในเรื่องนี้?","Which is the teacher's advice on this topic?"):rtt("ข้อใดคือข้อผิดพลาดที่อาจารย์เตือนในเรื่องนี้?","Which mistake did the teacher warn about for this topic?");
+ return {q:head,opts:mkOpts(txt,others,4,x=>`<span class="lt">${esc(x)}</span>`),ans:txt,ex:`<p class="m">🎧 ${rtt("จากคลิป","From clip")} ${cid}</p>`,clip:cid,long:1};
+}
+
+/* sifa questions */
+const SGRP=k=>PAIRS.find(p=>p.indexOf(k)>=0);
+function qSifa(key,lv){
+ const s=SBY[key],X=SX[key]||{},sid=SIFID[key],has=s.has,not=LET.filter(l=>!l.set.has(key)).map(l=>l.id),G=[];
+ const others=SIF.map(z=>z.key).filter(k=>k!==key);
+ const E=[
+  ()=>({q:rtt(`ซีฟาต ${ARb(s.ar)} หมายถึงข้อใด?`,`What does the sifa ${ARb(s.ar)} mean?`),opts:mkOpts(key,others,4,k=>esc(gl(SBY[k]))),ans:key,ex:`<p>${esc(T(s.def))}</p>`}),
+  ()=>has.length<LET.length&&not.length>=3?({q:rtt(`อักษรใดมีซีฟาต ${ARb(s.ar)}?`,`Which letter has ${ARb(s.ar)}?`),opts:mkOpts(pick(has),not,4,ltLab),ans:null,_has:1}):null,
+  ()=>{const g=SGRP(key);if(!g)return null;const opp=g.filter(k=>k!==key);const a=pick(opp);const pool=others.filter(k=>opp.indexOf(k)<0&&k!==key);
+    return {q:rtt(`ซีฟาตใดอยู่คู่ตรงข้ามกับ ${ARb(s.ar)}?`,`Which sifa is the opposite of ${ARb(s.ar)}?`),opts:mkOpts(a,pool,4,sfLab),ans:a,ex:`<p>${g.map(k=>sfChip(k)).join(" ⇄ ")}</p>`}},
+  ()=>{const n=has.length,pool=[n-2,n-1,n+1,n+2,n+3,n+5,n-3].filter(x=>x>0&&x<=29);return {q:rtt(`ซีฟาต ${ARb(s.ar)} มีกี่อักษร?`,`How many letters have ${ARb(s.ar)}?`),opts:mkOpts(n,pool,4,x=>x+rtt(" อักษร"," letters")),ans:n,ex:`<div class="chips">${has.map(id=>chip(id,"")).join("")}</div>`}},
+  ()=>{const yes=Math.random()<.5&&has.length,l=yes?pick(has):pick(not.length?not:has),a=LET.find(z=>z.id===l).set.has(key)?"y":"n";
+    return {q:rtt(`อักษร ${ARb(BY[l].ar)} มีซีฟาต ${ARb(s.ar)} ใช่หรือไม่?`,`Does ${ARb(BY[l].ar)} have ${ARb(s.ar)}?`),opts:[["y",rtt("ใช่","Yes")],["n",rtt("ไม่ใช่","No")]],ans:a,ex:`<p>${ARs(BY[l].ar)} ${sfChips(BY[l])}</p>`}}
+ ];
+ const M=[
+  ()=>{if(!X.mn||X.mn.length<6)return null;const pool=Object.keys(SX).filter(k=>k!==key&&SX[k].mn&&SX[k].mn.length>=6).map(k=>SX[k].mn);
+    return {q:rtt(`คำรวม (คำช่วยจำ) ของซีฟาต ${ARb(s.ar)} คือข้อใด?`,`Which phrase holds the letters of ${ARb(s.ar)}?`),opts:mkOpts(X.mn,pool,4,x=>`<span class="ar" lang="ar" style="font-size:1.35rem">${x}</span>`),ans:X.mn,ex:X.mt?`<p class="m">${esc(X.mt)}</p>`:""}},
+  ()=>has.length>=3&&not.length?({q:rtt(`อักษรใด <b>ไม่มี</b> ซีฟาต ${ARb(s.ar)}?`,`Which letter does <b>not</b> have ${ARb(s.ar)}?`),opts:shuffle([pick(not)].concat(shuffle(has).slice(0,3))).map(x=>[x,ltLab(x)]),ans:null,_not:1}):null,
+  ()=>X.is?({q:rtt(`“${esc(X.is[1])}” คือความหมายทางวิชาการของซีฟาตใด?`,`“${esc(X.is[1])}” defines which sifa?`),opts:mkOpts(key,others.filter(k=>SX[k]),4,sfLab),ans:key,long:1}):null,
+  ()=>X.lg?({q:rtt(`ความหมายทางภาษาของ ${ARb(s.ar)} คือ?`,`The literal meaning of ${ARb(s.ar)} is…`),opts:mkOpts(X.lg[1],Object.keys(SX).filter(k=>k!==key).map(k=>SX[k].lg[1]),4,esc),ans:X.lg[1],ex:`<p>${ARs(X.lg[0])}</p>`}):null,
+  ()=>({q:rtt(`ซีฟาต ${ARb(s.ar)} จัดเป็นซีฟาตแข็งหรืออ่อน?`,`Is ${ARb(s.ar)} a strong or a weak sifa?`),opts:[["strong",rtt("แข็ง (قَوِيَّة)","Strong")],["weak",rtt("อ่อน (ضَعِيفَة)","Weak")]],ans:s.grp})
+ ];
+ const H=[
+  ()=>X.is?({q:rtt(`ข้อความภาษาอาหรับนี้คือนิยามของซีฟาตใด?`,`This Arabic definition belongs to which sifa?`)+`<p class="ar qa-def" lang="ar">${X.is[0]}</p>`,opts:mkOpts(key,others.filter(k=>SX[k]),4,sfLab),ans:key,long:1}):null,
+  ()=>{const prs=CONF.filter(p=>BY[p[0]].set.has(key)!==BY[p[1]].set.has(key)),same=CONF.filter(p=>BY[p[0]].set.has(key)===BY[p[1]].set.has(key));if(!prs.length||same.length<3)return null;
+    const a=pick(prs),lab=p=>ARs(BY[p[0]].ar+" · "+BY[p[1]].ar),id=p=>p.join("|");
+    return {q:rtt(`คู่อักษรใดที่ <b>ต่างกัน</b> ด้วยซีฟาต ${ARb(s.ar)} (ตัวหนึ่งมี อีกตัวไม่มี)?`,`Which pair is told apart by ${ARb(s.ar)} (one has it, one does not)?`),opts:shuffle([a].concat(shuffle(same).slice(0,3))).map(p=>[id(p),lab(p)]),ans:id(a),ex:`<p><a href="#/compare/${a[0]}/${a[1]}">${rtt("เปิดหน้าเทียบ","Open compare")} ${ARs(BY[a[0]].ar+" / "+BY[a[1]].ar)}</a></p>`}},
+  ()=>{const k2=pick(others.filter(k=>LET.some(l=>l.set.has(k)&&l.set.has(key))&&LET.some(l=>l.set.has(key)&&!l.set.has(k))));if(!k2)return null;
+    const both=LET.filter(l=>l.set.has(key)&&l.set.has(k2)).map(l=>l.id),one=LET.filter(l=>!(l.set.has(key)&&l.set.has(k2))&&(l.set.has(key)||l.set.has(k2))).map(l=>l.id);if(one.length<3)return null;
+    return {q:rtt(`อักษรใดมีทั้ง ${ARb(s.ar)} และ ${ARb(SBY[k2].ar)}?`,`Which letter has both ${ARb(s.ar)} and ${ARb(SBY[k2].ar)}?`),opts:mkOpts(pick(both),one,4,ltLab),ans:null,_both:[key,k2]}},
+  ()=>has.length<LET.length&&has.length>0?(()=>{const g=pick(has),near=LET.filter(l=>!l.set.has(key)&&(l.region===BY[g].region)).map(l=>l.id);if(near.length<3)return null;
+    return {q:rtt(`อักษรในฐานเสียงเดียวกัน ตัวใดมีซีฟาต ${ARb(s.ar)}?`,`Among letters of the same region, which one has ${ARb(s.ar)}?`),opts:mkOpts(g,near,4,ltLab),ans:g}})():null,
+  ()=>teacherQ("sifa:"+sid,"tip"),()=>teacherQ("sifa:"+sid,"mis")
+ ];
+ return pool(lv,E,M,H,"sifa:"+sid);
+}
+
+/* letter questions */
+function qLetter(id,lv){
+ const l=BY[id],others=LET.filter(z=>z.id!==id).map(z=>z.id);
+ const E=[
+  ()=>({q:rtt(`อักษร ${ARb(l.ar)} เกิดจากฐานเสียงหลักใด?`,`Which main region does ${ARb(l.ar)} come from?`),opts:REGKEYS.map(k=>[k,T(REG[k])]),ans:l.region}),
+  ()=>({q:rtt(`อักษร ${ARb(l.ar)} อ่านชื่อว่าอะไร?`,`What is the name of ${ARb(l.ar)}?`),opts:mkOpts(id,others.filter(z=>BY[z].th),4,z=>`${ARs(BY[z].name)} <small>${esc(BY[z].th)}</small>`),ans:id}),
+  ()=>{const n=l.sifat.length;return {q:rtt(`อักษร ${ARb(l.ar)} มีซีฟาตกี่ข้อ?`,`How many sifat does ${ARb(l.ar)} have?`),opts:[5,6,7].concat(n>7?[n]:[]).map(x=>[x,x+rtt(" ซีฟาต"," sifat")]),ans:n,ex:sfChips(l)}},
+  ()=>{const k=pick(SIF).key,a=l.set.has(k)?"y":"n";return {q:rtt(`อักษร ${ARb(l.ar)} มีซีฟาต ${ARb(SBY[k].ar)} ใช่หรือไม่?`,`Does ${ARb(l.ar)} have ${ARb(SBY[k].ar)}?`),opts:[["y",rtt("ใช่","Yes")],["n",rtt("ไม่ใช่","No")]],ans:a,ex:sfChips(l)}}
+ ];
+ const M=[
+  ()=>{const pi=Math.floor(Math.random()*PAIRS.length),pr=PAIRS[pi],mine=pr.find(k=>l.set.has(k));if(!mine)return null;
+    return {q:rtt(`ในกลุ่ม “${esc(PT[pi][0])}” อักษร ${ARb(l.ar)} อยู่ฝั่งใด?`,`In the group “${esc(PT[pi][1])}”, which side is ${ARb(l.ar)} on?`),opts:pr.map(k=>[k,sfLab(k)]),ans:mine,ex:`<p class="m">${esc(T(SBY[mine].def))}</p>`}},
+  ()=>{const yes=l.sifat,no=SIF.map(s=>s.key).filter(k=>!l.set.has(k));return {q:rtt(`ซีฟาตใดเป็นของอักษร ${ARb(l.ar)}?`,`Which sifa belongs to ${ARb(l.ar)}?`),opts:(()=>{const c=yes.filter(k=>SBY[k].has.length<20);const a=pick(c.length?c:yes);return mkOpts(a,no,4,sfLab)})(),ans:null,_lhas:id}},
+  ()=>{const no=SIF.map(s=>s.key).filter(k=>!l.set.has(k));return {q:rtt(`ซีฟาตใดที่อักษร ${ARb(l.ar)} <b>ไม่มี</b>?`,`Which sifa does ${ARb(l.ar)} <b>not</b> have?`),opts:shuffle([pick(no)].concat(shuffle(l.sifat).slice(0,3))).map(k=>[k,sfLab(k)]),ans:null,_lnot:id}},
+  ()=>{if(!l.group||l.region!=="tongue")return null;const gs=[...new Set(LET.filter(z=>z.group&&z.region==="tongue").map(z=>z.group.name))];
+    return {q:rtt(`อักษร ${ARb(l.ar)} อยู่ในกลุ่มย่อยของลิ้นกลุ่มใด?`,`Which tongue sub-group is ${ARb(l.ar)} in?`),opts:mkOpts(l.group.name,gs,4,x=>`<span class="ar" lang="ar" style="font-size:1.3rem">${x}</span>`),ans:l.group.name,ex:`<div class="chips">${(l.groupLetters||[]).map(z=>chip(z,id)).join("")}</div>`}}
+ ];
+ const H=[
+  ()=>{const pt=MKOF[id];if(!pt||!MKH[pt])return null;const pool=Object.keys(MKH).filter(k=>k!==pt);
+    return {q:rtt(`ข้อใดอธิบายฐานเสียง (มัครอจญ์) ของ ${ARb(l.ar)} ได้ถูกต้อง?`,`Which describes the makhraj of ${ARb(l.ar)}?`),opts:mkOpts(pt,pool,4,k=>`<span class="lt">${esc(T(MKH[k]))}</span>`),ans:pt,long:1}},
+  ()=>{const ps=CONF.filter(p=>p.indexOf(id)>=0);if(!ps.length)return null;const p=pick(ps),o=p[0]===id?p[1]:p[0],own=SIF.filter(s=>l.set.has(s.key)&&!BY[o].set.has(s.key)).map(s=>s.key);if(!own.length)return null;
+    const pool=SIF.map(s=>s.key).filter(k=>!(l.set.has(k)&&!BY[o].set.has(k)));
+    return {q:rtt(`ซีฟาตใดที่ ${ARb(l.ar)} มี แต่ ${ARb(BY[o].ar)} ไม่มี?`,`Which sifa does ${ARb(l.ar)} have that ${ARb(BY[o].ar)} lacks?`),opts:mkOpts(pick(own),pool,4,sfLab),ans:null,_own:[id,o],ex:`<p><a href="#/compare/${id}/${o}">${rtt("เปิดหน้าเทียบ","Open compare")}</a></p>`}},
+  ()=>{const pt=MKOF[id],same=LET.filter(z=>z.id!==id&&MKOF[z.id]===pt).map(z=>z.id);if(!same.length)return null;const diff=LET.filter(z=>MKOF[z.id]!==pt&&z.id!=="alif").map(z=>z.id);
+    return {q:rtt(`อักษรใดออกจากจุดเดียวกัน (มัครอจญ์เดียวกัน) กับ ${ARb(l.ar)}?`,`Which letter shares the exact makhraj of ${ARb(l.ar)}?`),opts:mkOpts(pick(same),diff,4,ltLab),ans:null,_same:pt}},
+  ()=>{const lv0=DATA.strength[id];if(!lv0)return null;return {q:rtt(`อักษร ${ARb(l.ar)} อยู่ระดับความแรงใด?`,`Which strength level is ${ARb(l.ar)}?`),opts:[["strongest",L().lvStrongest],["weakest",L().lvWeakest]],ans:lv0}},
+  ()=>teacherQ("letter:"+id,"tip"),()=>teacherQ("letter:"+id,"mis")
+ ];
+ return pool(lv,E,M,H,"letter:"+id);
+}
+
+/* rule fact bank (from the book; Thai) : [rule ids, question, answer, [wrong answers]] */
+const RQB=[
+ [["sukun"],"อักษรกลุ่มใดเมื่อเป็นสุกูนจะมีเสียงสะท้อน?","قُطْبُ جَدٍّ (ق ط ب ج د)",["فَحَثَّهُ شَخْصٌ سَكَتْ","لِنْ عُمَرَ","يَرْمَلُونَ"]],
+ [["sukun"],"อักษรฮัมส์ (فَحَثَّهُ شَخْصٌ سَكَتْ) เมื่อเป็นสุกูนจะเป็นอย่างไร?","มีลมพ่นออกตามเสียง",["มีเสียงสะท้อน","มีเสียงขึ้นจมูก","ลากเสียงยาว 2 ฮารอกะห์"]],
+ [["sukun","fatha","kasra","damma","tanwin","shadda"],"ตามหนังสือ สระมีทั้งหมดกี่ชนิด?","11 ชนิด (อัศลียะฮ์ 3 · ฟัรอียะฮ์ 8)",["3 ชนิด","8 ชนิด","14 ชนิด"]],
+ [["fatha"],"ออกเสียงฟัตหะฮ์อย่างไร?","เปิดปากอย่างเดียว ไม่ห่อริมฝีปากช่วย",["ห่อริมฝีปากทั้งสองข้าง","แบะริมฝีปากล่าง หย่อนปลายลิ้น","ปิดริมฝีปากแล้วเปิด"]],
+ [["kasra"],"ออกเสียงกัสเราะฮ์อย่างไร?","แบะริมฝีปากล่าง พร้อมหย่อนปลายลิ้นลงสู่โคนฟัน",["เปิดปากอย่างเดียว","ห่อริมฝีปากทั้งสองข้าง","ยกโคนลิ้นสู่เพดาน"]],
+ [["damma"],"ออกเสียงดอมมะฮ์อย่างไร?","ห่อริมฝีปากทั้งสองข้างก่อนแล้วจึงออกเสียง",["เปิดปากอย่างเดียว","แบะริมฝีปากล่าง","ปิดริมฝีปากสนิท"]],
+ [["damma"],"ก่อนอักษรลำคอ ดอมมะฮ์ต้องระวังอะไร (คำสอนอาจารย์)?","คงรูปปากห่อไว้จนจบสระ แม้เข้าสู่อักษรลำคอ",["คลายปากก่อนถึงอักษรลำคอ","เปลี่ยนเป็นเสียงฟัตหะฮ์","หน่วงเสียงขึ้นจมูก"]],
+ [["tanwin"],"ตันวีนคือสระที่มีเสียงใดสะกดท้าย?","นูนสุกูน",["มีมสุกูน","ฮัมซะฮ์สุกูน","ลามสุกูน"]],
+ [["shadda"],"ชัดดะฮ์แบ่งเป็นกี่ชนิดตามหนังสือ?","4 ชนิด",["2 ชนิด","3 ชนิด","6 ชนิด"]],
+ [["shadda"],"ชัดดะฮ์ที่ ل และ ر จัดเป็นชนิดใด?","أَمْكَن (เน้นมาก)",["تَرَاخِي (เน้นช้า ๆ)","غَيْرُ مُمَكَّن","مُمَكَّن"]],
+ [["shadda","gh_wajib"],"ชัดดะฮ์ที่ ن และ م ซึ่งต้องหน่วงเสียง จัดเป็นชนิดใด?","تَرَاخِي (เน้นช้า ๆ ไม่ต้องรีบ)",["أَمْكَن (เน้นมาก)","غَيْرُ مُمَكَّن","مُمَكَّن"]],
+ [["gh_wajib"],"อักษรใดเมื่อมีชัดดะฮ์ต้องหน่วงฆุนนะฮ์เสมอ?","ن และ م",["ل และ ر","ي และ و","ب และ م"]],
+ [["izh_idgham"],"คำใดเป็นอิซฮารอิดฆอม (มีเพียง 4 คำในอัลกุรอาน)?","دُنْيَا · بُنْيَانٌ · قِنْوَانٌ · صِنْوَانٌ",["مِنْ يَقُولُ · مِنْ وَلِيٍّ","أَنْعَمْتَ · يَنْأَوْنَ","مِنْ رَبِّهِمْ · هُدًى لِلْمُتَّقِينَ"]],
+ [["izh_idgham"],"ทำไมนูนสุกูนก่อน ي/و ในคำเดียวกันจึงไม่กล้ำ?","เพื่อไม่ให้คำสับสนกับคำที่มีชัดดะฮ์ (ความหมายเปลี่ยน)",["เพราะเป็นอักษรลำคอ","เพราะฐานเกิดไกลกัน","เพราะเป็นอักษรอิสติอ์ลาอ์"]],
+ [["izh_mutlaq"],"ทำไม ل/ر สุกูนก่อน ن จึงต้องอ่านชัด (ไม่กล้ำ)?","กฎของสายฮัฟศ์: ต้องอ่านชัดแม้ฐานเกิดใกล้กัน",["เพราะ ن เป็นอักษรลำคอ","เพราะ ل ร มีฆุนนะฮ์","เพราะอยู่คนละคำเสมอ"]],
+ [["izh_jaiz"],"มีมสุกูนพบ ي อ่านอย่างไร?","อ่านชัดทั้งสองตัว ไม่กล้ำ ไม่หน่วงเสียง",["กล้ำพร้อมฆุนนะฮ์","ซ่อนเสียงที่ริมฝีปาก","เปลี่ยนเป็นเสียงนูน"]],
+ [["izh_ashadd"],"ทำไมมีมสุกูนก่อน و ف จึงต้อง “ชัดที่สุด”?","เพราะฐานเกิดอยู่ที่ริมฝีปากใกล้กันมาก จึงเสี่ยงจะกล้ำหรือซ่อน",["เพราะเป็นอักษรลำคอ","เพราะมีชัดดะฮ์","เพราะเป็นอักษรมัด"]],
+ [["idg_muq"],"อิดฆอมมุตะก่อริบัยน์ในหนังสือคือกรณีใด?","لْ + ر",["تْ + د","طْ + ت","مْ + م"]],
+ [["idg_muq","idg_jtam","idg_mith"],"“มุตะก่อริบัยน์” หมายถึงอักษรคู่ที่…","ฐานเกิดและซีฟาตใกล้กัน",["เหมือนกันทุกอย่าง","ฐานเกิดเดียวกันแต่ซีฟาตต่าง","ต่างกันทุกอย่าง"]],
+ [["idg_jtam","idg_jnaq"],"“มุตะญานิสัยน์” หมายถึงอักษรคู่ที่…","ฐานเกิดเดียวกัน แต่ซีฟาตต่างกัน",["เหมือนกันทุกอย่าง","ฐานเกิดและซีฟาตใกล้กัน","ต่างกันทุกอย่าง"]],
+ [["idg_jtam"],"คู่ใดเป็นอิดฆอมมุตะญานิสัยน์ตาม (สมบูรณ์)?","تْ + ط",["لْ + ر","طْ + ت","نْ + ي"]],
+ [["idg_jnaq"],"ทำไม أَحَطْتُ จึงกล้ำได้ไม่สมบูรณ์ (นากิศ)?","ط แข็งกว่า ت จึงคงความหนาของ ط ไว้",["เพราะ ت แข็งกว่า ط","เพราะมีฆุนนะฮ์","เพราะอยู่คนละคำ"]],
+ [["idg_jnaq"],"ข้อใดเป็นอิดฆอมนากิศ ق + ك?","أَلَمْ نَخْلُقْكُمْ",["قَالَتْ طَائِفَةٌ","بَلْ رَفَعَهُ","إِذْ ظَلَمْتُمْ"]],
+ [["idg_mith"],"“มุตะมาซิลัยน์” คือ…","อักษรเดียวกันสองตัว ตัวแรกสุกูน ตัวหลังมีสระ",["อักษรต่างกันแต่ฐานเกิดเดียวกัน","อักษรใกล้กันในฐานเกิด","อักษรมัดสองตัว"]],
+ [["idg_am"],"อิดฆอมอามพิจารณาที่อะไร?","ชัดดะฮ์และซีฟาตของอักษรนั้น",["ความยาวของมัด","ฆุนนะฮ์เท่านั้น","ตำแหน่งท้ายอายะฮ์"]],
+ [["izh_am"],"อิซฮารอามคือ…","การอ่านอักษรสุกูนทั่วไปให้ชัด ทั้งมัครอจญ์ ซีฟาต และสระ",["นูนสุกูนพบอักษรลำคอ","มีมสุกูนพบ و ف","ลามของ ال พบอักษรก่อมะรียะฮ์"]],
+ [["ikh_haq","ikh_a","ikh_d","ikh_w"],"อิคฟาอ์แบ่งระดับสูง-กลาง-ต่ำ ตามอะไร?","ความใกล้หรือไกลของฐานเกิดอักษรถัดไปจากฐานของนูน",["จำนวนฮารอกะห์","อักษรนั้นหนาหรือบาง","อยู่ในคำเดียวกันหรือไม่"]],
+ [["ikh_haq","ikh_a","ikh_d","ikh_w"],"อิคฟาอ์ระดับสูง (ใกล้นูนที่สุด) คืออักษรใด?","ط د ت",["ق ك","ص ض ظ","ف ث"]],
+ [["ikh_haq","ikh_a","ikh_d","ikh_w"],"อิคฟาอ์ระดับต่ำ (ไกลนูนที่สุด) คืออักษรใด?","ق ك",["ط د ت","ج ش","س ز"]],
+ [["ikh_haq","ikh_w"],"คำช่วยจำอักษรอิคฟาอ์ 15 ตัว (ตามหนังสือ)?","سْتَجْزْ صُدِكْ فَتَقْ ضَطَظْ شَذْ",["أَبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ","يَرْمَلُونَ","فَحَثَّهُ شَخْصٌ سَكَتْ"]],
+ [["ikh_haq"],"ข้อผิดพลาดที่อาจารย์เตือนในอิคฟาอ์?","ออกเสียงนูนเป็น ‘ง’ หรือเอาปลายลิ้นแตะเหงือกชัด",["หน่วงเสียง 2 ฮารอกะห์","เตรียมลิ้นไว้ที่ฐานอักษรถัดไป","ปล่อยเสียงผ่านจมูก"]],
+ [["ikh_shaf"],"อิคฟาอ์ชะฟะวีคือ…","มีมสุกูนพบ ب ซ่อนเสียงที่ริมฝีปากพร้อมหน่วงเสียง",["นูนสุกูนพบ ب","มีมสุกูนพบ م","มีมสุกูนพบ و ف"]],
+ [["iqlab"],"อิกลาบเปลี่ยนเสียงนูนเป็นเสียงอะไร?","มีม (ซ่อนที่ริมฝีปาก พร้อมฆุนนะฮ์)",["ลาม","บาอ์ชัด ๆ","ไม่เปลี่ยน อ่านนูนชัด"]],
+ [["iqlab"],"ในมุศฮัฟใช้เครื่องหมายใดบอกอิกลาบ?","มีมตัวเล็กเหนือหรือใต้นูน/ตันวีน",["ชัดดะฮ์บนบาอ์","สุกูนบนนูน","เส้นยาวบนนูน"]],
+ [["ikh_harf"],"อิคฟาอ์อิดฆอมุลฮัรฟ์มีในคำใด?","لَا تَأْمَنَّا (ยูซุฟ 11)",["يَا بُنَيَّ ارْكَبْ مَعَنَا","آلْآنَ","مَجْر۪ىٰهَا"]],
+ [["ikh_harf"],"คำว่า لَا تَأْمَنَّا อ่านอย่างไร?","อิชมาม (ทำรูปปากห่อ) หรืออ่านซ่อนเสียงกึ่งหนึ่ง (เราม์)",["อ่านนูนสองตัวชัด ๆ","ลากเสียงยาว 6 ฮารอกะห์","หยุดซักตะฮ์"]],
+ [["gh_special"],"คำพิเศษในซูเราะฮ์ฮูด อายะฮ์ 42 คือ?","يَا بُنَيَّ ارْكَبْ مَعَنَا",["لَا تَأْمَنَّا","عِوَجًا قَيِّمًا","آلْآنَ"]],
+ [["gh_special"],"ใน ارْكَبْ مَعَنَا ตัว ب ถูกกล้ำเข้าสู่อักษรใด?","م",["ن","و","ك"]],
+ [["gh_special"],"การกล้ำ ب เข้า م ในคำนี้หน่วงเสียงเท่าใด?","2–3 ฮารอกะห์",["ไม่หน่วงเสียง","6 ฮารอกะห์","4–5 ฮารอกะห์"]],
+ [["ra_both"],"รออ์ในคำ فِرْقٍ อ่านได้อย่างไร?","ได้ทั้งหนาและบาง",["หนาเท่านั้น","บางเท่านั้น","ต้องซักตะฮ์"]],
+ [["ra_both"],"เงื่อนไขอ่านได้ทั้งสองแบบ: รออ์สุกูนหลังกัสเราะฮ์ แล้วตามด้วย…","อักษรอิสติอ์ลาอ์ (خُصَّ ضَغْطٍ قِظْ) ที่มีกัสเราะฮ์",["อักษรกอลเกาะละฮ์","อักษรฮัมส์","อักษรลำคอ"]],
+ [["ra_both","ra_tafkh","ra_tarq"],"รออ์อ่านบางมีกี่ลักษณะ และอ่านหนามีกี่ลักษณะ (ตามหนังสือ)?","บาง 3 · หนา 6",["บาง 6 · หนา 3","บาง 2 · หนา 4","บาง 4 · หนา 4"]],
+ [["ra_tarq","ra_tafkh"],"รออ์สุกูนหลังกัสเราะฮ์ เช่น فِرْعَوْنَ อ่าน?","บาง",["หนา","ได้ทั้งสองแบบ","ไม่ออกเสียง"]],
+ [["ra_tafkh","ra_tarq"],"รออ์สุกูนหลังกัสเราะฮ์ที่ตามด้วยอักษรอิสติอ์ลาอ์ไม่มีกัสเราะฮ์ เช่น مِرْصَادًا อ่าน?","หนา",["บาง","ได้ทั้งสองแบบ","ต้องหยุด"]],
+ [["lam_tafkh","lam_tarq"],"ลามในพระนามอัลลอฮ์ หลังอักษรที่มีฟัตหะฮ์หรือดอมมะฮ์ อ่าน?","หนา",["บาง","ได้ทั้งสองแบบ","ไม่ออกเสียง"]],
+ [["lam_tafkh","lam_tarq"],"ลามในพระนามอัลลอฮ์ หลังอักษรที่มีกัสเราะฮ์ อ่าน?","บาง",["หนา","ได้ทั้งสองแบบ","ต้องหยุดก่อน"]],
+ [["lam_tafkh","lam_tarq"],"ใน بِسْمِ اللَّهِ ลามของพระนามอัลลอฮ์อ่าน?","บาง (เพราะ مِ มีกัสเราะฮ์)",["หนา","ได้ทั้งสองแบบ","หนาเมื่อหยุด"]],
+ [["lam_tafkh","lam_tarq"],"ใน قُلْ هُوَ اللَّهُ ลามของพระนามอัลลอฮ์อ่าน?","หนา (เพราะ وَ มีฟัตหะฮ์)",["บาง","ได้ทั้งสองแบบ","ไม่ออกเสียง"]],
+ [["saktah"],"ในสายฮัฟศ์มีซักตะฮ์บังคับกี่แห่ง?","4 แห่ง",["2 แห่ง","3 แห่ง","7 แห่ง"]],
+ [["saktah"],"ซักตะฮ์คือ…","หยุดเสียงชั่วครู่โดยไม่หายใจ แล้วอ่านต่อ",["หยุดแล้วหายใจใหม่","อ่านต่อทันทีไม่หยุด","ลากเสียงยาว 6 ฮารอกะห์"]],
+ [["saktah"],"ข้อใดเป็นที่ซักตะฮ์?","مِنْ مَرْقَدِنَا ۜ هَذَا (ยาซีน 52)",["قُلْ هُوَ اللَّهُ أَحَدٌ","إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ","وَالْعَصْرِ"]],
+ [["saktah"],"ใน مَنْ ۜ رَاقٍ ถ้าไม่มีซักตะฮ์ จะต้องอ่านด้วยกฎใด?","อิดฆอมบิลาฆุนนะฮ์ (นูนกล้ำเข้า ر)",["อิซฮารฮัลกี","อิกลาบ","อิคฟาอ์"]],
+ [["md_arid"],"มัดอาริฎลิสสุกูนอ่านได้กี่ระดับ?","สั้น 2 · กลาง 3–4 · ยาว 5–6",["6 เท่านั้น","2 เท่านั้น","4–5 เท่านั้น"]],
+ [["md_arid","md_layn"],"มัดอาริฎลิสสุกูนเกิดเมื่อใด?","เมื่อหยุดที่คำซึ่งมีอักษรมัดก่อนอักษรตัวสุดท้าย",["เมื่ออักษรมัดพบฮัมซะฮ์ในคำเดียวกัน","เมื่อพบชัดดะฮ์หลังอักษรมัด","เมื่อเริ่มอ่านต้นอายะฮ์"]],
+ [["md_layn"],"มัดลีนเกิดจากอะไร?","و หรือ ي สุกูนหลังฟัตหะฮ์ แล้วหยุดที่อักษรถัดไป",["ا หลังฟัตหะฮ์","و หลังดอมมะฮ์","ي หลังกัสเราะฮ์"]],
+ [["md_layn"],"ข้อใดเป็นมัดลีน (เมื่อหยุด)?","مِنْ خَوْفٍ",["قَالُوا","جَاءَ","الضَّالِّينَ"]],
+ [["md_taz","md_munf"],"มัดตะอ์ซีมพบที่ใด?","ในกะลิมะฮ์เตาฮีด لَا إِلَهَ إِلَّا …",["ในอักษรต้นซูเราะฮ์","ใน آلْآنَ","ท้ายทุกอายะฮ์"]],
+ [["md_taz"],"ทำไมเรียกมัดตะอ์ซีม?","อ่านยาวเพื่อให้เกียรติและเน้นการปฏิเสธพระเจ้าอื่นนอกจากอัลลอฮ์",["เพราะมีชัดดะฮ์","เพราะหยุดท้ายคำ","เพราะมีฮัมซะฮ์ในคำเดียวกัน"]],
+ [["md_munf"],"มัดมุนฟะศิล (ญาอิซ) คือ…","อักษรมัดอยู่ท้ายคำ ฮัมซะฮ์อยู่ต้นคำถัดไป",["อักษรมัดและฮัมซะฮ์อยู่ในคำเดียวกัน","อักษรมัดตามด้วยชัดดะฮ์","หยุดหลังอักษรมัด"]],
+ [["md_munf"],"ข้อห้ามในการอ่านมัดมุนฟะศิล?","ห้ามอ่านความยาวปนกันในการอ่านครั้งเดียวกัน",["ห้ามอ่านยาวเกิน 2","ห้ามหยุดหลังคำ","ห้ามอ่านเกิน 3"]],
+ [["md_mutt"],"มัดมุตตะศิลมีอีกชื่อว่า?","มัดวายิบ (จำเป็น)",["มัดญาอิซ","มัดลาซิม","มัดอาริฎ"]],
+ [["md_mutt"],"มัดมุตตะศิล เมื่อหยุดที่ฮัมซะฮ์ท้ายคำ อ่านได้ยาวสุดเท่าใด?","6 ฮารอกะห์",["2 ฮารอกะห์","3 ฮารอกะห์","8 ฮารอกะห์"]],
+ [["md_iwad"],"หยุดที่ ة (ตาอ์มัรบูเฏาะฮ์) อ่านอย่างไร?","เป็นฮาอ์สุกูน (ـهْ)",["เป็นอะลิฟยาว","เป็นตาอ์สุกูน","อ่านตันวีนต่อ"]],
+ [["md_iwad"],"หยุดบนฟัตหะตัยน์ เช่น عَلِيمًا อ่านอย่างไร?","เป็นอะลิฟยาว 2 ฮารอกะห์",["อ่านตันวีนเต็ม","สุกูนที่ م","ยาว 6 ฮารอกะห์"]],
+ [["md_badal"],"มัดบะดัลเกิดจากอะไร?","ฮัมซะฮ์ตามด้วยอักษรมัด (เดิมเป็นฮัมซะฮ์สองตัว)",["อักษรมัดตามด้วยฮัมซะฮ์","อักษรมัดตามด้วยชัดดะฮ์","و สุกูนหลังฟัตหะฮ์"]],
+ [["md_silah"],"มัดศิละฮ์เกี่ยวกับอักษรใด?","ه สรรพนาม (ฮาอ์ฎอมีร) ระหว่างสองสระ",["ن สุกูน","م สุกูน","ي สุกูน"]],
+ [["md_silah"],"ศิละฮ์กุบรอ (มีฮัมซะฮ์ตามหลัง) อ่านยาวเท่าใด?","เหมือนมุนฟะศิล (2 หรือ 4–5)",["2 เท่านั้น","6 เสมอ","ไม่ยาวเลย"]],
+ [["md_tamkin"],"มัดตัมกีนคือ…","ي สุกูนหลังกัสเราะฮ์ พบ ي ที่มีสระ ต้องอ่านชัด ไม่กล้ำ",["و สุกูนพบ و","ا พบฮัมซะฮ์","ي สุกูนหลังฟัตหะฮ์"]],
+ [["md_lkk"],"มัดลาซิมกะลิมีมุค็อฟฟัฟ (آلْآنَ) มีในอัลกุรอานกี่แห่ง?","2 แห่ง (ยูนุส 51 และ 91)",["1 แห่ง","4 แห่ง","14 แห่ง"]],
+ [["md_lkm","md_lkk","md_lharf"],"มัดลาซิมทุกชนิดอ่านยาวเท่าใด?","6 ฮารอกะห์",["2 ฮารอกะห์","4–5 ฮารอกะห์","2 หรือ 4"]],
+ [["md_lharf"],"อักษรต้นซูเราะฮ์ที่อ่านยาว 2 ฮารอกะห์ รวมในคำใด?","حَيٌّ طَهُرَ",["نَقَصَ عَسَلُكُمْ","قُطْبُ جَدٍّ","لِنْ عُمَرَ"]],
+ [["md_lharf"],"อักษรต้นซูเราะฮ์ที่อ่านยาว 6 ฮารอกะห์ รวมในคำใด?","نَقَصَ عَسَلُكُمْ",["حَيٌّ طَهُرَ","فَرَّ مِنْ لُبٍّ","أَجِدُ قِطٌّ بَكَتْ"]],
+ [["md_farq"],"ทำไมเรียกมัดฟัรก์?","เพื่อแยกประโยคคำถามออกจากประโยคบอกเล่า",["เพราะแยกสองคำออกจากกัน","เพราะหยุดกลางคำ","เพราะมีชัดดะฮ์"]],
+ [["md_asli"],"มัดอัศลี (ตอบีอี) อ่านยาวเท่าใด และเกิดเมื่อใด?","2 ฮารอกะห์ เมื่อ ا و ي ไม่มีฮัมซะฮ์หรือสุกูนตามหลัง",["4–5 เมื่อพบฮัมซะฮ์","6 เมื่อพบชัดดะฮ์","ยาวตามลมหายใจ"]],
+ [["izh_halq"],"อักษรอิซฮารฮัลกีมาจากฐานเสียงใด?","ลำคอ (6 ตัว)",["ริมฝีปาก","ปลายลิ้น","โพรงจมูก"]],
+ [["idg_gh","idg_bila"],"อักษรอิดฆอม 6 ตัว จำด้วยคำใด?","يَرْمَلُونَ",["يَنْمُو","قُطْبُ جَدٍّ","فَرَّ مِنْ لُبٍّ"]],
+ [["idg_gh"],"อิดฆอมมะอัลฆุนนะฮ์ 4 ตัว จำด้วยคำใด?","يَنْمُو (ي ن م و)",["لِنْ عُمَرَ","يَرْمَلُونَ","حَيٌّ طَهُرَ"]],
+ [["izh_qamar","idg_shams"],"คำช่วยจำอักษรก่อมะรียะฮ์ 14 ตัว?","أَبْغِ حَجَّكَ وَخَفْ عَقِيمَهُ",["فَحَثَّهُ شَخْصٌ سَكَتْ","يَرْمَلُونَ","خُصَّ ضَغْطٍ قِظْ"]],
+ [["idg_shams"],"อักษรชัมซียะฮ์ที่ตามหลัง ال จะมีเครื่องหมายใดเสมอ?","ชัดดะฮ์",["สุกูน","มัด","ตันวีน"]],
+ [["izh_qamar"],"ลามของ ال หน้าอักษรก่อมะรียะฮ์มีเครื่องหมายใด?","สุกูนบนลาม (อ่านลามชัด)",["ชัดดะฮ์บนลาม","ไม่มีเครื่องหมาย","มัดบนลาม"]]
+];
+const GHY=new Set(["idg_gh","idg_mim","ikh_haq","ikh_a","ikh_d","ikh_w","ikh_shaf","ikh_harf","iqlab","gh_wajib","gh_special"]);
+const GHN=new Set(["izh_halq","izh_shaf","izh_ashadd","izh_mutlaq","izh_qamar","izh_jaiz","izh_idgham","idg_bila","idg_mith","idg_muq","idg_jtam","idg_jnaq","idg_shams"]);
+
+/* rule questions */
+const FAM=[["izh_idgham","ikh_a"],["idg_shams","md_lkm","md_farq","idg_mim"],["idg_gh","saktah"],["idg_bila","saktah"],["md_badal","md_tamkin","md_silah"],["ikh_haq","ikh_a","ikh_d","ikh_w"],["izh_shaf","izh_ashadd","izh_jaiz"],["md_munf","md_taz"],["idg_mim","gh_wajib","idg_gh"],["md_arid","md_layn"],["izh_am","idg_am"],["shadda","gh_wajib"],["md_silah","md_asli"]];
+const famOf=id=>[...new Set([id].concat(...FAM.filter(f=>f.indexOf(id)>=0)))];
+const CLEAN=["izh_halq","izh_shaf","izh_ashadd","izh_mutlaq","izh_jaiz","izh_idgham","idg_gh","idg_mim","idg_bila","ikh_a","ikh_d","ikh_w","ikh_shaf","iqlab","md_lkm","md_lkk","md_lharf","md_farq"];
+const MDQ={md_iwad:["عَلِيمًا حَكِيمًا","شَيْخًا كَبِيرًا","صَفًّا صَفًّا"],md_badal:["آمَنُوا","إِيمَانٌ","أُوتُوا"],md_munf:["قُوا أَنْفُسَكُمْ","وَفِي أَنْفُسِكُمْ"],md_mutt:["إِذَا جَاءَ","سُوءُ الْعَذَابِ","أُولَئِكَ","وَجِيءَ"],md_lkm:["وَلَا الضَّالِّينَ","الصَّاخَّةُ","الْحَاقَّةُ","أَتُحَاجُّونِّي"],md_lkk:["آلْآنَ"],md_lharf:["الٓمٓ","طسٓمٓ","حمٓ","يسٓ","نٓ"],md_farq:["آلذَّكَرَيْنِ","آللَّهُ خَيْرٌ"],md_tamkin:["قَوْمِي يَعْلَمُونَ"],md_silah:["يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ"],md_taz:["لَا إِلَهَ إِلَّا اللَّهُ"]};
+const EXOK=id=>["fatha","kasra","damma","tanwin","sukun","shadda","izh_am","idg_am"].indexOf(id)<0;
+function qRule(id,lv){
+ const r=R_(id),fam=famOf(id),notFam=RULES.filter(x=>fam.indexOf(x[0])<0).map(x=>x[0]),sameG=RULES.filter(x=>x[1]===r[1]&&x[0]!==id).map(x=>x[0]);
+ const E=[
+  ()=>({q:rtt(`ชื่อภาษาอาหรับของ “${esc(RN(r))}” คือ?`,`The Arabic name of “${esc(RN(r))}” is…`),opts:mkOpts(r[2],RULES.filter(x=>x[0]!==id).map(x=>x[2]),4,x=>`<span class="ar" lang="ar" style="font-size:1.3rem">${x}</span>`),ans:r[2]}),
+  ()=>({q:rtt(`“${esc(RN(r))}” อยู่ในหมวดใด?`,`Which chapter is “${esc(RN(r))}” in?`),opts:mkOpts(r[1],GK,4,g=>`${rtt("บทที่","Ch.")} ${RG[g].ch} ${esc(tt(RG[g].th,RG[g].en))}`),ans:r[1]}),
+  ()=>CLEAN.indexOf(id)>=0&&r[9].length?({q:rtt(`ตัวอย่างใดเป็น “${esc(RN(r))}”?`,`Which example shows “${esc(RN(r))}”?`),opts:(()=>{const a=pick(r[9]),pool=RULES.filter(x=>CLEAN.indexOf(x[0])>=0&&fam.indexOf(x[0])<0).map(x=>pick(x[9])).filter(e=>r[9].indexOf(e)<0);return mkOpts(a,pool,4,x=>`<span class="ar" lang="ar" style="font-size:1.45rem">${x}</span>`)})(),ans:null,_ex:id}):null,
+  ()=>{if(sameG.length<1)return null;const a=pick(sameG),pool=RULES.filter(x=>x[1]!==r[1]).map(x=>x[0]);return {q:rtt(`กฎใดอยู่ในบทเดียวกับ “${esc(RN(r))}”?`,`Which rule is in the same chapter as “${esc(RN(r))}”?`),opts:mkOpts(a,pool,4,rlLab),ans:a}}
+ ];
+ const M=[
+  ()=>r[7]?({q:rtt(`อักษรหรือรูปแบบของ “${esc(RN(r))}” คือข้อใด?`,`Which letters / pattern belong to “${esc(RN(r))}”?`),opts:mkOpts(_t(r[7]),RULES.filter(x=>x[7]&&x[0]!==id&&_t(x[7])!==_t(r[7])&&fam.indexOf(x[0])<0).map(x=>_t(x[7])),4,x=>/[ก-๙A-Za-z]/.test(x)?`<span class="lt">${esc(x)}</span>`:`<span class="ar" lang="ar" style="font-size:1.3rem">${esc(x)}</span>`),ans:_t(r[7])}):null,
+  ()=>{const len=lenOf(r);if(!len||!/\d/.test(len))return null;const pool=[...new Set(RULES.map(lenOf).filter(x=>x&&/\d/.test(x)))];
+    return {q:rtt(`“${esc(RN(r))}” อ่านยาว/หน่วงเสียงเท่าใด?`,`How long is “${esc(RN(r))}” held?`),opts:mkOpts(len,pool,4,esc),ans:len,ex:lenBeat(r)}},
+  ()=>({q:rtt(`ข้อความใดอธิบาย “${esc(RN(r))}” ได้ถูกต้อง?`,`Which statement describes “${esc(RN(r))}”?`),opts:mkOpts(id,(sameG.filter(x=>fam.indexOf(x)<0).length>=3?sameG.filter(x=>fam.indexOf(x)<0):notFam),4,x=>`<span class="lt">${esc(RD(R_(x)).slice(0,170))}${RD(R_(x)).length>170?"…":""}</span>`),ans:id,long:1}),
+  ()=>{if(CLEAN.indexOf(id)<0||!r[9].length)return null;const pool=CLEAN.filter(x=>fam.indexOf(x)<0);const ex=pick(r[9]);
+    return {q:rtt(`ตัวอย่างนี้ใช้กฎใด?`,`Which rule does this example show?`)+`<p class="ar big" lang="ar">${ex}</p>`,opts:mkOpts(id,sameG.filter(x=>pool.indexOf(x)>=0).length>=3?sameG.filter(x=>pool.indexOf(x)>=0):pool,4,rlLab),ans:id}}
+ ];
+ const H=[
+  ()=>{const nr=["izh_halq","idg_gh","idg_bila","iqlab","ikh_haq"];if(nr.indexOf(id)<0)return null;const c=pick(AR28.filter(x=>nunRule(x)===id));
+    return {q:rtt(`นูนตาย/ตันวีน พบอักษร ${ARb(c)} ใช้กฎใด?`,`Nun sakinah / tanwin meets ${ARb(c)}. Which rule?`)+`<p class="ar big" lang="ar">نْ + ${c}</p>`,opts:nr.map(x=>[x,rlLab(x)]),ans:id}},
+  ()=>{const mr=["izh_shaf","izh_ashadd","ikh_shaf","idg_mim","izh_jaiz"];if(mr.indexOf(id)<0)return null;const c=pick(AR28.filter(x=>mimRule(x)===id));
+    return {q:rtt(`มีมตาย พบอักษร ${ARb(c)} ใช้กฎใด?`,`Mim sakinah meets ${ARb(c)}. Which rule?`)+`<p class="ar big" lang="ar">مْ + ${c}</p>`,opts:mr.filter(x=>x!=="izh_jaiz"||id==="izh_jaiz").map(x=>[x,rlLab(x)]),ans:id}},
+  ()=>{if(id!=="izh_qamar"&&id!=="idg_shams")return null;const c=pick(AR28.filter(x=>alRule(x)===id));
+    return {q:rtt(`ลามของ ال พบอักษร ${ARb(disp(c))} อ่านอย่างไร?`,`The lam of ال meets ${ARb(disp(c))}. How is it read?`),opts:[["izh_qamar",rlLab("izh_qamar")],["idg_shams",rlLab("idg_shams")]],ans:id}},
+  ()=>{const ra=["ra_tafkh","ra_tarq"],la=["lam_tafkh","lam_tarq"],set=ra.indexOf(id)>=0?ra:la.indexOf(id)>=0?la:null;if(!set)return null;
+    return {q:rtt("คำนี้อ่านหนาหรือบาง?","Heavy or light here?")+`<p class="ar big" lang="ar">${pick(r[9])}</p>`,opts:set.map(x=>[x,x.indexOf("tafkh")>0?rtt("หนา (تَفْخِيم)","Heavy (tafkhim)"):rtt("บาง (تَرْقِيق)","Light (tarqiq)")]),ans:id}},
+  ()=>{if(!MDQ[id])return null;const mds=Object.keys(MDQ).filter(x=>fam.indexOf(x)<0&&!(id==="md_munf"&&x==="md_taz")&&!(id==="md_taz"&&x==="md_munf"));
+    return {q:rtt(`ตัวอย่างนี้เป็นมัดชนิดใด?`,`Which madd is this?`)+`<p class="ar big" lang="ar">${pick(MDQ[id])}</p>`,opts:mkOpts(id,mds,4,rlLab),ans:id}},
+  ()=>teacherQ("rule:"+id,"tip"),()=>teacherQ("rule:"+id,"mis"),
+  ()=>{const b=RQB.filter(x=>x[0].indexOf(id)>=0);if(!b.length)return null;const f=pick(b);return {q:esc(f[1]),opts:shuffle([f[2]].concat(f[3])).map(x=>[x,/[\u0600-\u06FF]/.test(x)&&!/[ก-๙]/.test(x)?`<span class="ar" lang="ar" style="font-size:1.3rem">${esc(x)}</span>`:esc(x)]),ans:f[2],long:f[2].length>30?1:0}},
+  ()=>{const b=RQB.filter(x=>x[0].indexOf(id)>=0);if(!b.length)return null;const f=pick(b);return {q:esc(f[1]),opts:shuffle([f[2]].concat(f[3])).map(x=>[x,esc(x)]),ans:f[2],long:1}}
+ ];
+ const BQ=()=>{const b=RQB.filter(x=>x[0].indexOf(id)>=0);if(!b.length)return null;const f=pick(b);return {q:esc(f[1]),opts:shuffle([f[2]].concat(f[3])).map(x=>[x,esc(x)]),ans:f[2],long:f[2].length>24?1:0}};
+ const GQ=()=>{if(!GHY.has(id)&&!GHN.has(id))return null;return {q:rtt(`“${esc(RN(r))}” มีการหน่วงเสียงขึ้นจมูก (ฆุนนะฮ์) หรือไม่?`,`Does “${esc(RN(r))}” have ghunnah?`),opts:[["y",rtt("มีฆุนนะฮ์","Yes, ghunnah")],["n",rtt("ไม่มีฆุนนะฮ์","No ghunnah")]],ans:GHY.has(id)?"y":"n"}};
+ E.push(BQ,GQ);M.push(BQ,BQ);
+ return pool(lv,E,M,H,"rule:"+id);
+}
+
+/* pick n questions: easy uses E, medium E+M, hard M+H (fallbacks keep the count) */
+function pool(lv,E,M,H,t){
+ const n=LV[LVI(lv)][3];
+ const src=lv==="e"?[E,E,M]:lv==="m"?[M,E,M,H]:[H,M,H];
+ const gens=[].concat(...src);
+ const out=[],seen=new Set();let guard=0;
+ while(out.length<n&&guard<400){guard++;
+  const g=guard<200?pick(src[guard%src.length]):pick(gens);let q=null;try{q=g()}catch(e){q=null}
+  if(!q)continue;
+  q=resolveQ(q,t);
+  if(q.ans===null||q.ans===undefined)continue;
+  const sig=q.q+"|"+q.ans;if(seen.has(sig))continue;seen.add(sig);out.push(q)}
+ return out;
+}
+/* the generators above that return ans:null mark the right option themselves: */
+function markRight(q,test){const r=q.opts.find(o=>test(o[0]));q.ans=r?r[0]:null;return q}
+
+let tq=null;
+function startTQ(t,lv){
+ const info=topicInfo(t);if(!info)return;
+ const [k,v]=t.split(":");
+ let qs=k==="sifa"?qSifa(SIFKEY[v],lv):k==="letter"?qLetter(v,lv):qRule(v,lv);
+ const need=LV[LVI(lv)][3];
+ if(k==="rule"&&qs.length<need){const g=R_(v)[1],sib=shuffle(RULES.filter(x=>x[1]===g&&x[0]!==v).map(x=>x[0]));const seen=new Set(qs.map(q=>q.q));
+  for(const sid of sib){if(qs.length>=need)break;const extra=qRule(sid,"m").map(q=>resolveQ(q,"rule:"+sid)).filter(q=>q.ans!=null&&!seen.has(q.q)&&q.q.indexOf(esc(RN(R_(sid))))>=0);
+   if(extra.length){const q=extra[0];q.q=`<span class="tag">${rtt("ทบทวนบทเดียวกัน","Same chapter")}</span> `+q.q;q.resolved=1;qs.push(q);seen.add(q.q)}}}
+ tq={t,lv,qs,i:0,score:0,pick:null,wrong:[],done:false};
+}
+/* resolve the questions whose right answer depends on the option set */
+function resolveQ(q,t){
+ if(q.resolved||(q.ans!==null&&q.ans!==undefined))return q;
+ const [k,v]=t.split(":");
+ if(q._has){const key=SIFKEY[v];return markRight(q,x=>BY[x].set.has(key))}
+ if(q._not){const key=SIFKEY[v];return markRight(q,x=>!BY[x].set.has(key))}
+ if(q._both){return markRight(q,x=>BY[x].set.has(q._both[0])&&BY[x].set.has(q._both[1]))}
+ if(q._lhas){return markRight(q,x=>BY[q._lhas].set.has(x))}
+ if(q._lnot){return markRight(q,x=>!BY[q._lnot].set.has(x))}
+ if(q._own){return markRight(q,x=>BY[q._own[0]].set.has(x)&&!BY[q._own[1]].set.has(x))}
+ if(q._same){return markRight(q,x=>MKOF[x]===q._same)}
+ if(q._ex){const r=R_(q._ex);return markRight(q,x=>r[9].indexOf(x)>=0)}
+ return q;
+}
+function tqPage(k,v,lv){
+ const t=k+":"+v,info=topicInfo(t);
+ if(!info)return `<h1>${rtt("ไม่พบหัวข้อ","Topic not found")}</h1><p><a href="#/quiz">← ${rtt("แบบทดสอบ","Quizzes")}</a></p>`;
+ lv=LV.some(x=>x[0]===lv)?lv:"e";
+ if(!tq||tq.t!==t||tq.lv!==lv)startTQ(t,lv);
+ tq.qs=tq.qs.map(q=>resolveQ(q,t)).filter(q=>q.ans!==null&&q.ans!==undefined);
+ const lvBtns=LV.map(x=>`<a class="lvb${x[0]===lv?" on":""}" href="#/tq/${k}/${encodeURIComponent(v)}/${x[0]}">${x[4]} ${rtt(x[1],x[2])} <small>${x[3]} ${rtt("ข้อ","Qs")}${tqBest(t,x[0])?` · ${tqBest(t,x[0])}%`:""}</small></a>`).join("");
+ const head=`<p><a href="${info.href}">← ${rtt("กลับไปเรียนเรื่องนี้","Back to the lesson")}</a> · <a href="#/quiz">${rtt("แบบทดสอบทั้งหมด","All quizzes")}</a></p>
+ <div class="tqh"${info.g?" "+gS(info.g):""}><span class="ar tqg" lang="ar">${info.ar}</span><div><span class="tag">${esc(rtt(TQK[k][0],TQK[k][1]))}</span><h1>${rtt("แบบทดสอบ","Quiz")}: ${esc(info.label)}</h1>
+ <p class="m">${rtt(`ผ่านเมื่อได้ ${SET.pass}% ขึ้นไป · ผ่านแล้วจะนับเป็นความคืบหน้า`,`Pass mark ${SET.pass}% · passing counts toward your progress`)} ${tqPassed(t)?`<b class="passb">✓ ${rtt("ผ่านแล้ว","Passed")} ${tqMedals(t)}</b>`:""}</p></div></div>
+ <div class="lvs">${lvBtns}</div>`;
+ const Q=tq.qs;
+ if(!Q.length)return head+`<p class="muted">${rtt("ยังสร้างคำถามสำหรับหัวข้อนี้ไม่ได้","No questions could be made for this topic.")}</p>`;
+ if(tq.i>=Q.length){
+  const pct=Math.round(tq.score/Q.length*100),ok=pct>=SET.pass;
+  const rev=tq.wrong.map(q=>`<li><div>${q.q}</div><p class="m">${rtt("คำตอบที่ถูก","Answer")}: ${(q.opts.find(o=>String(o[0])===String(q.ans))||[0,""])[1]}</p>${q.ex||""}</li>`).join("");
+  const nextLv=LV[LVI(lv)+1];
+  return head+`<div class="q tqr ${ok?"pass":"fail"}"><div class="ring" style="--p:${pct}"><b>${pct}%</b><span>${tq.score}/${Q.length}</span></div>
+  <div><h2>${ok?rtt("ผ่านแล้ว! ✓","Passed! ✓"):rtt("ยังไม่ผ่าน","Not passed yet")}</h2>
+  <p>${ok?rtt(`ได้ ${pct}% (เกณฑ์ ${SET.pass}%) บันทึกความคืบหน้าแล้ว ${LV[LVI(lv)][4]}`,`${pct}% (pass mark ${SET.pass}%). Progress saved ${LV[LVI(lv)][4]}`):rtt(`ได้ ${pct}% ต้องได้อย่างน้อย ${SET.pass}% ลองทบทวนแล้วทำใหม่`,`${pct}%; you need ${SET.pass}%. Review and try again.`)}</p>
+  <p class="row"><button data-act="tqagain">${rtt("ทำอีกครั้ง (คำถามใหม่)","Try again (new questions)")}</button>${ok&&nextLv?`<a class="lnk" href="#/tq/${k}/${encodeURIComponent(v)}/${nextLv[0]}">${nextLv[4]} ${rtt("ลองระดับ","Try")} ${rtt(nextLv[1],nextLv[2])} →</a>`:""}<a class="lnk" href="${info.href}">${rtt("กลับไปทบทวน","Review the lesson")}</a></p></div></div>
+  ${rev?`<section><h2>${rtt("ข้อที่ตอบผิด","Questions you missed")}</h2><ol class="revl">${rev}</ol></section>`:""}`;
+ }
+ const q=Q[tq.i],done=tq.pick!==null;
+ const btns=q.opts.map(o=>{const v0=String(o[0]),cls=done?(v0===String(q.ans)?"right":(v0===String(tq.pick)?"wrong":"")):"";return `<button data-act="tqans" data-v="${esc(v0)}"${done?" disabled":""} class="${cls}">${o[1]}</button>`}).join("");
+ let fb="";
+ if(done){const ok=String(tq.pick)===String(q.ans);const c=q.clip&&CLIPS.find(z=>z.id===q.clip);
+  fb=`<div class="fb ${ok?"ok":"no"}"><p><b>${ok?rtt("ถูกต้อง ✓","Correct ✓"):rtt("ยังไม่ถูก","Not quite")}</b></p>${q.ex||""}${c?miniPlayer(c,rtt("ฟังช่วงที่อาจารย์พูดเรื่องนี้","Hear this part of the lesson")):""}</div>
+  <button class="nx" data-act="tqnext">${tq.i+1<Q.length?rtt("ข้อถัดไป →","Next →"):rtt("ดูผล","See result")}</button>`}
+ const dots=Q.map((z,i)=>`<i class="${i<tq.i?"p":i===tq.i?"c":""}"></i>`).join("");
+ return head+`<div class="q"><div class="qhead"><span class="qdots">${dots}</span><span class="m">${rtt("ข้อ","Q")} ${tq.i+1}/${Q.length} · ${rtt("คะแนน","Score")} ${tq.score}</span></div>
+ <div class="qq">${q.q}</div><div class="opts${q.long?" long":""}">${btns}</div>${fb}</div>`;
+}
+function finishTQ(){
+ const pct=Math.round(tq.score/tq.qs.length*100);
+ TQS[tq.t]=TQS[tq.t]||{};
+ if(pct>(TQS[tq.t][tq.lv]||0))TQS[tq.t][tq.lv]=pct;
+ saveTQ();syncProgress();
+}
+
+/* quiz call-to-action used on lesson pages */
+function quizCTA(t,compact){
+ const p=tqPassed(t),m=tqMedals(t),[k,v]=t.split(":");
+ const best=Math.max(...LV.map(x=>tqBest(t,x[0])));
+ if(compact)return `<a class="qcta${p?" ok":""}" href="#/tq/${k}/${encodeURIComponent(v)}">${p?`✓ ${rtt("ผ่านแล้ว","Passed")} ${m}`:`📝 ${rtt("ทำแบบทดสอบ","Take the quiz")}`}${best&&!p?` <small>${best}%</small>`:""}</a>`;
+ return `<section class="qbox${p?" ok":""}"><div><b>${p?rtt("ผ่านแบบทดสอบเรื่องนี้แล้ว","You passed this topic"):rtt("เรียนจบเรื่องนี้แล้ว? ทดสอบตัวเอง","Finished this topic? Test yourself")}</b> ${m}
+ <p class="m">${rtt(`3 ระดับ: ง่าย 6 ข้อ · กลาง 8 ข้อ · ยาก 10 ข้อ · ผ่านที่ ${SET.pass}% ขึ้นไปจึงนับเป็น “เรียนแล้ว”`,`3 levels: easy 6 · medium 8 · hard 10 questions. Only a score of ${SET.pass}% or more marks it as learned.`)}</p></div>
+ <div class="row">${LV.map(x=>`<a class="lnk lvb${tqPassLv(t,x[0])?" on":""}" href="#/tq/${k}/${encodeURIComponent(v)}/${x[0]}">${x[4]} ${rtt(x[1],x[2])}${tqBest(t,x[0])?` <small>${tqBest(t,x[0])}%</small>`:""}</a>`).join("")}</div></section>`;
+}
+
+/* quiz hub (top of the quiz page) */
+function quizHub(){
+ const grp=(k,items)=>{const dn=items.filter(i=>tqPassed(i[0])).length;
+  return `<details class="hubg" ${k==="sifa"?"open":""}><summary><b>${esc(rtt(TQK[k][0],TQK[k][1]))}</b><span class="pbar"><i style="width:${Math.round(dn/items.length*100)}%"></i></span><span class="m">${dn}/${items.length}</span></summary>
+  <div class="hubl">${items.map(i=>{const p=tqPassed(i[0]),[kk,vv]=i[0].split(":");return `<a class="hubi${p?" ok":""}" href="#/tq/${kk}/${encodeURIComponent(vv)}" ${i[3]?gS(i[3]):""}><span class="ar" lang="ar">${i[1]}</span><small>${esc(i[2])}</small>${p?`<em>${tqMedals(i[0])||"✓"}</em>`:""}</a>`}).join("")}</div></details>`};
+ const S_=SIF.map(s=>["sifa:"+SIFID[s.key],s.ar,gl(s)]),L_=LET.map(l=>["letter:"+l.id,l.ar,l.th||""]),R2=RULES.map(r=>["rule:"+r[0],r[2],RN(r),r[1]]);
+ const all=S_.length+L_.length+R2.length,dn=[...S_,...L_,...R2].filter(i=>tqPassed(i[0])).length;
+ return `<section class="hub"><h2>${rtt("แบบทดสอบรายหัวข้อ","Quizzes by topic")}</h2>
+ <div class="prog"><b>${rtt("ผ่านแล้ว","Passed")}</b><span class="pbar"><i style="width:${Math.round(dn/all*100)}%"></i></span><span>${dn} / ${all}</span><a class="m" href="#/settings">⚙ ${rtt("เกณฑ์ผ่าน","Pass mark")} ${SET.pass}%</a></div>
+ ${grp("sifa",S_)}${grp("rule",R2)}${grp("letter",L_)}</section>
+ <h2 style="margin-top:1.5rem">${rtt("แบบทดสอบรวม (สุ่มทุกเรื่อง)","Mixed quiz (all topics)")}</h2>`;
+}
+
+/* ---------- sifat memorise sheet ---------- */
+let memHide=false,memOpen=new Set();
+function memCard(k,full){
+ const s=SBY[k],X=SX[k];if(!X)return "";
+ const blur=c=>memHide&&!memOpen.has(k)?` class="${c} hid"`:` class="${c}"`;
+ const letters=s.has.map(id=>BY[id].ar).join(" ");
+ return `<article class="mem ${sfCls(k)}" data-k="${esc(k)}">
+ <header><span class="ar mna" lang="ar">${s.ar}</span><div><b>${esc(gl(s))}</b><span class="m">${s.has.length} ${rtt("อักษร","letters")}${s.opp&&s.opp!=="—"?` · ${rtt("ตรงข้าม","opposite")} ${ARs(s.opp)}`:""} · ${s.grp==="strong"?rtt("แข็ง","strong"):rtt("อ่อน","weak")}</span></div>
+ ${memHide?`<button class="peek" data-act="peek" data-k="${esc(k)}">${memOpen.has(k)?rtt("ซ่อน","Hide"):rtt("เฉลย","Reveal")}</button>`:""}</header>
+ <dl>
+ <dt>${rtt("ความหมายทางภาษา","Literal meaning")}</dt><dd${blur("v")}>${ARs(X.lg[0])} · ${esc(X.lg[1])}</dd>
+ <dt>${rtt("ความหมายทางวิชาการ","Technical definition")}</dt><dd${blur("v")}><span class="ar" lang="ar">${X.is[0]}</span><br>${esc(X.is[1])}</dd>
+ <dt>${rtt("ลักษณะ / วิธีออกเสียง","How it sounds")}</dt><dd${blur("v")}>${esc(X.how)}</dd>
+ <dt>${rtt("อักษร","Letters")}</dt><dd${blur("v")}><span class="ar mnl" lang="ar">${letters}</span></dd>
+ <dt>${rtt("คำรวม","Mnemonic")}</dt><dd${blur("v")}><span class="ar mn" lang="ar">${X.mn}</span>${X.mt?`<br><span class="m">${esc(X.mt)}</span>`:""}</dd>
+ </dl>${srcTag(k)}
+ ${full?"":`<p class="row"><a class="lnk" href="#/sifat/${encodeURIComponent(k)}">${rtt("เปิดซีฟาตนี้","Open")}</a>${quizCTA("sifa:"+SIFID[k],true)}</p>`}</article>`;
+}
+function memSheet(){
+ const groups=PAIRS.map((p,i)=>`<h3>${esc(rtt(PT[i][0],PT[i][1]))}</h3><div class="mems">${p.map(k=>memCard(k)).join("")}</div>`).join("")+
+  `<h3>${rtt("7 ซีฟาตพิเศษ (ไม่มีคู่ตรงข้าม)","The 7 single sifat")}</h3><div class="mems">${EXTRA.map(k=>memCard(k)).join("")}</div>`;
+ return `<section id="memo"><h2>📖 ${rtt("สรุปไว้ท่องจำ: ซีฟาตทั้ง 18","Memorise: all 18 sifat")}</h2>
+ <p class="m">${rtt("แต่ละการ์ดมี ความหมายทางภาษา · นิยามทางวิชาการ · ลักษณะการออกเสียง · อักษร · คำรวม เปิดโหมดท่องจำเพื่อซ่อนคำตอบแล้วทายก่อนกดเฉลย","Each card: literal meaning · technical definition · how it sounds · letters · mnemonic. Turn on recall mode to hide the answers and test yourself.")}</p>
+ <div class="row"><button data-act="memh" aria-pressed="${memHide}">${memHide?rtt("✓ โหมดท่องจำ (ซ่อนคำตอบ)","✓ Recall mode (answers hidden)"):rtt("เปิดโหมดท่องจำ","Turn on recall mode")}</button>
+ <details class="memtbl"><summary class="lnk">${rtt("ดูแบบตารางย่อ","Compact table")}</summary><div class="tblw"><table><thead><tr><th>${rtt("ซีฟาต","Sifa")}</th><th>${rtt("อักษร","Letters")}</th><th>${rtt("จำนวน","No.")}</th><th>${rtt("คำรวม","Mnemonic")}</th></tr></thead><tbody>
+ ${SIF.map(s=>`<tr><td>${ARs(s.ar)} <span class="m">${esc(gl(s))}</span></td><td class="ar" lang="ar">${s.has.map(id=>BY[id].ar).join(" ")}</td><td>${s.has.length}</td><td class="ar" lang="ar">${SX[s.key]?SX[s.key].mn:""}</td></tr>`).join("")}</tbody></table></div></details></div>
+ ${groups}</section>`;
+}
+
+/* ---------- settings page ---------- */
+function settingsPage(){
+ const sw=PALS.map(p=>`<button class="swc${!SET.custom&&SET.pal===p[0]?" on":""}" data-act="pal" data-v="${p[0]}" style="--sw:${p[3]}" aria-pressed="${!SET.custom&&SET.pal===p[0]}"><i></i>${esc(rtt(p[1],p[2]))}</button>`).join("");
+ const all=SIF.length+LET.length+RULES.length,dn=SIF.filter(s=>tqPassed("sifa:"+SIFID[s.key])).length+LET.filter(l=>tqPassed("letter:"+l.id)).length+RULES.filter(r=>tqPassed("rule:"+r[0])).length;
+ return `<h1>⚙ ${rtt("ตั้งค่า","Settings")}</h1>
+ <section><h2>${rtt("สีของเว็บไซต์","Colour theme")}</h2><div class="sws2">${sw}
+ <label class="swc${SET.custom?" on":""}"><input type="color" id="pcol" value="${SET.custom||"#5e2a73"}"> ${rtt("เลือกสีเอง","Custom colour")}</label></div>
+ <p class="row"><button data-act="theme">${theme==="dark"?rtt("☀ โหมดสว่าง","☀ Light mode"):rtt("🌙 โหมดมืด","🌙 Dark mode")}</button></p></section>
+ <section><h2>${rtt("เกณฑ์ผ่านแบบทดสอบ","Quiz pass mark")}</h2>
+ <p><label>${rtt("ต้องได้อย่างน้อย","Minimum score")} <input type="range" id="spass" min="50" max="100" step="5" value="${SET.pass}"> <b id="spv">${SET.pass}%</b></label></p>
+ <p><label>${rtt("ระดับต่ำสุดที่นับว่า “เรียนแล้ว”","Lowest level that counts as learned")} <select id="slv">${LV.map(x=>`<option value="${x[0]}"${SET.minLv===x[0]?" selected":""}>${x[4]} ${rtt(x[1],x[2])}</option>`).join("")}</select></label></p>
+ <p class="m">${rtt("ความคืบหน้า (เครื่องหมาย ✓ ในหน้าอักษรและหลักตัจญ์วีด) จะขึ้นเมื่อทำแบบทดสอบผ่านเกณฑ์นี้เท่านั้น","Progress ticks on letters and rules appear only after passing a quiz at this mark.")}</p></section>
+ <section><h2>${rtt("ความคืบหน้า","Progress")}</h2><p>${rtt("ผ่านแล้ว","Passed")} <b>${dn}</b> / ${all} ${rtt("หัวข้อ","topics")}</p>
+ <p><button data-act="resetq" class="${resetArm?"danger":""}">${resetArm?rtt("กดอีกครั้งเพื่อยืนยันการล้าง","Tap again to confirm"):rtt("ล้างคะแนนแบบทดสอบทั้งหมด","Clear all quiz scores")}</button></p></section>`;
+}
+let resetArm=false;
+
+/* ---------- makharij overview (home) ---------- */
+function mkOverview(){
+ return `<details class="ovw"><summary>📚 ${rtt("ภาพรวมฐานเกิด 5 แห่ง และชื่อฟัน 32 ซี่ (จากหนังสือ บทที่ 1 และ 4)","Overview: the 5 makharij and the 32 teeth (book ch. 1 and 4)")}</summary>
+ <div class="ovg"><div><h3>${rtt("ฐานเกิดใหญ่ 2 ประเภท","Two kinds of makhraj")}</h3>
+ <p><b>1. ${ARs("مَخْرَجٌ مُحَقَّقٌ")} ${rtt("ฐานเกิดที่ตายตัว","fixed makhraj")}</b> — ${rtt("มีจุดสัมผัสชัดเจน ไม่เปลี่ยนแปลง","a real point of contact that never moves")}</p>
+ <ul><li>${rtt("ลำคอ","Throat")} ${ARs("الْحَلْق")} · 6 ${rtt("อักษร","letters")} ${ARs("ء ه ع ح غ خ")}</li><li>${rtt("ลิ้น","Tongue")} ${ARs("اللِّسَان")} · 18 ${rtt("อักษร","letters")}</li><li>${rtt("ริมฝีปาก","Lips")} ${ARs("الشَّفَتَان")} · 4 ${rtt("อักษร","letters")} ${ARs("ف و ب م")}</li></ul>
+ <p><b>2. ${ARs("مَخْرَجٌ مُقَدَّرٌ")} ${rtt("ฐานเกิดที่ไม่ตายตัว","estimated makhraj")}</b> — ${rtt("ไม่มีจุดปิดกั้น เปลี่ยนตามสภาวะ","no closing point; it depends on the situation")}</p>
+ <ul><li>${rtt("โพรงจมูก","Nasal cavity")} ${ARs("الْخَيْشُوم")} · ${rtt("เสียงฆุนนะฮ์ของ ن م เมื่อสุกูนหรือชัดดะฮ์","the ghunnah of ن م when sakin or doubled")}</li><li>${rtt("โพรงปาก/ลำคอ","Oral cavity")} ${ARs("الْجَوْف")} · ${rtt("อักษรมัด ا و ي (จำว่า “ยาว”)","the madd letters ا و ي")}</li></ul></div>
+ <div><h3>${rtt("ฟัน 32 ซี่","The 32 teeth")}</h3><table class="teeth"><tbody>
+ <tr><td>${ARs("ثَنَايَا")}</td><td>${rtt("ฟันหน้า 4 ซี่ บนและล่าง","4 front teeth")}</td></tr>
+ <tr><td>${ARs("رَبَاعِيَات")}</td><td>${rtt("ฟันถัดมาอีก 4 ซี่","the next 4")}</td></tr>
+ <tr><td>${ARs("أَنْيَاب")}</td><td>${rtt("เขี้ยว 4 ซี่","4 canines")}</td></tr>
+ <tr><td>${ARs("أَضْرَاس")}</td><td>${rtt("ฟันกราม 20 ซี่: ضَوَاحِك · طَوَاحِن · نَوَاجِذ · ضِرْسُ الْحِلْم · ضِرْسُ الْعَقْل","20 molars")}</td></tr></tbody></table>
+ <p class="m">${rtt("ปลายลิ้นกับ ثَنَايَا ใช้กับ ط د ت (โคนฟัน) และ ظ ذ ث (ปลายฟัน) · ข้างลิ้นกับ أَضْرَاس ใช้กับ ض","The tongue tip on the ثَنَايَا gives ط د ت (roots) and ظ ذ ث (edges); the tongue edge on the أَضْرَاس gives ض.")}</p></div></div></details>`;
+}
+
 /* ---------- router / render ---------- */
-function parse(){const h=location.hash.replace(/^#\/?/,"").split("/");return h}
+function parse(){return location.hash.replace(/^#\/?/,"").split("/").map(x=>{try{return decodeURIComponent(x)}catch(e){return x}})}
 function render(scroll){
  const x=L(), h=parse(), r=h[0]||"home";
  document.documentElement.lang=lang;
@@ -2067,20 +3528,26 @@ function render(scroll){
  document.getElementById("b-en").setAttribute("aria-pressed",lang==="en");
  document.getElementById("b-theme").textContent=theme==="dark"?x.light:x.dark;
  document.getElementById("b-print").textContent=x.print;
- const cur=r==="l"?"home":r==="home"?"home":r;
- document.getElementById("nav").innerHTML=[["home","#/",x.nav.home],["how","#/how",x.nav.how],["mistakes","#/mistakes",x.nav.mist],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["sources","#/sources",x.nav.srcs]].map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
+ const cur=r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":r;
+ document.getElementById("nav").innerHTML=[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["audio","#/audio",rtt("🎧 บทเรียนเสียง","🎧 Audio lessons")],["how","#/how",x.nav.how],["mistakes","#/mistakes",x.nav.mist],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["sources","#/sources",x.nav.srcs]].map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
  let html;
  if(r==="l"&&BY[h[1]])html=letterPage(BY[h[1]]);
  else if(r==="compare")html=comparePage(h[1],h[2]);
  else if(r==="quiz")html=quizPage();
+ else if(r==="sifat")html=sifatPage(h[1]);
+ else if(r==="audio")html=audioPage(h[1]);
  else if(r==="sources")html=sourcesPage();
+ else if(r==="rules")html=rulesPage(h[1]);
  else if(r==="how")html=howPage();
  else if(r==="mistakes")html=mistakesPage();
+ else if(r==="tq")html=tqPage(h[1],h[2],h[3]);
+ else if(r==="settings")html=settingsPage();
  else html=homePage();
  document.getElementById("app").innerHTML=html;
  if(scroll)window.scrollTo(0,0);
 }
 
+function rer(){const y=scrollY;render(false);scrollTo(0,y)}
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-sfl]");
  if(t){sfLang=t.dataset.sfl;const y=scrollY;render(false);scrollTo(0,y);return}
@@ -2089,20 +3556,60 @@ document.addEventListener("click",e=>{
  if(a==="th"||a==="en"){lang=a;sfLang=null;try{localStorage.setItem("mk-lang",lang)}catch(x){}render(false)}
  else if(a==="theme"){theme=theme==="dark"?"light":"dark";try{localStorage.setItem("mk-theme",theme)}catch(x){}render(false)}
  else if(a==="print"){window.print()}
+ else if(a==="fm"){fMode=b.dataset.v;fSel="";raA=[];lamA="";rer()}
+ else if(a==="fp"){fSel=b.dataset.v;rer()}
+ else if(a==="ra"){const k=+b.dataset.s;raA=raA.slice(0,k);raA[k]=b.dataset.v;rer()}
+ else if(a==="lamA"){lamA=b.dataset.v;rer()}
+ else if(a==="learn"){const id=b.dataset.id;learned.has(id)?learned.delete(id):learned.add(id);saveLearned();rer()}
+ else if(a==="beat"){runBeat(b.dataset.id,+b.dataset.n)}
+ else if(a==="snd"){snd=!snd;b.setAttribute("aria-pressed",snd);if(snd)tick(true)}
+ else if(a==="crs"){crSura=+b.dataset.v;crSel="";crFound.clear();crMiss=0;rer()}
+ else if(a==="crg"){crG=b.dataset.v;rer()}
+ else if(a==="crh"){crHide=!crHide;crSel="";crFound.clear();crMiss=0;rer()}
+ else if(a==="cw"){crSel=b.dataset.k;if(crHide){if(b.dataset.r)crFound.add(crSel);else crMiss++}rer()}
+ else if(a==="dans"){const q0=drill.qs[drill.i];if(drill.pick===null){drill.pick=b.dataset.v;if(drill.pick===q0.ans){drill.score++;drill.streak++;drill.best=Math.max(drill.best,drill.streak);if(drill.best>drBest){drBest=drill.best;try{localStorage.setItem("mk-drbest",drBest)}catch(x){}}}else{drill.streak=0;drill.wrong.push(q0.ans)}rer()}}
+ else if(a==="dnext"){drill.i++;drill.pick=null;rer()}
+ else if(a==="dnew"){mkDrill();rer()}
  else if(a==="pop"){const u="https://www.youtube.com/watch?v="+b.dataset.id;const w=window.open(u,"mkvideo","width=960,height=600");if(!w)window.open(u,"_blank")}
  else if(a==="play"){const f=document.getElementById("f-"+b.dataset.id);
   f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?rel=0&playsinline=1" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`}
- else if(a==="ans"){const q0=quiz.qs[quiz.i];if(quiz.pick===null){quiz.pick=b.dataset.v;if(quiz.pick===q0.ans)quiz.score++;render(false)}}
- else if(a==="nextq"){quiz.i++;quiz.pick=null;render(false)}
+ else if(a==="ans"){const q0=quiz.qs[quiz.i];if(quiz.pick===null){quiz.pick=b.dataset.v;if(quiz.pick===q0.ans){quiz.score++;quiz.streak++;quiz.best=Math.max(quiz.best,quiz.streak)}else{quiz.streak=0;quiz.wrong.push(q0)}if(quiz.i===quiz.qs.length-1&&quiz.score>qBest){qBest=quiz.score;try{localStorage.setItem("mk-qbest",qBest)}catch(x){}}render(false)}}
+ else if(a==="nextq"){quiz.i++;quiz.pick=null;render(quiz.i>=quiz.qs.length)}
  else if(a==="restart"){makeQuiz();render(false)}
+ else if(a==="aut"){auType=b.dataset.v;rer()}
+ else if(a==="rate"){const au=document.getElementById("a-"+b.dataset.id);if(au){au.playbackRate=+b.dataset.v;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))}}
+ else if(a==="playclip"){const au=document.getElementById("a-"+b.dataset.id);if(au){let d=au.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details")}au.scrollIntoView({behavior:"smooth",block:"center"});au.play().catch(()=>{})}}
+ else if(a==="qm"){qMode=b.dataset.v;makeQuiz();render(false)}
+ else if(a==="hv"){homeView=b.dataset.v;rer()}
+ else if(a==="ll"){const id=b.dataset.id;lLearned.has(id)?lLearned.delete(id):lLearned.add(id);saveLL();rer()}
+ else if(a==="swh"){swHide=!swHide;swPick={};rer()}
+ else if(a==="swp"){if(!swHide){location.hash="#/sifat/"+b.dataset.k}else{const l=BY[parse()[1]];if(l){const k=l.id+"|"+b.dataset.p;if(swPick[k]===undefined){swPick[k]=b.dataset.k;rer()}}}}
+ else if(a==="sfs"){sfSel=b.dataset.k;history.replaceState(null,"","#/sifat/"+encodeURIComponent(sfSel));rer();const d=document.querySelector(".sfd");if(d&&d.getBoundingClientRect().top>innerHeight*.6)d.scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(a==="tqans"){if(tq.pick!==null)return;const q=tq.qs[tq.i];tq.pick=b.dataset.v;if(String(tq.pick)===String(q.ans))tq.score++;else tq.wrong.push(q);rer()}
+ else if(a==="tqnext"){tq.i++;tq.pick=null;if(tq.i>=tq.qs.length)finishTQ();rer()}
+ else if(a==="tqagain"){startTQ(tq.t,tq.lv);render(true)}
+ else if(a==="mplay"){const au=document.getElementById("m-"+b.dataset.id);if(!au)return;document.querySelectorAll("audio").forEach(x=>{if(x!==au)x.pause()});if(au.paused){au.play().catch(()=>{});b.textContent="❚❚";au.onended=au.onpause=()=>{b.textContent="▶"}}else au.pause()}
+ else if(a==="memh"){memHide=!memHide;memOpen=new Set();rer()}
+ else if(a==="peek"){const k=b.dataset.k;memOpen.has(k)?memOpen.delete(k):memOpen.add(k);rer()}
+ else if(a==="pal"){SET.pal=b.dataset.v;SET.custom="";saveSET();applyPalette();rer()}
+ else if(a==="resetq"){if(!resetArm){resetArm=true;rer();setTimeout(()=>{resetArm=false},4000);return}TQS={};saveTQ();syncProgress();resetArm=false;rer()}
+ else if(a==="sfa"){const k=b.dataset.k;sfAnd.has(k)?sfAnd.delete(k):sfAnd.add(k);rer()}
+ else if(a==="sfx"){sfAnd.clear();rer()}
+ else if(a==="cswap"){location.hash=`#/compare/${document.getElementById("cb").value}/${document.getElementById("ca").value}`}
 });
-document.addEventListener("input",e=>{if(e.target.id==="q"){q=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}});
+document.addEventListener("input",e=>{if(e.target.id==="spass"){document.getElementById("spv").textContent=e.target.value+"%";return}if(e.target.id==="auq"){auQ=e.target.value;document.getElementById("aulist").innerHTML=auList(parse()[1]);return}if(e.target.id==="tempo"){tempo=+e.target.value;document.getElementById("tempo-v").textContent=(tempo/1000).toFixed(2);return}if(e.target.id==="q"){q=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}});
 document.addEventListener("change",e=>{
+ if(e.target.id==="pcol"){SET.custom=e.target.value;saveSET();applyPalette();rer();return}
+ if(e.target.id==="spass"){SET.pass=+e.target.value;saveSET();syncProgress();rer();return}
+ if(e.target.id==="slv"){SET.minLv=e.target.value;saveSET();syncProgress();rer();return}
  if(e.target.id==="rf"){regF=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}
+ else if(e.target.id==="aulec"){auLec=e.target.value;document.getElementById("aulist").innerHTML=auList(parse()[1])}
  else if(e.target.id==="ca"||e.target.id==="cb"){location.hash=`#/compare/${document.getElementById("ca").value}/${document.getElementById("cb").value}`}
 });
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.sf;if(k)e.target.open?sfOpen.add(k):sfOpen.delete(k)},true);
-window.addEventListener("hashchange",()=>render(true));
+let lastLetter="";
+window.addEventListener("hashchange",e=>{const o=(e.oldURL||"").split("#")[1]||"",nw=location.hash;if(/^\/l\//.test(o)&&/^#\/sifat/.test(nw))lastLetter=o.split("/")[2];else if(!/^#\/sifat/.test(nw))lastLetter="";swPick={};bTimers.forEach(clearTimeout);bTimers=[];crSel="";render(true)});
+syncProgress();
 render(false);
 </script>
 </body>
