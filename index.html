@@ -493,7 +493,7 @@ button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
 .pchip{display:inline-flex;gap:.4rem;align-items:center;border:1px solid var(--line);border-left:4px solid var(--gc,var(--accent));border-radius:8px;padding:.25rem .7rem;background:var(--panel);text-decoration:none;color:var(--ink)}
 .pchip .ar{font-size:1.2rem;color:var(--accent)}.pchip small{color:var(--muted)}
 svg.lc,svg.fc{width:100%;max-width:640px;height:auto;display:block}
-svg .gl{stroke:var(--line)}svg .pl2{stroke:var(--ok);stroke-dasharray:4 4}svg text{fill:var(--muted);font-size:11px}svg .plt{fill:var(--ok)}
+svg .gl{stroke:var(--line)}svg .pl2{stroke:var(--ok);stroke-dasharray:4 4}svg.lc text,svg.fc text{fill:var(--muted);font-size:11px}svg .plt{fill:var(--ok)}
 svg .pt{fill:var(--bad)}svg .pt.ok{fill:var(--ok)}svg .avg{fill:none;stroke:var(--accent);stroke-width:2.5}
 .avgk{color:var(--accent)}
 svg .fcv{fill:none;stroke-width:2.5}svg .f0{stroke:var(--bad)}svg .f1{stroke:var(--pend)}svg .f2{stroke:var(--ok)}
@@ -584,6 +584,134 @@ body{padding-bottom:4.5rem}
 .ico{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 .3rem}
 .bigin{background:var(--accent);color:var(--on);border:0;border-radius:999px;padding:.6rem 1.4rem;font-size:1.05rem}
 .insb{display:inline-block;margin:.3rem 0}
+/* ===== welcome screen ===== */
+html.spon,html.spon body{overflow:hidden}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1.5rem 1.2rem calc(1.5rem + env(safe-area-inset-bottom));color:#fff8e8;text-align:center;overflow:auto;transition:opacity .55s ease,transform .55s ease}
+#splash.out{opacity:0;transform:scale(1.04)}
+.spbg{position:fixed;inset:-20%;z-index:-1;background:
+ radial-gradient(circle at 50% 35%,rgba(222,184,98,.16),transparent 45%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23deb862' stroke-opacity='.13' stroke-width='1.2'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3C/g%3E%3C/svg%3E"),
+ radial-gradient(ellipse at 50% 30%,#6e308a 0%,#3d1650 45%,#1d0829 100%);
+ background-size:auto,80px 80px,auto;animation:spdrift 40s linear infinite}
+@keyframes spdrift{to{transform:rotate(8deg) scale(1.06)}}
+.spskip{position:fixed;top:calc(.8rem + env(safe-area-inset-top));right:.9rem;background:rgba(255,255,255,.1);color:#fff8e8;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.25rem .9rem;font-size:.9rem;opacity:0;animation:spfade .5s 1s forwards}
+.sp1{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;pointer-events:none;opacity:0;animation:sp1in 1.1s .15s cubic-bezier(.2,.8,.2,1) forwards,sp1out .6s 2s ease-in forwards}
+.sp1 img{width:min(46vw,190px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.sp1 b{font-size:1.25rem;letter-spacing:.12em;margin-top:.4rem}
+.sp1 span{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.5rem;color:#f5d68c}
+@keyframes sp1in{0%{opacity:0;transform:scale(.7);filter:blur(10px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes sp1out{to{opacity:0;transform:scale(1.15);filter:blur(6px)}}
+.sp2{display:flex;flex-direction:column;align-items:center;gap:.2rem;opacity:0;transform:translateY(16vh) scale(1.35);animation:spfade .5s 2.35s forwards,sp2up .9s 4.1s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes sp2up{to{transform:none}}
+.sp2 .emb{width:min(30vw,128px);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.4))}
+.sp2 b{font-size:1.5rem;letter-spacing:.08em;margin-top:.3rem}
+.sp2 span{font-size:.9rem;color:#e9d7f0;opacity:.85}
+.emb .e0{opacity:0;animation:spfade .5s 2.35s forwards}
+.emb .e1,.emb .e2,.emb .e3{stroke-dasharray:100;stroke-dashoffset:100}
+.emb .e1{animation:spdraw .7s 2.6s ease-out forwards}
+.emb .e2{animation:spdraw .7s 2.95s ease-out forwards}
+.emb .e3{animation:spdraw .6s 3.3s ease-out forwards}
+.emb .e4{opacity:0;transform-origin:100px 105px;transform:scale(.6);animation:spglyph .7s 3.6s cubic-bezier(.2,1.4,.4,1) forwards}
+.emb .e5{opacity:0;transform-box:fill-box;transform-origin:center;animation:sppop .4s calc(3.9s + var(--d)) forwards}
+@keyframes spdraw{to{stroke-dashoffset:0}}
+@keyframes spglyph{to{opacity:1;transform:none;filter:drop-shadow(0 0 6px rgba(245,214,140,.8))}}
+@keyframes sppop{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes spfade{to{opacity:1}}
+.sp3{width:min(34rem,100%);opacity:0;transform:translateY(24px);animation:sp3in .8s 4.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sp3in{to{opacity:1;transform:none}}
+.hdc{background:rgba(255,248,232,.08);border:1px solid rgba(245,214,140,.35);border-radius:18px;padding:1rem 1.2rem;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .3s}
+.hdc.sw{opacity:0}
+.hdtag{display:inline-block;font-size:.75rem;color:#2a0e3a;background:#deb862;border-radius:999px;padding:.05rem .7rem}
+.hdar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:clamp(1.35rem,5.2vw,1.9rem);line-height:2;margin:.5rem 0 .3rem;color:#fff}
+.hdth{font-size:1rem;line-height:1.75;margin:.2rem 0;color:#f3e7f7}
+.hdsrc{font-size:.8rem;color:#f5d68c;margin:.4rem 0 0}
+.sprow{display:flex;gap:.6rem;justify-content:center;margin-top:1rem;flex-wrap:wrap}
+.spmore{background:transparent;color:#fff8e8;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.55rem 1.1rem}
+.spgo{background:linear-gradient(135deg,#f5d68c,#deb862);color:#2a0e3a;border:0;border-radius:999px;padding:.6rem 1.8rem;font-weight:700;font-size:1.05rem;box-shadow:0 6px 20px rgba(222,184,98,.35);animation:sppulse 2.4s 5.6s ease-in-out infinite}
+@keyframes sppulse{50%{box-shadow:0 6px 30px rgba(222,184,98,.7);transform:scale(1.03)}}
+.spnote{font-size:.72rem;opacity:.6;margin:.7rem 0 0}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}.sp1{display:none}}
+/* downloads pill + download button */
+#dlp{position:fixed;left:.6rem;bottom:5.2rem;z-index:24;background:var(--accent);color:var(--on);border-radius:999px;padding:.3rem .9rem;font-size:.85rem;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.dlb{flex:none;border-radius:999px;padding:.05rem .6rem;font-size:.9rem}
+.ald .aldt{flex:1}
+.dlb[hidden]{display:none}
+#npb .npl .npdl{position:absolute;left:0;height:.35rem;border-radius:999px;background:repeating-linear-gradient(45deg,var(--accent) 0 6px,color-mix(in srgb,var(--accent) 55%,var(--panel)) 6px 12px)}
+.dlall{margin:.2rem 0 .6rem}
+/* ===== v10: madrasah artwork theme (ornaments follow the chosen colour) ===== */
+:root{--gold:#deb862;--gold2:#f5d68c;--hdbase:color-mix(in srgb,var(--accent) 62%,#12001a)}
+:root[data-theme="dark"]{--hdbase:color-mix(in srgb,var(--accent) 38%,#0a0010)}
+.orn{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+/* header: the purple arches picture */
+header.bar{background:url(img/bg-g.jpg) center 35%/cover,var(--hdbase);background-blend-mode:overlay,normal;border-bottom:3px solid var(--gold);color:#fff8e8;box-shadow:0 4px 18px rgba(20,0,30,.22)}
+:root[data-pal="purple"]:not([data-theme="dark"]) header.bar{background:url(img/bg.jpg) center 35%/cover,#3d1650;background-blend-mode:normal}
+header.bar .brand{color:#fff8e8;display:inline-flex;align-items:center;gap:.5rem;letter-spacing:.01em}
+header.bar .brand::before{content:"";flex:none;width:1.75rem;height:2.1rem;background:linear-gradient(#f5d68c,#c99a3c);-webkit-mask:url(icons/madrasah-logo.png) center/contain no-repeat;mask:url(icons/madrasah-logo.png) center/contain no-repeat}
+header.bar #nav a{color:#f3e7f7}
+header.bar #nav a:hover{background:rgba(255,255,255,.1)}
+header.bar #nav a[aria-current=page]{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a0e3a;font-weight:600}
+header.bar .ctl button,header.bar .ctl .lnk{background:rgba(255,255,255,.08);color:#fff8e8;border:1px solid rgba(255,255,255,.28)}
+header.bar .ctl button[aria-pressed=true]{background:var(--gold2);color:#2a0e3a;border-color:var(--gold2)}
+/* faint ornaments behind the page */
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;background:var(--accent);opacity:.05}
+body::before{right:-70px;bottom:-70px;width:min(70vw,340px);aspect-ratio:1;-webkit-mask:url(img/o-mandala.png) center/contain no-repeat;mask:url(img/o-mandala.png) center/contain no-repeat;animation:slowspin 160s linear infinite}
+body::after{left:-40px;top:22vh;width:min(42vw,220px);aspect-ratio:187/231;-webkit-mask:url(img/o-cal1.png) center/contain no-repeat;mask:url(img/o-cal1.png) center/contain no-repeat;opacity:.04}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+/* titles: calligraphic swirl under every page title */
+main h1::after{content:"";display:block;width:8.5rem;height:2.1rem;margin:.15rem 0 .1rem;background:var(--accent);opacity:.6;-webkit-mask:url(img/o-swirl.png) left center/contain no-repeat;mask:url(img/o-swirl.png) left center/contain no-repeat}
+main section{background:linear-gradient(90deg,var(--line) calc(50% - 20px),transparent calc(50% - 20px) calc(50% + 20px),var(--line) calc(50% + 20px)) bottom/100% 1px no-repeat;border-bottom:0;position:relative}
+main section::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;margin-left:-8px;background:var(--accent);opacity:.45;-webkit-mask:url(img/o-star8.png) center/contain no-repeat;mask:url(img/o-star8.png) center/contain no-repeat}
+main section section{background:none}main section section::after{display:none}
+/* letter page: the big letter stands inside an arch */
+.hero{position:relative;border-bottom:0!important;margin-bottom:.8rem}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--rc,var(--accent)) 15%,var(--rc,var(--accent)) calc(50% - 46px),transparent calc(50% - 46px) calc(50% + 46px),var(--rc,var(--accent)) calc(50% + 46px),var(--rc,var(--accent)) 85%,transparent);opacity:.7}
+.hero::after{content:"";position:absolute;left:50%;bottom:-15px;width:80px;height:32px;margin-left:-40px;background:var(--rc,var(--accent));-webkit-mask:url(img/o-fleur.png) center/contain no-repeat;mask:url(img/o-fleur.png) center/contain no-repeat}
+.hero .glyph{position:relative;isolation:isolate;padding:0 1.4rem;text-align:center}
+.hero .glyph::before{content:"";position:absolute;left:50%;top:52%;height:122%;aspect-ratio:411/681;transform:translate(-50%,-50%);z-index:-1;background:var(--rc,var(--accent));opacity:.2;-webkit-mask:url(img/o-arch.png) center/contain no-repeat;mask:url(img/o-arch.png) center/contain no-repeat}
+@media(max-width:640px){main .hero h1::after{margin-inline:auto}}
+/* ornamental corners for special cards */
+.ornc{position:relative}
+.ornc::before,.ornc::after{content:"";position:absolute;width:44px;height:44px;background:var(--oc,var(--accent));opacity:.45;pointer-events:none;-webkit-mask:url(img/o-corner.png) center/contain no-repeat;mask:url(img/o-corner.png) center/contain no-repeat}
+.ornc::before{top:5px;left:5px}
+.ornc::after{bottom:5px;right:5px;transform:rotate(180deg)}
+/* quiz score sits on a plaque */
+.q>p.big:not(.ar){position:relative;isolation:isolate;display:inline-block;min-width:7rem;padding:1.1rem 1.4rem;text-align:center;font-weight:700}
+.q>p.big:not(.ar)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);opacity:.14;-webkit-mask:url(img/o-plaque.png) center/contain no-repeat;mask:url(img/o-plaque.png) center/contain no-repeat}
+/* download-everything card */
+.bulk{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin:.4rem 0 1rem;padding:1rem 1.1rem 1rem 1.2rem;border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:16px;background:linear-gradient(135deg,var(--hl),var(--panel));box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 12%,transparent)}
+.bulk .bkm{flex:1 1 15rem;min-width:0}.bulk .bkm b{display:block;line-height:1.45}.bulk .bkm p{margin:.25rem 0 .4rem;font-size:.9rem}
+.bkic{flex:none;width:3.2rem;height:2.4rem;color:var(--accent)}
+.bkok{flex:none;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--ok);display:grid;place-items:center;box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 20%,transparent)}
+.bkok svg{width:1.7rem;height:1.7rem;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:0}
+.bulk.pop .bkok{animation:okpop .6s cubic-bezier(.2,1.6,.4,1)}.bulk.pop .bkok svg{animation:okdraw .5s .25s ease-out backwards}
+@keyframes okpop{from{transform:scale(.2);opacity:0}}@keyframes okdraw{from{stroke-dashoffset:24}}
+.bulk.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 9%,var(--panel)),var(--panel));--oc:var(--ok)}
+.bulk.done .bkm b{color:var(--ok)}
+.bkbar{height:.55rem;border-radius:999px;background:var(--line);overflow:hidden;margin:.2rem 0}
+.bkbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--gold)));transition:width .4s ease}
+.bkt{font-size:.82rem;color:var(--muted)}.bkt .bad{color:var(--bad)}
+.bkbtn{flex:none;background:var(--accent);color:var(--on);border-color:var(--accent);border-radius:999px;padding:.5rem 1.2rem;font-weight:600}
+.bkbtn.on{background:var(--panel);color:var(--accent)}
+@media(max-width:640px){.bulk .bkbtn{width:100%}}
+/* page change: quick fade out, then the new page rises in part by part */
+#app{transition:opacity .14s ease,transform .14s ease}
+#app.pgout{opacity:0;transform:translateY(-6px)}
+#app.pgin>*{animation:pgrise .42s cubic-bezier(.2,.8,.2,1) backwards}
+#app.pgin>*:nth-child(2){animation-delay:.05s}#app.pgin>*:nth-child(3){animation-delay:.1s}#app.pgin>*:nth-child(4){animation-delay:.15s}#app.pgin>*:nth-child(5){animation-delay:.2s}#app.pgin>*:nth-child(n+6){animation-delay:.25s}
+#app.pgin .hero .glyph{animation:glyphin .6s .08s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes pgrise{from{opacity:0;transform:translateY(14px)}}
+@keyframes glyphin{from{opacity:0;transform:scale(.75)}}
+@media (prefers-reduced-motion:reduce){#app.pgin>*,#app.pgin .hero .glyph,body::before{animation:none}#app{transition:none}}
+/* splash with the madrasah artwork */
+.spbg{background:radial-gradient(circle at 50% 30%,rgba(222,184,98,.18),transparent 50%),url(img/bg.jpg) center/cover,#2a0e3a!important;background-size:auto,cover,auto!important;inset:-6%!important;animation:spdrift 40s ease-in-out infinite alternate!important}
+@keyframes spdrift{to{transform:scale(1.08)}}
+.sp1 .lgm{width:min(52vw,220px);aspect-ratio:466/560;background:linear-gradient(170deg,#fff3cf,#f5d68c 40%,#c99a3c);-webkit-mask:url(icons/madrasah-logo.png) center/contain no-repeat;mask:url(icons/madrasah-logo.png) center/contain no-repeat;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.embw{position:relative;display:grid;place-items:center}
+.embw::before{content:"";position:absolute;width:min(56vw,230px);aspect-ratio:1;background:#f5d68c;opacity:0;-webkit-mask:url(img/o-mandala.png) center/contain no-repeat;mask:url(img/o-mandala.png) center/contain no-repeat;animation:mfade .8s 2.6s forwards,slowspin 50s linear infinite}
+@keyframes mfade{to{opacity:.22}}
+.hdc.ornc{--oc:#f5d68c}.hdc.ornc::before,.hdc.ornc::after{opacity:.7;width:40px;height:40px}
+.hdmoon{display:block;width:30px;height:30px;margin:0 auto .3rem;color:#f5d68c}
+@media print{body::before,body::after,main h1::after,.hero::after,.bulk{display:none}}
 </style>
 </head>
 <body>
@@ -2430,7 +2558,7 @@ function homePage(){
  const vb=(k,t)=>`<button data-act="hv" data-v="${k}" aria-pressed="${homeView===k}">${t}</button>`;
  const leg=REGKEYS.map(k=>`<span class="lg" ${rgS(k)}><i style="background:var(--rc)"></i>${T(REG[k])}</span>`).join("");
  const conf=CONF.map(p=>`<a class="lnk" href="#/compare/${p[0]}/${p[1]}"><span class="ar" lang="ar">${BY[p[0]].ar} · ${BY[p[1]].ar}</span></a>`).join(" ");
- return `<h1>${x.title}</h1><p class="muted">${x.intro}</p>
+ return `<h1>${x.title}</h1>${bulkHtml()}<p class="muted">${x.intro}</p>
  <div class="prog"><b>${rtt("ความคืบหน้า","Your progress")}</b><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${dn}"><i style="width:${Math.round(dn/tot*100)}%"></i></span><span>${dn} / ${tot} ${rtt("อักษร","letters")}</span></div>
  ${!IS_APP&&(IS_IOS||IS_AND)?`<a class="lnk insb" href="#/install">📲 ${rtt("ติดตั้งเป็นแอปบนหน้าจอมือถือ","Add this app to your home screen")}</a>`:""}
  ${mkOverview()}
@@ -3098,7 +3226,8 @@ function teachBox(prim,sec){
  const list=(a,cls,h)=>a.length?`<div class="kp ${cls}"><h3>${h} <span class="m">${a.length}</span></h3><ul>${a.slice(0,3).map(row).join("")}</ul>${a.length>3?`<details><summary class="m">${rtt("ดูเพิ่มอีก","Show")} ${a.length-3} ${rtt("ข้อ","more")}</summary><ul>${a.slice(3).map(row).join("")}</ul></details>`:""}</div>`:"";
  return `<section class="teach"><details class="tb"><summary><span class="tbtn">🎧 ${esc(btnLabel())}</span><span class="m">${P.length+S.length} ${rtt("คลิป","clips")} · ${mmss(all.reduce((a,c)=>a+c.dur,0))} ${rtt("นาที","min")}</span></summary>
  <div class="tbi">${mis.length||tip.length?`<div class="kps">${list(mis,"mis","⚠ "+rtt("ข้อผิดพลาดที่อาจารย์เตือน","Mistakes the teacher warns about"))}${list(tip,"tip","✓ "+rtt("วิธีที่ถูกต้อง","The correct way"))}</div>`:""}
- <div class="clth"><h3 class="clt">${rtt("คลิปเรื่องนี้","Clips on this topic")}</h3>${cgToggle()}</div>${clipsHtml(P,false)}
+ <div class="clth"><h3 class="clt">${rtt("คลิปเรื่องนี้","Clips on this topic")}</h3>${cgToggle()}</div>
+ ${P.length>1?`<button class="dlall lnk" data-act="dlall" data-ids="${P.map(c=>c.id).join(",")}">⬇ ${rtt(`โหลดรอไว้ทั้งหมด ${P.length} คลิป (~${mb(P.reduce((a,c)=>a+estBytes(c),0))} MB) แล้วเลื่อนดูหน้าอื่นได้`,`Download all ${P.length} clips`)}</button>`:""}${clipsHtml(P,false)}
  ${S.length?`<details class="rel"><summary>${rtt("คลิปภาพรวมที่เกี่ยวข้อง","Related overview clips")} (${S.length})</summary>${clipsHtml(S,true)}</details>`:""}</div></details></section>`;
 }
 function audioCount(prim){return CLIPS.filter(c=>c.sections.some(s=>prim.indexOf(s)>=0)).length}
@@ -3127,7 +3256,7 @@ function audioPage(f){
  const types=[["all",rtt("ทั้งหมด","All")]].concat(Object.keys(CTYPE).filter(t=>CLIPS.some(c=>c.type===t)).map(t=>[t,rtt(CTYPE[t][0],CTYPE[t][1])]));
  if(CLIPS.some(c=>c.sections.some(s=>s.indexOf("new:")===0)))types.push(["new",rtt("✦ หัวข้อที่ยังไม่มีในเว็บ","✦ Topics not yet on the site")]);
  const fi=f?secInfo(f):null;
- return `<h1>${rtt("บทเรียนเสียง","Audio lessons")}</h1>
+ return `<h1>${rtt("บทเรียนเสียง","Audio lessons")}</h1>${bulkHtml()}
  <p class="muted">${esc(AUDIO.course_title_th||"")} · ${esc(teacherName())} · ${CLIPS.length} ${rtt("คลิป","clips")} ${rtt("จาก","from")} ${(AUDIO.lectures||[]).length} ${rtt("บทเรียน","lectures")}</p>
  ${fi?`<p>${rtt("กรองเฉพาะ:","Filtered to:")} ${secChip(f)} <a class="lnk" href="#/audio">${rtt("ล้างตัวกรอง","Clear filter")}</a></p>`:""}
  <div class="tools"><input type="search" id="auq" value="${esc(auQ)}" placeholder="${rtt("ค้นหาในชื่อ สรุป ตัวอย่าง หรือข้อผิดพลาด…","Search titles, summaries, examples, mistakes…")}" autocomplete="off">
@@ -3603,13 +3732,15 @@ function memSheet(){
 function settingsPage(){
  const sw=PALS.map(p=>`<button class="swc${!SET.custom&&SET.pal===p[0]?" on":""}" data-act="pal" data-v="${p[0]}" style="--sw:${p[3]}" aria-pressed="${!SET.custom&&SET.pal===p[0]}"><i></i>${esc(rtt(p[1],p[2]))}</button>`).join("");
  const all=SIF.length+LET.length+RULES.length,dn=SIF.filter(s=>tqPassed("sifa:"+SIFID[s.key])).length+LET.filter(l=>tqPassed("letter:"+l.id)).length+RULES.filter(r=>tqPassed("rule:"+r[0])).length;
- return `<h1>⚙ ${rtt("ตั้งค่า","Settings")}</h1><p><a class="lnk" href="#/install">📲 ${rtt("วิธีติดตั้งเป็นแอปบนหน้าจอ (iPhone / Android / คอม)","How to install as an app")}</a></p><p class="m">${rtt("เวอร์ชันของหน้าเว็บ","Site version")}: <b>${APP_VER}</b></p>
+ return `<h1>⚙ ${rtt("ตั้งค่า","Settings")}</h1>${bulkHtml()}<p><a class="lnk" href="#/install">📲 ${rtt("วิธีติดตั้งเป็นแอปบนหน้าจอ (iPhone / Android / คอม)","How to install as an app")}</a></p><p class="m">${rtt("เวอร์ชันของหน้าเว็บ","Site version")}: <b>${APP_VER}</b></p>
  <section><h2>${rtt("สีของเว็บไซต์","Colour theme")}</h2><div class="sws2">${sw}
  <label class="swc${SET.custom?" on":""}"><input type="color" id="pcol" value="${SET.custom||"#5e2a73"}"> ${rtt("เลือกสีเอง","Custom colour")}</label></div>
  <p class="row"><button data-act="theme">${theme==="dark"?rtt("☀ โหมดสว่าง","☀ Light mode"):rtt("🌙 โหมดมืด","🌙 Dark mode")}</button></p></section>
  <section><h2>${rtt("เกณฑ์ผ่านแบบทดสอบ","Quiz pass mark")}</h2>
  <p><label>${rtt("ต้องได้อย่างน้อย","Minimum score")} <input type="range" id="spass" min="50" max="100" step="5" value="${SET.pass}"> <b id="spv">${SET.pass}%</b></label></p>
  <p><label>${rtt("ระดับต่ำสุดที่นับว่า “เรียนแล้ว”","Lowest level that counts as learned")} <select id="slv">${LV.map(x=>`<option value="${x[0]}"${SET.minLv===x[0]?" selected":""}>${x[4]} ${rtt(x[1],x[2])}</option>`).join("")}</select></label></p>
+ <p><button data-act="spset" aria-pressed="${SET.splash!==false}">${SET.splash!==false?"✓ แสดงหน้าต้อนรับและฮะดีษทุกครั้งที่เปิดแอป":"หน้าต้อนรับ: ปิดอยู่"}</button> <button data-act="spshow">ดูหน้าต้อนรับ</button></p>
+ <p id="astore" class="m">${CAN_CACHE?"กำลังนับไฟล์เสียงที่เก็บไว้ในเครื่อง…":""}</p>
  <p><button data-act="rmset" aria-pressed="${SET.remind!==false}">${SET.remind!==false?rtt("✓ แจ้งเตือนหัวข้อที่ควรทบทวนเมื่อเปิดเว็บ","✓ Remind me what to review when I open the site"):rtt("แจ้งเตือนหัวข้อที่ควรทบทวน: ปิดอยู่","Review reminder: off")}</button></p>
  <p class="m">${rtt("ความคืบหน้า (เครื่องหมาย ✓ ในหน้าอักษรและหลักตัจญ์วีด) จะขึ้นเมื่อทำแบบทดสอบผ่านเกณฑ์นี้เท่านั้น","Progress ticks on letters and rules appear only after passing a quiz at this mark.")}</p></section>
  <section><h2>${rtt("ความคืบหน้า","Progress")}</h2><p>${rtt("ผ่านแล้ว","Passed")} <b>${dn}</b> / ${all} ${rtt("หัวข้อ","topics")}</p>
@@ -3765,7 +3896,7 @@ function forgetSvg(){
 }
 
 /* ---------- backup ---------- */
-const APP_VER="2026-12-08 v8";
+const APP_VER="2026-12-08 v10";
 const BK_KEYS=["mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
 function bkData(){const o={app:"makharij-tajweed",v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.data[k]=v}catch(e){}});return o}
 function bkRestore(o){
@@ -3800,71 +3931,293 @@ function showReminder(force){
 const dueBadge=()=>{const n=dueTopics().length;return n?` <span class="nbad">${n}</span>`:""};
 
 
-/* ---------- one shared audio player for the teacher's clips ----------
-   Phones (iPhone especially) struggle with many <audio> tags on one page.
-   Here there is a single Audio object: a clip is fetched only when you press ▶,
-   it keeps playing when you move to another page, and the load % is always shown. */
+/* ---------- teacher-audio player v2: download first, then play ----------
+   Why it froze on phones: the clip was streamed piece by piece; iPhone Safari often
+   stalls such streams, and every page change started over. Now each clip is downloaded
+   whole in the background (up to 3 at once), shown with a %, kept on the phone
+   (Cache Storage) and then played from the phone. You can queue many clips and keep
+   browsing other pages while they load. */
 const PL=new Audio();PL.preload="auto";
-let plId="",plRate=1;
+let plId="",plRate=1,plState="idle",plWant="",plUrl="",plUnlocked=false;
 try{plRate=+(localStorage.getItem("mk-rate")||1)||1}catch(e){}
 const clipById=id=>CLIPS.find(c=>c.id===id);
-function loadBox(c){return `<div class="ald idle" data-lid="${c.id}"><span class="aldb"><i></i></span><span class="aldt">${rtt("ยังไม่ได้โหลด · กด ▶ เพื่อเริ่ม","Not loaded · press ▶")}</span></div>`}
+const ACACHE="tajweed-audio-v1",DLMAX=3;
+const CAN_CACHE=("caches" in window)&&location.protocol.indexOf("http")===0;
+const DL={},DLQ=[];let DLN=0;
+const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+const mb=b=>(b/1048576).toFixed(1);
+const estBytes=c=>Math.round((c.dur||60)*6000);      /* 48 kbps ≈ 6 kB per second */
+
+function dlStart(id,front){
+ const d=DL[id];
+ if(d&&d.st==="q"&&front){const i=DLQ.indexOf(id);if(i>0){DLQ.splice(i,1);DLQ.unshift(id)}return}   /* wanted now: jump the queue */
+ if(d&&(d.st==="q"||d.st==="dl"||d.st==="ok"))return;
+ DL[id]={st:"q",got:0,tot:0};
+ front?DLQ.unshift(id):DLQ.push(id);dlUI(id);dlPump();
+}
+function dlPump(){while(DLN<DLMAX&&DLQ.length){const id=DLQ.shift();DLN++;dlRun(id).finally(()=>{DLN--;dlPump();dlPill()})}dlPill()}
+async function dlRun(id){
+ const c=clipById(id),d=DL[id];if(!c){d.st="err";return}
+ d.st="dl";dlUI(id);
+ try{
+  if(CAN_CACHE){const ca=await caches.open(ACACHE),hit=await ca.match(c.file);
+   if(hit){d.st="ok";d.saved=1;
+    if(plWant===id){d.blob=await hit.blob();d.got=d.tot=d.blob.size}else{d.got=d.tot=d.tot||estBytes(c)}   /* not playing now: leave it in storage, not in memory */
+    return dlDone(id)}}
+  const res=await fetch(c.file);if(!res.ok)throw new Error("http "+res.status);
+  d.tot=+(res.headers.get("content-length")||0)||estBytes(c);
+  const parts=[],rd=res.body&&res.body.getReader?res.body.getReader():null;
+  if(rd){let last=0;for(;;){const r=await rd.read();if(r.done)break;parts.push(r.value);d.got+=r.value.length;const n=Date.now();if(n-last>250){last=n;dlUI(id)}}}
+  else{const b=await res.arrayBuffer();parts.push(b);d.got=b.byteLength}
+  d.blob=new Blob(parts,{type:"audio/mpeg"});d.tot=d.got;d.st="ok";
+  if(CAN_CACHE){try{const ca=await caches.open(ACACHE);await ca.put(c.file,new Response(d.blob,{headers:{"content-type":"audio/mpeg","content-length":String(d.blob.size)}}));d.saved=1}catch(e){d.nosave=1}}
+  if(d.saved&&plWant!==id&&plId!==id)d.blob=null;   /* saved on the phone: free the memory (matters on iPhone) */
+  dlDone(id);
+ }catch(e){
+  if(location.protocol==="file:"){d.st="stream";dlUI(id);if(plWant===id){plWant="";plPlay(id,c.file)}return}   /* opened from a file on the computer: stream instead */
+  d.st="err";dlUI(id);if(plWant===id){plWant="";plState="err";plUI()}
+ }
+}
+function dlDone(id){dlUI(id);dlPill();if(plWant===id){plWant="";plPlay(id)}}
+function dlAll(ids){ids.forEach(id=>dlStart(id,false))}
+
+/* ----- playback ----- */
+function plUnlock(){ /* iPhone only lets a page play sound that started from a tap: play a silent sound inside the tap */
+ if(plUnlocked)return;plUnlocked=true;try{PL.src=SILENT;PL.play().catch(()=>{})}catch(e){}
+}
+function plPlay(id,src){
+ const d=DL[id];
+ Object.keys(DL).forEach(k=>{if(k!==id&&DL[k].saved&&DL[k].blob)DL[k].blob=null});   /* keep only the clip being played in memory */
+ if(plUrl){URL.revokeObjectURL(plUrl);plUrl=""}
+ if(!src&&d&&d.blob){plUrl=URL.createObjectURL(d.blob);src=plUrl}
+ plId=id;PL.src=src;PL.playbackRate=plRate;try{PL.defaultPlaybackRate=plRate}catch(e){}
+ plState="wait";plUI();
+ PL.play().then(()=>{plState="play";plUI()}).catch(()=>{plState=PL.error?"err":"ready";plUI()});
+ const c=clipById(id);
+ if(c&&"mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:rtt(c.title_th,c.title_en||c.title_th),artist:teacherName(),album:rtt("บทเรียนที่ ","Lecture ")+c.lecture})}catch(e){}}
+}
+function plStart(id,at){
+ const c=clipById(id);if(!c)return;
+ if(id===plId&&(plState==="play"||plState==="pause"||plState==="ready")){if(PL.paused){PL.play().then(()=>{plState="play";plUI()}).catch(()=>{})}else PL.pause();return}
+ if(id===plId&&plState==="wait"){plWant="";plId="";plState="idle";plUI();return}   /* tap again while waiting = cancel waiting */
+ const d=DL[id];
+ if(d&&d.st==="ok"&&d.blob){plPlay(id);if(at)PL.currentTime=at;return}
+ if(d&&d.st==="ok"&&d.saved&&CAN_CACHE){   /* already on the phone: read it from storage (fast, no internet) */
+  plUnlock();PL.pause();plId=id;plWant=id;plState="wait";plUI();
+  caches.open(ACACHE).then(ca=>ca.match(c.file)).then(r=>r?r.blob():null).then(b=>{
+   if(plWant!==id)return;
+   if(b&&b.size){d.blob=b;d.got=d.tot=b.size;plWant="";plPlay(id);if(at)try{PL.currentTime=at}catch(e){}}
+   else{delete DL[id];dlStart(id,true)}   /* the phone removed it: download again */
+  }).catch(()=>{if(plWant===id){delete DL[id];dlStart(id,true)}});
+  return}
+ if(d&&d.st==="stream"){plPlay(id,c.file);return}
+ plUnlock();
+ PL.pause();plId=id;plWant=id;plState="wait";dlStart(id,true);plUI();
+}
+function plClose(){PL.pause();plWant="";plId="";plState="idle";plUI()}
+PL.addEventListener("playing",()=>{if(plId){plState="play";plUI()}});
+PL.addEventListener("pause",()=>{if(plId&&plState==="play"){plState="pause";plUI()}});
+PL.addEventListener("ended",()=>{if(plId){plState="pause";plUI()}});
+PL.addEventListener("error",()=>{if(plId&&PL.src&&PL.src.indexOf("data:")!==0){plState="err";plUI()}});
+let plTick=0;PL.addEventListener("timeupdate",()=>{const n=Date.now();if(n-plTick<400)return;plTick=n;plUI()});
+
+/* ----- UI ----- */
+function loadBox(c){return `<div class="ald idle" data-lid="${c.id}"><span class="aldb"><i></i></span><span class="aldt"></span><button class="dlb" data-act="dl" data-id="${c.id}" title="${rtt("โหลดรอไว้","Download")}">⬇</button></div>`}
 function playerUI(c){
  return `<div class="cp" data-cid="${c.id}"><button class="cpb" data-act="cplay" data-id="${c.id}" aria-label="${rtt("เล่น","Play")}">▶</button>
- <div class="cpm"><div class="cptr"><span class="cpbuf"></span><span class="cppos"></span><input type="range" class="cps" data-id="${c.id}" min="0" max="${Math.round(c.dur)}" step="1" value="0" aria-label="${rtt("ตำแหน่ง","Position")}"></div>
+ <div class="cpm"><div class="cptr"><span class="cppos"></span><input type="range" class="cps" data-id="${c.id}" min="0" max="${Math.round(c.dur)}" step="1" value="0" aria-label="${rtt("ตำแหน่ง","Position")}"></div>
  <span class="cpt"><span class="cur">0:00</span> / ${mmss(c.dur)}</span></div>
  <span class="rates">${[0.75,1,1.25].map(v=>`<button data-act="rate" data-v="${v}" aria-pressed="${v===plRate}">${v}×</button>`).join("")}</span></div>
  ${loadBox(c)}`;
 }
-function plLoaded(){
- const d=isFinite(PL.duration)&&PL.duration>0?PL.duration:((clipById(plId)||{}).dur||0);if(!d)return 0;
- let got=0;for(let i=0;i<PL.buffered.length;i++)got+=PL.buffered.end(i)-PL.buffered.start(i);
- return Math.min(100,Math.round(got/d*100));
+function dlText(c,d){
+ if(!d)return [0,"idle",rtt("กด ▶ เพื่อฟัง หรือ ⬇ เพื่อโหลดรอไว้","▶ to listen · ⬇ to download for later")];
+ const p=d.tot?Math.min(100,Math.round(d.got/d.tot*100)):0;
+ if(d.st==="q")return [0,"wait",rtt("⏳ รอคิวโหลด… (โหลดพร้อมกันได้ 3 คลิป)","⏳ Queued…")];
+ if(d.st==="dl"&&!d.got)return [0,"wait",rtt("⬇ กำลังเชื่อมต่อ… เลื่อนไปดูหน้าอื่นได้ ระบบโหลดต่อให้","⬇ Connecting…")];
+ if(d.st==="dl")return [p,"wait",rtt(`⬇ กำลังโหลด ${p}% · ${mb(d.got)}/${mb(d.tot)} MB · เลื่อนไปดูหน้าอื่นได้ ระบบโหลดต่อให้`,`⬇ Loading ${p}% · you can browse other pages meanwhile`)];
+ if(d.st==="ok")return [100,"ok",rtt(`✓ โหลดแล้ว พร้อมฟังทันที${d.saved?" · เก็บไว้ในเครื่องแล้ว":""}`,`✓ Ready${d.saved?" · saved on this device":""}`)];
+ if(d.st==="stream")return [0,"ok",rtt("เล่นแบบสตรีม (เปิดจากไฟล์ในเครื่อง)","Streaming")];
+ return [100,"err",rtt("โหลดไม่สำเร็จ แตะ ⬇ เพื่อลองใหม่","Failed. Tap ⬇ to retry")];
 }
-let plState="idle";      /* idle | wait | play | pause | err */
-function plUI(){
- const pct=plLoaded(),c=clipById(plId),d=c?(isFinite(PL.duration)&&PL.duration>0?PL.duration:c.dur):0;
- document.querySelectorAll(".cp").forEach(el=>{const on=el.dataset.cid===plId;el.classList.toggle("on",on);
-  const b=el.querySelector(".cpb");b.textContent=on&&(plState==="play"||plState==="wait")?"❚❚":"▶";b.classList.toggle("spin",on&&plState==="wait");
-  if(on&&d){el.querySelector(".cpbuf").style.width=pct+"%";el.querySelector(".cppos").style.width=Math.min(100,PL.currentTime/d*100)+"%";
-   const r=el.querySelector(".cps");if(document.activeElement!==r)r.value=Math.floor(PL.currentTime);el.querySelector(".cur").textContent=mmss(PL.currentTime)}
-  else if(!on){el.querySelector(".cpbuf").style.width="0";el.querySelector(".cppos").style.width="0";el.querySelector(".cur").textContent="0:00";el.querySelector(".cps").value=0}});
- document.querySelectorAll(".mp .cpb").forEach(b=>{const on=b.dataset.id===plId;b.textContent=on&&(plState==="play"||plState==="wait")?"❚❚":"▶";b.classList.toggle("spin",on&&plState==="wait")});
- document.querySelectorAll(".ald[data-lid]").forEach(box=>{
-  const on=box.dataset.lid===plId,bar=box.querySelector("i"),txt=box.querySelector(".aldt");
-  if(!on){box.className="ald idle";bar.style.width="0";txt.textContent=rtt("ยังไม่ได้โหลด · กด ▶ เพื่อเริ่ม","Not loaded · press ▶");return}
-  box.className="ald "+(plState==="err"?"err":plState==="wait"?"wait":"ok");bar.style.width=(plState==="err"?100:pct)+"%";
-  txt.textContent=plState==="err"?rtt("โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกด ▶ อีกครั้ง","Could not load. Check your connection and press ▶ again.")
-   :plState==="wait"?rtt(`⏳ กำลังโหลดเสียง ${pct}% · กรุณารอสักครู่ อย่าเพิ่งกดไปหน้าอื่น`,`⏳ Loading ${pct}% · please wait, don't leave the page yet`)
-   :pct>=99?rtt("✓ โหลดครบแล้ว","✓ Fully loaded"):rtt(`${plState==="play"?"▶ กำลังเล่น":"❚❚ หยุดชั่วคราว"} · โหลดแล้ว ${pct}%`,`${plState==="play"?"▶ Playing":"❚❚ Paused"} · loaded ${pct}%`)});
- /* now-playing bar: keeps the clip under your thumb on every page */
- let bar=document.getElementById("npb");
- if(!c){if(bar)bar.remove();return}
- if(!bar){bar=document.createElement("div");bar.id="npb";document.body.appendChild(bar)}
- bar.className=plState;
- bar.innerHTML=`<button class="cpb" data-act="cplay" data-id="${c.id}">${plState==="play"||plState==="wait"?"❚❚":"▶"}</button>
- <div class="npt"><b>${esc(rtt(c.title_th,c.title_en||c.title_th))}</b><span class="npl"><span class="cpbuf" style="width:${pct}%"></span><span class="cppos" style="width:${d?Math.min(100,PL.currentTime/d*100):0}%"></span></span>
- <span class="m">${plState==="wait"?rtt(`⏳ กำลังโหลด ${pct}% · รอสักครู่ อย่าเพิ่งเปลี่ยนหน้า`,`⏳ Loading ${pct}%…`):plState==="err"?rtt("โหลดไม่สำเร็จ","Failed to load"):`${mmss(PL.currentTime)} / ${mmss(d)} · ${rtt("โหลดแล้ว","loaded")} ${pct}%`}</span></div>
- <button class="npg" data-act="npgo" data-id="${c.id}" title="${rtt("ไปที่คลิป","Go to clip")}">↗</button><button class="npx" data-act="npclose" aria-label="${rtt("ปิด","Close")}">✕</button>`;
-}
-let plTick=0;
-["waiting","stalled","loadstart"].forEach(ev=>PL.addEventListener(ev,()=>{if(!PL.paused||ev==="loadstart"){plState="wait";plUI()}}));
-["playing"].forEach(ev=>PL.addEventListener(ev,()=>{plState="play";plUI()}));
-PL.addEventListener("pause",()=>{if(plState!=="err"&&!PL.error){plState="pause";plUI()}});
-PL.addEventListener("ended",()=>{plState="pause";plUI()});
-PL.addEventListener("error",()=>{if(plId){plState="err";plUI()}});
-["progress","timeupdate","loadedmetadata","canplay"].forEach(ev=>PL.addEventListener(ev,()=>{const n=Date.now();if(ev==="timeupdate"&&n-plTick<500)return;plTick=n;
- if(ev==="canplay"&&plState==="wait"&&!PL.paused)plState="play";plUI()}));
-function plStart(id,at){
+function dlUI(id){
  const c=clipById(id);if(!c)return;
- if(id===plId){if(PL.paused){plState="wait";plUI();PL.play().catch(()=>{plState=PL.error?"err":"pause";plUI()})}else PL.pause();return}
- plId=id;plState="wait";PL.src=c.file;PL.playbackRate=plRate;try{PL.defaultPlaybackRate=plRate}catch(e){}
- if(at){const go=()=>{PL.currentTime=at;PL.removeEventListener("loadedmetadata",go)};PL.addEventListener("loadedmetadata",go)}
- plUI();
- PL.play().catch(()=>{plState=PL.error?"err":"pause";plUI()});   /* must start inside the tap on iPhone */
- if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:rtt(c.title_th,c.title_en||c.title_th),artist:teacherName(),album:rtt("บทเรียนที่ ","Lecture ")+c.lecture})}catch(e){}}
+ const [p,cls,t]=dlText(c,DL[id]);
+ document.querySelectorAll(`.ald[data-lid="${id}"]`).forEach(box=>{box.className="ald "+cls;box.querySelector("i").style.width=p+"%";box.querySelector(".aldt").textContent=t;
+  const b=box.querySelector(".dlb");if(b){const st=DL[id]&&DL[id].st;b.hidden=st==="ok"||st==="dl"||st==="q"||st==="stream"}});
+ if(id===plId)plUI();else dlPill();
 }
-function plClose(){PL.pause();PL.removeAttribute("src");try{PL.load()}catch(e){}plId="";plState="idle";plUI()}
+function dlPill(){
+ bulkUI();
+ const act=Object.keys(DL).filter(k=>DL[k].st==="q"||DL[k].st==="dl");
+ let el=document.getElementById("dlp");
+ if(!act.length){if(el)el.remove();return}
+ if(!el){el=document.createElement("div");el.id="dlp";document.body.appendChild(el)}
+ const got=act.reduce((a,k)=>a+DL[k].got,0),tot=act.reduce((a,k)=>a+(DL[k].tot||estBytes(clipById(k)||{})),0);
+ if(BULK){const b=bulkStat();el.innerHTML=`⬇ ${rtt("โหลดทั้งหมด","All audio")} ${b.ok}/${b.n} · ${b.pc}%`;return}
+ el.innerHTML=`⬇ ${rtt("กำลังโหลด","Loading")} ${act.length} ${rtt("คลิป","clip(s)")} · ${tot?Math.round(got/tot*100):0}%`;
+}
+function npbBuild(){
+ let bar=document.getElementById("npb");if(bar)return bar;
+ bar=document.createElement("div");bar.id="npb";
+ bar.innerHTML=`<button class="cpb" data-act="npplay">▶</button><div class="npt"><b></b><span class="npl"><span class="cppos"></span><span class="npdl"></span></span><span class="m"></span></div>
+ <button class="npg" data-act="npgo" title="${rtt("ไปที่คลิป","Go to clip")}">↗</button><button class="npx" data-act="npclose" aria-label="${rtt("ปิด","Close")}">✕</button>`;
+ document.body.appendChild(bar);return bar;
+}
+function plUI(){
+ const c=clipById(plId),d=c?DL[plId]:null,dur=c?(isFinite(PL.duration)&&PL.duration>0&&PL.src.indexOf("data:")!==0?PL.duration:c.dur):0;
+ const playing=plState==="play";
+ document.querySelectorAll(".cp").forEach(el=>{const on=el.dataset.cid===plId;el.classList.toggle("on",on);
+  const b=el.querySelector(".cpb");b.textContent=on&&(playing||plState==="wait")?"❚❚":"▶";b.classList.toggle("spin",on&&plState==="wait");
+  const pos=el.querySelector(".cppos"),r=el.querySelector(".cps"),cur=el.querySelector(".cur");
+  if(on&&dur&&plState!=="wait"){pos.style.width=Math.min(100,PL.currentTime/dur*100)+"%";if(document.activeElement!==r)r.value=Math.floor(PL.currentTime);cur.textContent=mmss(PL.currentTime)}
+  else{pos.style.width="0";r.value=0;cur.textContent="0:00"}});
+ document.querySelectorAll(".mp .cpb").forEach(b=>{const on=b.dataset.id===plId;b.textContent=on&&(playing||plState==="wait")?"❚❚":"▶";b.classList.toggle("spin",on&&plState==="wait")});
+ if(!c){const bar=document.getElementById("npb");if(bar)bar.remove();dlPill();return}
+ const bar=npbBuild();bar.className=plState;
+ bar.querySelector(".cpb").textContent=playing||plState==="wait"?"❚❚":"▶";bar.querySelector(".npg").dataset.id=plId;
+ bar.querySelector("b").textContent=rtt(c.title_th,c.title_en||c.title_th);
+ const p=d&&d.tot?Math.min(100,Math.round(d.got/d.tot*100)):0;
+ bar.querySelector(".npdl").style.width=(plState==="wait"?p:0)+"%";
+ bar.querySelector(".cppos").style.width=(dur&&plState!=="wait"?Math.min(100,PL.currentTime/dur*100):0)+"%";
+ bar.querySelector(".m").textContent=plState==="wait"?(d&&d.st==="dl"?rtt(`⬇ กำลังโหลด ${p}% · จะเล่นเองเมื่อโหลดเสร็จ`,`⬇ Loading ${p}% · plays when ready`):rtt("⏳ กำลังเตรียมเสียง…","⏳ Preparing…"))
+  :plState==="err"?rtt("โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่","Failed to load")
+  :plState==="ready"?rtt("✓ โหลดเสร็จ กด ▶ เพื่อฟัง","✓ Ready, press ▶")
+  :`${mmss(PL.currentTime)} / ${mmss(dur)}`;
+ dlPill();
+}
+function plRefresh(){Object.keys(DL).forEach(id=>dlUI(id));plUI();
+ document.querySelectorAll(".ald[data-lid]").forEach(box=>{if(!DL[box.dataset.lid]){const t=dlText(null,null);box.querySelector(".aldt").textContent=t[2]}})}
+async function audioStore(){   /* count only: reading every file back would be slow on phones */
+ if(!CAN_CACHE)return null;
+ try{const ca=await caches.open(ACACHE),ks=await ca.keys();let sz=0;
+  const byUrl={};CLIPS.forEach(c=>{try{byUrl[new URL(c.file,location.href).href]=c}catch(e){}});
+  ks.forEach(k=>{const c=byUrl[k.url];sz+=c?((DL[c.id]&&DL[c.id].tot)||estBytes(c)):0});
+  return {n:ks.length,sz}}catch(e){return null}
+}
+
+/* ---------- keep everything on this device (one tap) ----------
+   Downloads every teacher clip + the page's pictures into the phone's storage.
+   Files are written to storage and NOT kept in memory, so even ~180 clips do not
+   overload an iPhone. Later, a clip plays straight from the phone: no waiting, no freezing. */
+const SWCACHE="tajweed-v3";
+const ASSETS=["./","./index.html","./manifest.webmanifest","./audio/manifest.js","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./icons/madrasah-logo.png",
+ "./img/bg.jpg","./img/bg-g.jpg","./img/o-arch.png","./img/o-corner.png","./img/o-star8.png","./img/o-moon.png","./img/o-book.png","./img/o-fleur.png","./img/o-mandala.png","./img/o-swirl.png","./img/o-cal1.png","./img/o-plaque.png"];
+let BULK=false,bulkScanned=false,bulkAssets=0;
+try{BULK=localStorage.getItem("mk-bulk")==="1"}catch(e){}
+function bulkStat(){
+ let ok=0,act=0,err=0,got=0,tot=0;
+ CLIPS.forEach(c=>{const d=DL[c.id],e=estBytes(c);
+  if(d&&d.st==="ok"&&d.saved){ok++;got+=d.tot||e;tot+=d.tot||e}
+  else if(d&&d.nosave){err++;tot+=e}
+  else if(d&&(d.st==="dl"||d.st==="q")){act++;got+=d.got||0;tot+=d.tot||e}
+  else{if(d&&d.st==="err")err++;tot+=e}});
+ return {n:CLIPS.length,ok,act,err,got,tot,pc:tot?Math.min(100,Math.floor(got/tot*100)):0,done:CLIPS.length>0&&ok===CLIPS.length};
+}
+async function bulkScan(){   /* which clips are already on this phone? */
+ if(!CAN_CACHE||!CLIPS.length){bulkScanned=true;return}
+ try{const ca=await caches.open(ACACHE),ks=await ca.keys(),have=new Set(ks.map(k=>k.url));
+  CLIPS.forEach(c=>{let u="";try{u=new URL(c.file,location.href).href}catch(e){}
+   if(have.has(u)&&!(DL[c.id]&&DL[c.id].st==="ok")){const e=estBytes(c);DL[c.id]={st:"ok",saved:1,got:e,tot:e}}});
+ }catch(e){}
+ bulkScanned=true;
+ if(BULK&&!bulkStat().done)bulkStart(true);else{bulkUI();Object.keys(DL).forEach(dlUI)}
+}
+function bulkStart(resume){
+ if(!CAN_CACHE)return;
+ BULK=true;try{localStorage.setItem("mk-bulk","1")}catch(e){}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   /* ask the phone not to clear these files */
+ caches.open(SWCACHE).then(ca=>Promise.all(ASSETS.map(a=>ca.add(a).then(()=>bulkAssets++).catch(()=>{})))).then(bulkUI);
+ CLIPS.forEach(c=>{const d=DL[c.id];if(!d||d.st==="err"||d.st==="idle"){dlStart(c.id,false);DL[c.id].bulk=1}});
+ bulkUI();
+}
+function bulkPause(){
+ BULK=false;try{localStorage.setItem("mk-bulk","0")}catch(e){}
+ for(let i=DLQ.length-1;i>=0;i--){const id=DLQ[i];if(DL[id]&&DL[id].bulk&&id!==plWant){DLQ.splice(i,1);delete DL[id];dlUI(id)}}
+ bulkUI();
+}
+function bulkHtml(){
+ if(!CLIPS.length)return "";
+ return `<div class="bulk ornc" id="bulk" aria-live="polite">${bulkInner()}</div>`;
+}
+function bulkInner(){
+ const s=bulkStat(),size=mb(CLIPS.reduce((a,c)=>a+estBytes(c),0));
+ const ic=s.done?`<span class="bkok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>`:`<span class="bkic orn" style="--m:url(img/o-book.png)" aria-hidden="true"></span>`;
+ if(!CAN_CACHE)return `${ic}<div class="bkm"><b>${rtt("โหลดเสียงทั้งหมดเก็บไว้ในเครื่อง","Keep all audio on this device")}</b><p class="m">${rtt("ใช้ได้เมื่อเปิดผ่านลิงก์เว็บ (https://…) หรือจากไอคอนบนหน้าจอเท่านั้น · ตอนนี้เปิดจากไฟล์ในเครื่อง เสียงจะเล่นแบบสตรีม","Works only when opened from the web link or the home-screen icon.")}</p></div>`;
+ if(!bulkScanned)return `${ic}<div class="bkm"><b>${rtt("กำลังตรวจไฟล์ในเครื่อง…","Checking this device…")}</b></div>`;
+ if(s.done)return `${ic}<div class="bkm"><b>${rtt("โหลดแล้ว ✓ เสียงอาจารย์ครบทุกคลิปอยู่ในเครื่องนี้","Downloaded ✓ All teacher audio is on this device")}</b><p class="m">${rtt(`${s.n} คลิป · ประมาณ ${mb(s.tot)} MB · กดฟังได้ทันที ไม่ต้องรอโหลด ใช้ได้แม้ไม่มีอินเทอร์เน็ต`,`${s.n} clips · ~${mb(s.tot)} MB · plays instantly, even offline`)}</p></div>`;
+ const run=BULK&&(s.act>0);
+ const bar=`<div class="bkbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pc}"><i style="width:${s.pc}%"></i></div><span class="bkt">${s.ok} / ${s.n} ${rtt("คลิป","clips")} · ${s.pc}%${s.err?` · <span class="bad">${rtt("ไม่สำเร็จ","failed")} ${s.err}</span>`:""}</span>`;
+ return `${ic}<div class="bkm"><b>${run?rtt("กำลังโหลดเสียงทั้งหมดเก็บไว้ในเครื่อง…","Downloading all audio…"):rtt("แนะนำ: โหลดเสียงทั้งหมดเก็บไว้ในเครื่อง","Recommended: keep all audio on this device")}</b>
+ <p class="m">${run?rtt("เปิดแอปค้างไว้จนเสร็จ (ปิดหน้าจอได้ แต่อย่าปิดแอป) · ระหว่างนี้เรียนหน้าอื่นได้ตามปกติ · ถ้าปิดไปก่อน เปิดใหม่จะโหลดต่อจากเดิม","Keep the app open until done. You can keep studying meanwhile."):rtt(`ตัวเลือกนี้ทำให้เจอปัญหาตอนใช้น้อยลงมาก ไม่ค่อยค้าง กดฟังแล้วเล่นทันที และใช้ได้แม้ไม่มีเน็ต · ใช้พื้นที่ประมาณ ${size} MB · แนะนำให้ต่อ Wi-Fi`,`Far fewer problems and almost no freezing: clips play instantly, even offline. Uses about ${size} MB. Wi-Fi recommended.`)}</p>
+ ${s.ok||run?bar:""}</div>
+ <button class="bkbtn${run?" on":""}" data-act="${run?"bulkpause":"bulk"}">${run?rtt("❚❚ หยุดไว้ก่อน","❚❚ Pause"):s.ok?rtt(`⬇ โหลดต่อ (เหลือ ${s.n-s.ok} คลิป)`,`⬇ Continue (${s.n-s.ok} left)`):rtt(`⬇ โหลดทั้งหมด (~${size} MB)`,`⬇ Download all (~${size} MB)`)}</button>`;
+}
+let bulkT=0,bulkWasDone=null;
+function bulkUI(){
+ const els=document.querySelectorAll(".bulk");if(!els.length)return;
+ const n=Date.now();if(n-bulkT<300){clearTimeout(bulkUI.t);bulkUI.t=setTimeout(bulkUI,320);return}bulkT=n;
+ const s=bulkStat();
+ if(s.done&&BULK){BULK=false;try{localStorage.setItem("mk-bulk","0")}catch(e){}}
+ const h=bulkInner();
+ els.forEach(el=>{el.classList.toggle("done",s.done);el.classList.toggle("pop",s.done&&bulkWasDone===false);el.innerHTML=h});
+ bulkWasDone=s.done;
+}
+
+/* ---------- welcome screen: madrasah logo → app emblem → a short hadith ---------- */
+/* Short, well-known authentic hadith. The Thai is a meaning-translation; check with your teacher. */
+const HADITH=[
+ {t:"อัลกุรอาน",ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",th:"ผู้ที่ดีที่สุดในหมู่พวกท่าน คือผู้ที่เรียนอัลกุรอานและสอนอัลกุรอาน",src:"อัลบุคอรี 5027"},
+ {t:"อัลกุรอาน",ar:"الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ",th:"ผู้ที่อ่านอัลกุรอานได้คล่องจะอยู่ร่วมกับมลาอิกะฮ์ผู้มีเกียรติและดีงาม ส่วนผู้ที่อ่านอย่างติดขัดและรู้สึกยากลำบาก เขาจะได้รับสองผลบุญ",src:"มุสลิม 798"},
+ {t:"อัลกุรอาน",ar:"اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ",th:"จงอ่านอัลกุรอานเถิด เพราะในวันกิยามะฮ์ อัลกุรอานจะมาเป็นผู้ช่วยเหลือ (ชะฟาอะฮ์) แก่ผู้ที่อยู่กับมัน",src:"มุสลิม 804"},
+ {t:"อัลกุรอาน",ar:"مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا",th:"ผู้ใดอ่านอักษรหนึ่งจากคัมภีร์ของอัลลอฮ์ เขาจะได้หนึ่งความดี และหนึ่งความดีนั้นเท่ากับสิบเท่า",src:"อัตติรมิซี 2910"},
+ {t:"การท่องจำ",ar:"يُقَالُ لِصَاحِبِ الْقُرْآنِ: اقْرَأْ وَارْتَقِ وَرَتِّلْ كَمَا كُنْتَ تُرَتِّلُ فِي الدُّنْيَا، فَإِنَّ مَنْزِلَكَ عِنْدَ آخِرِ آيَةٍ تَقْرَؤُهَا",th:"จะมีเสียงกล่าวแก่ผู้ที่อยู่กับอัลกุรอานว่า จงอ่านและไต่ระดับขึ้นไป และอ่านอย่างตัรตีลเหมือนที่เคยอ่านในโลกดุนยา เพราะที่พำนักของท่านอยู่ที่อายะฮ์สุดท้ายที่ท่านอ่าน",src:"อบูดาวูด 1464 · อัตติรมิซี 2914"},
+ {t:"การทบทวน",ar:"تَعَاهَدُوا الْقُرْآنَ، فَوَالَّذِي نَفْسِي بِيَدِهِ لَهُوَ أَشَدُّ تَفَصِّيًا مِنَ الْإِبِلِ فِي عُقُلِهَا",th:"จงหมั่นทบทวนอัลกุรอาน ขอสาบานด้วยพระองค์ผู้ทรงครองชีวิตฉัน อัลกุรอานหลุดหายง่ายยิ่งกว่าอูฐที่หลุดจากเชือกผูก",src:"อัลบุคอรี 5033"},
+ {t:"การทำความดีสม่ำเสมอ",ar:"أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",th:"การงานที่อัลลอฮ์ทรงรักที่สุด คือการงานที่ทำสม่ำเสมอ แม้จะเพียงเล็กน้อย",src:"อัลบุคอรี 6464 · มุสลิม 783"},
+ {t:"ความรู้",ar:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",th:"ผู้ใดเดินบนเส้นทางเพื่อแสวงหาความรู้ อัลลอฮ์จะทรงทำให้เส้นทางสู่สวรรค์ง่ายดายสำหรับเขา",src:"มุสลิม 2699"},
+ {t:"ความรู้",ar:"مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",th:"ผู้ใดที่อัลลอฮ์ทรงประสงค์ความดีแก่เขา พระองค์จะทรงให้เขาเข้าใจในศาสนา",src:"อัลบุคอรี 71"},
+ {t:"เจตนา",ar:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",th:"แท้จริงการงานทั้งหลายขึ้นอยู่กับเจตนา",src:"อัลบุคอรี 1"},
+ {t:"การบริจาค",ar:"مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",th:"การบริจาคทานไม่ได้ทำให้ทรัพย์สินลดน้อยลงเลย",src:"มุสลิม 2588"},
+ {t:"การบริจาค",ar:"اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",th:"จงป้องกันตัวเองจากไฟนรก แม้ด้วยการบริจาคอินทผลัมเพียงครึ่งผล",src:"อัลบุคอรี 1417"},
+ {t:"การบริจาค",ar:"إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",th:"เมื่อมนุษย์เสียชีวิต การงานของเขาก็สิ้นสุดลง ยกเว้นสามประการ: ทานที่ให้ผลต่อเนื่อง ความรู้ที่ยังเป็นประโยชน์ และลูกที่ดีที่ขอดุอาอ์ให้เขา",src:"มุสลิม 1631"},
+ {t:"ความดี",ar:"الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",th:"คำพูดที่ดีเป็นทานอย่างหนึ่ง",src:"อัลบุคอรี 2989 · มุสลิม 1009"},
+ {t:"ความดี",ar:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",th:"การยิ้มให้พี่น้องของท่าน เป็นทานสำหรับท่าน",src:"อัตติรมิซี 1956"},
+ {t:"ความดี",ar:"لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",th:"อย่าดูแคลนความดีใด ๆ แม้เพียงการพบพี่น้องของท่านด้วยใบหน้าที่ยิ้มแย้ม",src:"มุสลิม 2626"},
+ {t:"ความดี",ar:"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ",th:"ผู้ใดชี้นำไปสู่ความดี เขาจะได้ผลบุญเหมือนผู้ที่ลงมือทำ",src:"มุสลิม 1893"},
+ {t:"มารยาท",ar:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",th:"ผู้ใดศรัทธาต่ออัลลอฮ์และวันสุดท้าย จงพูดแต่สิ่งที่ดี หรือมิฉะนั้นก็จงนิ่งเงียบ",src:"อัลบุคอรี 6018 · มุสลิม 47"},
+ {t:"มารยาท",ar:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",th:"มุสลิมคือผู้ที่มุสลิมคนอื่นปลอดภัยจากลิ้นและมือของเขา",src:"อัลบุคอรี 10"},
+ {t:"ภราดรภาพ",ar:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",th:"คนหนึ่งในพวกท่านยังไม่ศรัทธาอย่างสมบูรณ์ จนกว่าเขาจะรักให้พี่น้องได้ในสิ่งที่เขารักให้ตัวเองได้",src:"อัลบุคอรี 13"},
+ {t:"ความเมตตา",ar:"ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ",th:"จงเมตตาผู้ที่อยู่บนแผ่นดิน แล้วผู้ที่อยู่บนฟากฟ้าจะเมตตาพวกท่าน",src:"อัตติรมิซี 1924"},
+ {t:"ความสะอาด",ar:"الطُّهُورُ شَطْرُ الْإِيمَانِ",th:"ความสะอาดเป็นครึ่งหนึ่งของการศรัทธา",src:"มุสลิม 223"}
+];
+let hdI=-1;
+function hdPick(){let i;do{i=Math.floor(Math.random()*HADITH.length)}while(i===hdI&&HADITH.length>1);hdI=i;return HADITH[i]}
+function hdHtml(h){return `<span class="hdmoon orn" style="--m:url(img/o-moon.png)" aria-hidden="true"></span><span class="hdtag">${esc(h.t)}</span><p class="hdar" lang="ar" dir="rtl">${h.ar}</p><p class="hdth">“${esc(h.th)}”</p><p class="hdsrc">รายงานโดย ${esc(h.src)}</p>`}
+const EMBLEM=`<svg class="emb" viewBox="0 0 200 200" aria-hidden="true">
+ <defs><radialGradient id="eg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#6e308a"/><stop offset="1" stop-color="#2a0e3a"/></radialGradient></defs>
+ <rect class="e0" x="6" y="6" width="188" height="188" rx="44" fill="url(#eg)"/>
+ <g fill="none" stroke="#deb862" stroke-width="5" stroke-linejoin="round">
+  <rect class="e1" x="49" y="49" width="102" height="102" pathLength="100"/>
+  <rect class="e2" x="49" y="49" width="102" height="102" transform="rotate(45 100 100)" pathLength="100"/></g>
+ <circle class="e3" cx="100" cy="100" r="47" fill="#3a144e" stroke="#f5d68c" stroke-width="2.5" pathLength="100"/>
+ <text class="e4" x="100" y="128" text-anchor="middle" font-size="72" fill="#fff8e8" font-family="Amiri,'Noto Naskh Arabic',serif">ض</text>
+ ${[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4,x=100+78*Math.cos(a),y=100+78*Math.sin(a);return `<circle class="e5" style="--d:${k*.06}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#deb862"/>`}).join("")}
+</svg>`;
+function showSplash(force){
+ if(!force){if(SET.splash===false)return;try{if(sessionStorage.getItem("mk-splash"))return}catch(e){}}
+ try{sessionStorage.setItem("mk-splash","1")}catch(e){}
+ const el=document.createElement("div");el.id="splash";el.setAttribute("role","dialog");el.setAttribute("aria-label","ยินดีต้อนรับ");
+ el.innerHTML=`<div class="spbg"></div><button class="spskip" data-act="spgo">ข้าม ›</button>
+ <div class="sp1"><div class="lgm" role="img" aria-label="Madrasah Al-wabil"></div><span lang="ar">مدرسة الوابل</span></div>
+ <div class="sp2"><div class="embw">${EMBLEM}</div><b>ตัจญ์วีด</b><span>มัครอจญ์ · ซีฟาต · หลักการอ่าน</span></div>
+ <div class="sp3"><div class="hdc ornc" aria-live="polite">${hdHtml(hdPick())}</div>
+ <div class="sprow"><button class="spmore" data-act="sphd">↻ ฮะดีษอื่น</button><button class="spgo" data-act="spgo">เข้าเรียน →</button></div>
+ <p class="spnote">คำแปลเป็นความหมายโดยสรุป</p></div>`;
+ document.body.appendChild(el);document.documentElement.classList.add("spon");
+ requestAnimationFrame(()=>el.classList.add("run"));
+}
+function closeSplash(){const el=document.getElementById("splash");if(!el)return;el.classList.add("out");document.documentElement.classList.remove("spon");setTimeout(()=>el.remove(),600)}
+
 
 
 
@@ -3881,14 +4234,17 @@ function installPage(){
  const step=(n,t)=>`<li><span class="stn">${n}</span><div>${t}</div></li>`;
  const ios=`<section class="ins${IS_IOS?" me":""}"><h2>🍎 iPhone / iPad</h2><ol class="steps">
   ${step(1,"เปิดลิงก์เว็บนี้ด้วย <b>Safari</b>")}
-  ${step(2,"กดปุ่ม <b>แชร์</b> <span class='ico'>⬆︎</span> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ที่แถบด้านล่าง · บน iPad อยู่มุมขวาบน · ถ้าไม่เห็น ให้กด <b>⋯</b> ก่อน แล้วเลือก <b>แชร์</b>")}
-  ${step(3,"เลื่อนลงแล้วกด <b>เพิ่มไปยังหน้าจอโฮม</b> (Add to Home Screen)")}
-  ${step(4,"ชื่อจะขึ้นว่า <b>ตัจญ์วีด</b> → กด <b>เพิ่ม</b> ไอคอนจะอยู่บนหน้าจอโฮม")}
- </ol><p class="m">เปิดจากไอคอนเสมอ: เว็บจะเต็มจอเหมือนแอป และ iPhone จะไม่ลบความคืบหน้าของคุณ</p></section>`;
+  ${step(2,"<b>iOS 26 ขึ้นไป:</b> กดปุ่ม <b>เมนู</b> (<b>⋯</b> หรือ <b>☰</b>) ที่อยู่ข้างช่องที่อยู่เว็บ แล้วกด <b>แชร์</b><br><span class='m'>iOS รุ่นเก่า: กดปุ่ม <b>แชร์</b> <span class='ico'>⬆︎</span> ที่แถบด้านล่างได้เลย (iPad อยู่มุมขวาบน)</span>")}
+  ${step(3,"เลื่อนรายการลง แล้วกด <b>เพิ่มไปยังหน้าจอโฮม</b> (Add to Home Screen) · ถ้ายังไม่เห็น ให้กด <b>ดูเพิ่มเติม</b> ก่อน")}
+  ${step(4,"ดูให้สวิตช์ <b>เปิดเป็นเว็บแอป</b> (Open as Web App) เปิดอยู่ ชื่อจะขึ้นว่า <b>ตัจญ์วีด</b> → กด <b>เพิ่ม</b>")}
+ </ol><p class="m">เปิดจากไอคอนเสมอ: เว็บจะเต็มจอเหมือนแอป และความคืบหน้าจะไม่ถูกลบ</p></section>`;
  const and=`<section class="ins${IS_AND?" me":""}"><h2>🤖 Android</h2>
-  ${instEvt?`<p><button class="bigin" data-act="install">📲 ติดตั้งแอปตอนนี้</button></p>`:""}
-  <ol class="steps">${step(1,"เปิดลิงก์เว็บนี้ด้วย <b>Chrome</b>")}${step(2,"กดเมนู <b>⋮</b> มุมขวาบน")}${step(3,"เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b>")}${step(4,"กด <b>ติดตั้ง</b> ไอคอนจะอยู่ในหน้าจอหลักและในลิ้นชักแอป")}</ol>
-  <p class="m">Samsung Internet: เมนู <b>≡</b> → <b>เพิ่มหน้าลงใน</b> → <b>หน้าจอหลัก</b></p></section>`;
+  ${instEvt?`<p><button class="bigin" data-act="install">📲 ติดตั้งแอปตอนนี้</button></p><p class="m">หรือทำเองตามขั้นตอนด้านล่าง</p>`:""}
+  <ol class="steps">${step(1,"เปิดลิงก์เว็บนี้ด้วย <b>Chrome</b> (บางเครื่องจะมีแถบ <b>ติดตั้ง</b> เด้งขึ้นด้านล่างเอง กดได้เลย)")}
+  ${step(2,"กดเมนู <b>⋮</b> (จุดสามจุด) มุมขวาบน")}
+  ${step(3,"กด <b>เพิ่มลงในหน้าจอหลัก</b> (Add to home screen) · Chrome บางรุ่นใช้คำว่า <b>ติดตั้งแอป</b>")}
+  ${step(4,"ถ้ามีให้เลือก ให้เลือก <b>ติดตั้ง</b> (Install) ไม่ใช่ “สร้างทางลัด” แล้วกด <b>ติดตั้ง</b> อีกครั้ง ไอคอนจะอยู่บนหน้าจอหลักและในลิ้นชักแอป")}</ol>
+  <p class="m">Samsung Internet: กด <b>≡</b> มุมขวาล่าง → <b>เพิ่มหน้าลงใน</b> → <b>หน้าจอหลัก</b></p></section>`;
  const pc=`<section class="ins${!IS_IOS&&!IS_AND?" me":""}"><h2>💻 คอมพิวเตอร์ (Chrome / Edge)</h2>
   ${instEvt&&!IS_AND?`<p><button class="bigin" data-act="install">📲 ติดตั้งแอปตอนนี้</button></p>`:""}
   <ol class="steps">${step(1,"กดไอคอน <b>ติดตั้ง</b> ⊕ ที่ท้ายช่องที่อยู่เว็บ หรือเมนู <b>⋮</b> → <b>บันทึกและแชร์</b> / <b>แอป</b> → <b>ติดตั้ง</b>")}${step(2,"แอปจะเปิดเป็นหน้าต่างของตัวเอง และมีไอคอนใน Start / Dock")}</ol></section>`;
@@ -3930,7 +4286,8 @@ function render(scroll){
  else if(r==="progress")html=progressPage();
  else html=homePage();
  document.getElementById("app").innerHTML=html;
- plUI();
+ plRefresh();
+ if(r==="settings"&&CAN_CACHE)audioStore().then(x=>{const e=document.getElementById("astore");if(e&&x)e.innerHTML=`🎧 เสียงอาจารย์ที่เก็บไว้ในเครื่อง: <b>${x.n}</b> คลิป · ${mb(x.sz)} MB ${x.n?'<button data-act="aclear">ล้างไฟล์เสียงที่เก็บไว้</button>':""}`});
  if(scroll)window.scrollTo(0,0);
 }
 
@@ -3971,6 +4328,16 @@ document.addEventListener("click",e=>{
  else if(a==="aut"){auType=b.dataset.v;rer()}
  else if(a==="rate"){plRate=+b.dataset.v;PL.playbackRate=plRate;try{localStorage.setItem("mk-rate",plRate)}catch(x){}document.querySelectorAll('button[data-act="rate"]').forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v===plRate))}
  else if(a==="cplay"){plStart(b.dataset.id)}
+ else if(a==="npplay"){if(plId)plStart(plId)}
+ else if(a==="dl"){const id=b.dataset.id;if(DL[id]&&DL[id].st==="err")delete DL[id];dlStart(id,false)}
+ else if(a==="dlall"){dlAll(b.dataset.ids.split(","));b.disabled=true;b.textContent=rtt("✓ เข้าคิวโหลดแล้ว","✓ Queued")}
+ else if(a==="sphd"){const c=document.querySelector("#splash .hdc");if(c){c.classList.add("sw");setTimeout(()=>{c.innerHTML=hdHtml(hdPick());c.classList.remove("sw")},300)}}
+ else if(a==="spgo"){closeSplash();setTimeout(()=>showReminder(false),700)}
+ else if(a==="spset"){SET.splash=SET.splash===false;saveSET();rer()}
+ else if(a==="spshow"){showSplash(true)}
+ else if(a==="aclear"){if(CAN_CACHE&&confirm(rtt("ลบเสียงอาจารย์ที่เก็บไว้ในเครื่องทั้งหมด?","Remove all saved audio from this device?"))){bulkPause();caches.delete(ACACHE).then(()=>{Object.keys(DL).forEach(k=>{const d=DL[k];if(d.st==="ok"){if(d.blob)d.saved=0;else delete DL[k]}});rer()})}}
+ else if(a==="bulk")bulkStart();
+ else if(a==="bulkpause")bulkPause();
  else if(a==="npclose"){plClose()}
  else if(a==="npgo"){const go=()=>{const el=document.getElementById("c-"+b.dataset.id);if(!el)return false;let d=el.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details")}el.scrollIntoView({behavior:"smooth",block:"center"});return true};if(!go()){location.hash="#/audio";setTimeout(go,300)}}
  else if(a==="playclip"){const id=b.dataset.id;plStart(id);const el=document.getElementById("c-"+id);if(el){let d=el.closest("details");while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details")}el.scrollIntoView({behavior:"smooth",block:"center"})}}
@@ -4014,11 +4381,22 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.sf;if(k)e.target.open?sfOpen.add(k):sfOpen.delete(k)},true);
 let lastLetter="";
-window.addEventListener("hashchange",e=>{const o=(e.oldURL||"").split("#")[1]||"",nw=location.hash;if(/^\/l\//.test(o)&&/^#\/sifat/.test(nw))lastLetter=o.split("/")[2];else if(!/^#\/sifat/.test(nw))lastLetter="";swPick={};bTimers.forEach(clearTimeout);bTimers=[];crSel="";render(true)});
+window.addEventListener("hashchange",e=>{const o=(e.oldURL||"").split("#")[1]||"",nw=location.hash;if(/^\/l\//.test(o)&&/^#\/sifat/.test(nw))lastLetter=o.split("/")[2];else if(!/^#\/sifat/.test(nw))lastLetter="";swPick={};bTimers.forEach(clearTimeout);bTimers=[];crSel="";pageGo()});
+/* page change animation: old page fades out quickly, new page rises in, part by part */
+const RMOTION=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let pgTok=0;
+function pageGo(){
+ const app=document.getElementById("app"),tok=++pgTok;
+ if(RMOTION||!app.firstChild){render(true);return}
+ app.classList.remove("pgin");app.classList.add("pgout");
+ setTimeout(()=>{if(tok!==pgTok)return;app.classList.remove("pgout");render(true);void app.offsetWidth;app.classList.add("pgin");
+  clearTimeout(pageGo.t);pageGo.t=setTimeout(()=>app.classList.remove("pgin"),900)},140);
+}
 syncProgress();
 render(false);
 (()=>{const v=document.createElement("div");v.className="verb";v.textContent=APP_VER;document.body.appendChild(v)})();
-setTimeout(()=>showReminder(false),600);
+showSplash(false);bulkScan();
+if(!document.getElementById("splash"))setTimeout(()=>showReminder(false),600);
 </script>
 </body>
 </html>
