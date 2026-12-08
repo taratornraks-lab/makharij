@@ -530,6 +530,17 @@ label.lnk{cursor:pointer}
 .rml a .ar{color:var(--accent);font-size:1.1rem}.rml small{color:var(--bad)}
 .nbad{display:inline-block;min-width:1.2rem;padding:0 .35rem;border-radius:999px;background:var(--bad);color:#fff;font-size:.75rem;line-height:1.2rem;text-align:center}
 @media print{#remind{display:none}}
+
+.ald{display:flex;align-items:center;gap:.6rem;width:100%;margin:.35rem 0 .1rem;font-size:.85rem;color:var(--muted)}
+.ald[hidden]{display:none}
+.aldb{flex:0 0 9rem;height:.45rem;border-radius:999px;background:var(--line);overflow:hidden}
+.aldb i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.ald.wait .aldb i{background:repeating-linear-gradient(45deg,var(--accent) 0 8px,color-mix(in srgb,var(--accent) 60%,var(--panel)) 8px 16px);background-size:23px 23px;animation:aldm .8s linear infinite}
+@keyframes aldm{to{background-position:23px 0}}
+.ald.wait .aldt{color:var(--ink)}.ald.err .aldb i{background:var(--bad)}.ald.err .aldt{color:var(--bad)}
+.mp{flex-wrap:wrap}.mp .ald{margin:0 0 .1rem 3.1rem}
+.mpb.spin{animation:mpsp 1s linear infinite}
+@keyframes mpsp{50%{opacity:.45}}
 </style>
 </head>
 <body>
@@ -2310,7 +2321,7 @@ function diagram(l){
 /* ---------- videos ---------- */
 function vid(v,showLet){
  const x=L();
- const img=`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'">`;
+ const img=`<img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" decoding="async" onerror="imgRetry(this)">`;
  const frame=IS_FILE
   ?`<div class="frame">${img}<button class="go" data-act="pop" data-id="${v.id}">▶ ${x.play}</button></div>`
   :`<div class="frame" id="f-${v.id}">${img}<button class="go" data-act="play" data-id="${v.id}">▶ ${x.play}</button></div>`;
@@ -2376,7 +2387,7 @@ function homePage(){
  const vb=(k,t)=>`<button data-act="hv" data-v="${k}" aria-pressed="${homeView===k}">${t}</button>`;
  const leg=REGKEYS.map(k=>`<span class="lg" ${rgS(k)}><i style="background:var(--rc)"></i>${T(REG[k])}</span>`).join("");
  const conf=CONF.map(p=>`<a class="lnk" href="#/compare/${p[0]}/${p[1]}"><span class="ar" lang="ar">${BY[p[0]].ar} · ${BY[p[1]].ar}</span></a>`).join(" ");
- return `<h1>${x.title}</h1><p class="muted">${x.intro}</p>${CLIPS.length?`<a class="lnk aud-banner" href="#/audio">🎧 ${esc(btnLabel())} · ${CLIPS.length} ${rtt("คลิป","clips")}</a>`:""}
+ return `<h1>${x.title}</h1><p class="muted">${x.intro}</p>
  <div class="prog"><b>${rtt("ความคืบหน้า","Your progress")}</b><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${dn}"><i style="width:${Math.round(dn/tot*100)}%"></i></span><span>${dn} / ${tot} ${rtt("อักษร","letters")}</span></div>
  ${mkOverview()}
  <div class="tools"><input type="search" id="q" value="${esc(q)}" placeholder="${esc(x.search)}" aria-label="${esc(x.search)}" autocomplete="off">
@@ -3018,7 +3029,7 @@ function clipCard(c,showSecs){
  return `<div class="clip t-${c.type}" id="c-${c.id}">
  <div class="clh"><span class="ttag">${esc(rtt(ty[0],ty[1]))}</span><b>${esc(rtt(c.title_th,c.title_en||c.title_th))}</b>${c.approved?`<span class="ok1">✓ ${rtt("อาจารย์ตรวจแล้ว","checked")}</span>`:""}</div>
  <p class="m cm">${rtt("บทเรียนที่","Lecture")} ${c.lecture} · ${mmss(c.start)}–${mmss(c.end)} · ⏱ ${mmss(c.dur)}</p>
- <div class="pl"><audio id="a-${c.id}" controls preload="none" src="${esc(c.file)}"></audio><span class="rates">${[0.75,1,1.25].map(v=>`<button data-act="rate" data-id="${c.id}" data-v="${v}" aria-pressed="${v===1}">${v}×</button>`).join("")}</span></div>
+ <div class="pl"><audio id="a-${c.id}" controls preload="none" src="${esc(c.file)}"></audio><div class="ald" data-for="a-${c.id}" hidden><span class="aldb"><i></i></span><span class="aldt"></span></div><span class="rates">${[0.75,1,1.25].map(v=>`<button data-act="rate" data-id="${c.id}" data-v="${v}" aria-pressed="${v===1}">${v}×</button>`).join("")}</span></div>
  ${more?`<details class="cmore"><summary>${rtt("สรุปเนื้อหาคลิปนี้","What this clip covers")}</summary><div class="cmi">
  ${c.summary_th?`<p class="csum">${esc(c.summary_th)}</p>`:""}
  ${c.examples&&c.examples.length?`<div class="exs">${c.examples.map(e=>`<span class="ar" lang="ar">${esc(e)}</span>`).join("")}</div>`:""}
@@ -3189,7 +3200,7 @@ function miniPlayer(c,label){
  if(!c)return "";
  return `<div class="mp"><button class="mpb" data-act="mplay" data-id="${c.id}" aria-label="${rtt("เล่น","Play")}">▶</button>
  <div class="mpt"><b>${esc(label||rtt("ฟังอาจารย์อธิบาย","Hear the teacher explain"))}</b><span class="m">${esc(rtt(c.title_th,c.title_en||c.title_th))} · ${mmss(c.dur)}</span></div>
- <audio id="m-${c.id}" preload="none" src="${esc(c.file)}"></audio></div>`;
+ <audio id="m-${c.id}" preload="none" src="${esc(c.file)}"></audio><div class="ald" data-for="m-${c.id}" hidden><span class="aldb"><i></i></span><span class="aldt"></span></div></div>`;
 }
 
 /* ---------- topic quiz engine ---------- */
@@ -3743,6 +3754,28 @@ function showReminder(force){
 }
 const dueBadge=()=>{const n=dueTopics().length;return n?` <span class="nbad">${n}</span>`:""};
 
+
+/* ---------- audio loading indicator ---------- */
+function audLoad(a,state){
+ const box=document.querySelector(`.ald[data-for="${a.id}"]`);if(!box)return;
+ const d=a.duration;let got=0;
+ if(isFinite(d)&&d>0){for(let i=0;i<a.buffered.length;i++)got+=a.buffered.end(i)-a.buffered.start(i);got=Math.min(100,Math.round(got/d*100))}
+ const bar=box.querySelector("i"),txt=box.querySelector(".aldt");
+ box.hidden=false;box.className="ald "+state;bar.style.width=(state==="err"?100:got)+"%";
+ const pct=isFinite(d)&&d>0?` ${got}%`:"";
+ txt.textContent=state==="err"?rtt("โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดเล่นอีกครั้ง","Could not load. Check your connection and press play again.")
+  :state==="wait"?rtt("⏳ กำลังโหลดเสียง…","⏳ Loading audio…")+pct+rtt(" · รอสักครู่ เดี๋ยวเล่นต่อเอง"," · it will play by itself")
+  :got>=99?rtt("✓ โหลดครบแล้ว","✓ Fully loaded")
+  :rtt("▶ กำลังเล่น · โหลดแล้ว","▶ Playing · loaded")+pct;
+ const mb=a.id.indexOf("m-")===0&&document.querySelector(`.mpb[data-id="${a.id.slice(2)}"]`);
+ if(mb)mb.classList.toggle("spin",state==="wait");
+}
+["play","waiting","stalled"].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target;if(a.tagName!=="AUDIO")return;a._u=1;if(ev!=="play"||a.readyState<3)audLoad(a,"wait")},true));
+["progress","canplay","playing","timeupdate","loadedmetadata"].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target;if(a.tagName!=="AUDIO"||!a._u)return;
+ if(ev==="timeupdate"&&a._t&&Date.now()-a._t<700)return;a._t=Date.now();
+ audLoad(a,(ev==="progress"||ev==="loadedmetadata")&&a.readyState<3&&!a.paused?"wait":"ok")},true));
+document.addEventListener("error",e=>{const a=e.target;if(a.tagName==="AUDIO"&&a._u)audLoad(a,"err")},true);
+
 /* ---------- router / render ---------- */
 function parse(){return location.hash.replace(/^#\/?/,"").split("/").map(x=>{try{return decodeURIComponent(x)}catch(e){return x}})}
 function render(scroll){
@@ -3772,11 +3805,17 @@ function render(scroll){
  else if(r==="jabir")html=jabirPage();
  else if(r==="progress")html=progressPage();
  else html=homePage();
+ const live=[...document.querySelectorAll("#app audio")].filter(a=>!a.paused||a.currentTime>0);
  document.getElementById("app").innerHTML=html;
+ live.forEach(a=>{const n=document.getElementById(a.id);if(n&&n!==a){n.replaceWith(a)}});
  if(scroll)window.scrollTo(0,0);
 }
 
 function rer(){const y=scrollY;render(false);scrollTo(0,y)}
+/* thumbnails: retry on a slow connection instead of disappearing */
+function imgRetry(im){const n=+(im.dataset.try||0);if(n>=3){im.style.visibility="hidden";return}im.dataset.try=n+1;setTimeout(()=>{const u=im.src.split("?")[0];im.src=u+"?r="+(n+1)},1500*(n+1))}
+/* only one clip plays at a time, so it gets the whole connection */
+document.addEventListener("play",e=>{if(e.target.tagName!=="AUDIO")return;document.querySelectorAll("audio").forEach(x=>{if(x!==e.target&&!x.paused)x.pause()})},true);
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-sfl]");
  if(t){sfLang=t.dataset.sfl;const y=scrollY;render(false);scrollTo(0,y);return}
