@@ -643,8 +643,8 @@ html.spon,html.spon body{overflow:hidden}
 :root[data-theme="dark"]{--hdbase:color-mix(in srgb,var(--accent) 38%,#0a0010)}
 .orn{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 /* header: the purple arches picture */
-header.bar{background:url(img/bg-g.jpg) center 35%/cover,var(--hdbase);background-blend-mode:overlay,normal;border-bottom:3px solid var(--gold);color:#fff8e8;box-shadow:0 4px 18px rgba(20,0,30,.22)}
-:root[data-pal="purple"]:not([data-theme="dark"]) header.bar{background:url(img/bg.jpg) center 35%/cover,#3d1650;background-blend-mode:normal}
+header.bar{background:linear-gradient(color-mix(in srgb,var(--hdbase) 78%,transparent),color-mix(in srgb,var(--hdbase) 78%,transparent)),url(img/bg-g.jpg) center 35%/cover,var(--hdbase);border-bottom:3px solid var(--gold);color:#fff8e8;box-shadow:0 4px 18px rgba(20,0,30,.22)}
+:root[data-pal="purple"]:not([data-theme="dark"]) header.bar{background:url(img/bg.jpg) center 35%/cover,#3d1650}
 header.bar .brand{color:#fff8e8;display:inline-flex;align-items:center;gap:.5rem;letter-spacing:.01em}
 header.bar .brand::before{content:"";flex:none;width:1.75rem;height:2.1rem;background:linear-gradient(#f5d68c,#c99a3c);-webkit-mask:url(icons/madrasah-logo.png) center/contain no-repeat;mask:url(icons/madrasah-logo.png) center/contain no-repeat}
 header.bar #nav a{color:#f3e7f7}
@@ -654,7 +654,7 @@ header.bar .ctl button,header.bar .ctl .lnk{background:rgba(255,255,255,.08);col
 header.bar .ctl button[aria-pressed=true]{background:var(--gold2);color:#2a0e3a;border-color:var(--gold2)}
 /* faint ornaments behind the page */
 body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;background:var(--accent);opacity:.05}
-body::before{right:-70px;bottom:-70px;width:min(70vw,340px);aspect-ratio:1;-webkit-mask:url(img/o-mandala.png) center/contain no-repeat;mask:url(img/o-mandala.png) center/contain no-repeat;animation:slowspin 160s linear infinite}
+body::before{right:-70px;bottom:-70px;width:min(70vw,340px);aspect-ratio:1;-webkit-mask:url(img/o-mandala.png) center/contain no-repeat;mask:url(img/o-mandala.png) center/contain no-repeat}
 body::after{left:-40px;top:22vh;width:min(42vw,220px);aspect-ratio:187/231;-webkit-mask:url(img/o-cal1.png) center/contain no-repeat;mask:url(img/o-cal1.png) center/contain no-repeat;opacity:.04}
 @keyframes slowspin{to{transform:rotate(360deg)}}
 /* titles: calligraphic swirl under every page title */
@@ -712,6 +712,16 @@ main section section{background:none}main section section::after{display:none}
 .hdc.ornc{--oc:#f5d68c}.hdc.ornc::before,.hdc.ornc::after{opacity:.7;width:40px;height:40px}
 .hdmoon{display:block;width:30px;height:30px;margin:0 auto .3rem;color:#f5d68c}
 @media print{body::before,body::after,main h1::after,.hero::after,.bulk{display:none}}
+
+/* welcome screen = loading screen */
+.sppre{margin:.9rem auto 0;max-width:26rem}
+.spbar{height:.6rem;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(245,214,140,.3)}
+.spbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#c99a3c,#f5d68c);transition:width .5s ease}
+.sptx{font-size:.82rem;color:#f3e7f7;margin:.45rem 0 0;line-height:1.6}
+#splash.gate .spgo:disabled{opacity:.85;animation:none;cursor:wait;background:rgba(245,214,140,.25);color:#fff8e8;box-shadow:none}
+#splash.ready .spgo{animation:okpop .5s cubic-bezier(.2,1.6,.4,1),sppulse 2.4s .6s ease-in-out infinite}
+.spnow{margin:.5rem 0 0}.spnow button{background:none;border:0;color:#e9d7f0;text-decoration:underline;font-size:.82rem;opacity:.75}
+#b-rf{font-size:1.05rem;line-height:1}
 </style>
 </head>
 <body>
@@ -723,6 +733,7 @@ main section section{background:none}main section section::after{display:none}
     <button id="b-en" data-act="en" aria-pressed="false">English</button>
     <button id="b-theme" data-act="theme"></button>
     <button id="b-print" data-act="print"></button>
+    <button id="b-rf" data-act="refresh" title="รีเฟรช / Refresh" aria-label="รีเฟรช">⟳</button>
     <a class="lnk" id="b-set" href="#/settings" title="Settings">⚙</a>
   </div>
 </header>
@@ -3740,6 +3751,7 @@ function settingsPage(){
  <p><label>${rtt("ต้องได้อย่างน้อย","Minimum score")} <input type="range" id="spass" min="50" max="100" step="5" value="${SET.pass}"> <b id="spv">${SET.pass}%</b></label></p>
  <p><label>${rtt("ระดับต่ำสุดที่นับว่า “เรียนแล้ว”","Lowest level that counts as learned")} <select id="slv">${LV.map(x=>`<option value="${x[0]}"${SET.minLv===x[0]?" selected":""}>${x[4]} ${rtt(x[1],x[2])}</option>`).join("")}</select></label></p>
  <p><button data-act="spset" aria-pressed="${SET.splash!==false}">${SET.splash!==false?"✓ แสดงหน้าต้อนรับและฮะดีษทุกครั้งที่เปิดแอป":"หน้าต้อนรับ: ปิดอยู่"}</button> <button data-act="spshow">ดูหน้าต้อนรับ</button></p>
+ <p><button data-act="preset" aria-pressed="${SET.preload!==false}">${SET.preload!==false?"✓ เปิดแอปแล้วโหลดเสียงอาจารย์ให้ครบก่อนเข้าเรียน (แนะนำ ลื่นที่สุด)":"โหลดเสียงล่วงหน้าตอนเปิดแอป: ปิดอยู่"}</button></p>
  <p id="astore" class="m">${CAN_CACHE?"กำลังนับไฟล์เสียงที่เก็บไว้ในเครื่อง…":""}</p>
  <p><button data-act="rmset" aria-pressed="${SET.remind!==false}">${SET.remind!==false?rtt("✓ แจ้งเตือนหัวข้อที่ควรทบทวนเมื่อเปิดเว็บ","✓ Remind me what to review when I open the site"):rtt("แจ้งเตือนหัวข้อที่ควรทบทวน: ปิดอยู่","Review reminder: off")}</button></p>
  <p class="m">${rtt("ความคืบหน้า (เครื่องหมาย ✓ ในหน้าอักษรและหลักตัจญ์วีด) จะขึ้นเมื่อทำแบบทดสอบผ่านเกณฑ์นี้เท่านั้น","Progress ticks on letters and rules appear only after passing a quiz at this mark.")}</p></section>
@@ -3896,7 +3908,7 @@ function forgetSvg(){
 }
 
 /* ---------- backup ---------- */
-const APP_VER="2026-12-08 v10";
+const APP_VER="2026-12-08 v11";
 const BK_KEYS=["mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
 function bkData(){const o={app:"makharij-tajweed",v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.data[k]=v}catch(e){}});return o}
 function bkRestore(o){
@@ -3931,98 +3943,108 @@ function showReminder(force){
 const dueBadge=()=>{const n=dueTopics().length;return n?` <span class="nbad">${n}</span>`:""};
 
 
-/* ---------- teacher-audio player v2: download first, then play ----------
-   Why it froze on phones: the clip was streamed piece by piece; iPhone Safari often
-   stalls such streams, and every page change started over. Now each clip is downloaded
-   whole in the background (up to 3 at once), shown with a %, kept on the phone
-   (Cache Storage) and then played from the phone. You can queue many clips and keep
-   browsing other pages while they load. */
+/* ---------- teacher audio v3 (lean) ----------
+   One audio element for the whole site. A clip is downloaded whole once, stored on the
+   phone (Cache Storage) and played from there. Rules that keep it from freezing:
+   · only the clip being played is held in memory; everything else stays in storage
+   · every screen update is merged into one paint per frame (no update storms)
+   · events from the silent "unlock" sound are ignored (they used to flip the state)
+   · tapping the clip that is still loading does NOT cancel it; a newer tap simply wins */
 const PL=new Audio();PL.preload="auto";
-let plId="",plRate=1,plState="idle",plWant="",plUrl="",plUnlocked=false;
-try{plRate=+(localStorage.getItem("mk-rate")||1)||1}catch(e){}
-const clipById=id=>CLIPS.find(c=>c.id===id);
-const ACACHE="tajweed-audio-v1",DLMAX=3;
+const ACACHE="tajweed-audio-v1",DLMAX=4;
 const CAN_CACHE=("caches" in window)&&location.protocol.indexOf("http")===0;
-const DL={},DLQ=[];let DLN=0;
 const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 const mb=b=>(b/1048576).toFixed(1);
-const estBytes=c=>Math.round((c.dur||60)*6000);      /* 48 kbps ≈ 6 kB per second */
+const estBytes=c=>Math.round(((c&&c.dur)||60)*6000);      /* 48 kbps ≈ 6 kB per second */
+const CMAP={};CLIPS.forEach(c=>CMAP[c.id]=c);
+const clipById=id=>CMAP[id];
+let plRate=1;try{plRate=+(localStorage.getItem("mk-rate")||1)||1}catch(e){}
+let plId="",plState="idle",plUrl="",plReal=false,plTok=0,plAt=0,plUnlocked=false;
+const DL={},DLQ=[];let DLN=0;
 
+/* ----- one repaint per frame ----- */
+const dirty=new Set();let uiAll=false,uiRaf=0;
+function ui(id){if(id)dirty.add(id);else uiAll=true;if(!uiRaf)uiRaf=requestAnimationFrame(flushUI)}
+function flushUI(){uiRaf=0;const ids=[...dirty];dirty.clear();uiAll=false;ids.forEach(paintBox);plUI();dlPill();bulkUI()}
+
+/* ----- downloads ----- */
 function dlStart(id,front){
  const d=DL[id];
- if(d&&d.st==="q"&&front){const i=DLQ.indexOf(id);if(i>0){DLQ.splice(i,1);DLQ.unshift(id)}return}   /* wanted now: jump the queue */
- if(d&&(d.st==="q"||d.st==="dl"||d.st==="ok"))return;
- DL[id]={st:"q",got:0,tot:0};
- front?DLQ.unshift(id):DLQ.push(id);dlUI(id);dlPump();
+ if(d&&d.st==="q"){if(front){const i=DLQ.indexOf(id);if(i>0){DLQ.splice(i,1);DLQ.unshift(id)}}return}   /* wanted now: jump the queue */
+ if(d&&(d.st==="dl"||d.st==="ok"||d.st==="stream"))return;
+ DL[id]={st:"q",got:0,tot:0};front?DLQ.unshift(id):DLQ.push(id);ui(id);dlPump();
 }
-function dlPump(){while(DLN<DLMAX&&DLQ.length){const id=DLQ.shift();DLN++;dlRun(id).finally(()=>{DLN--;dlPump();dlPill()})}dlPill()}
+function dlPump(){while(DLN<DLMAX&&DLQ.length){const id=DLQ.shift();DLN++;dlRun(id).finally(()=>{DLN--;dlPump();ui()})}}
 async function dlRun(id){
- const c=clipById(id),d=DL[id];if(!c){d.st="err";return}
- d.st="dl";dlUI(id);
+ const c=clipById(id),d=DL[id];if(!c||!d){return}
+ d.st="dl";ui(id);
  try{
-  if(CAN_CACHE){const ca=await caches.open(ACACHE),hit=await ca.match(c.file);
-   if(hit){d.st="ok";d.saved=1;
-    if(plWant===id){d.blob=await hit.blob();d.got=d.tot=d.blob.size}else{d.got=d.tot=d.tot||estBytes(c)}   /* not playing now: leave it in storage, not in memory */
-    return dlDone(id)}}
+  const ca=CAN_CACHE?await caches.open(ACACHE):null;
+  if(ca&&await ca.match(c.file)){d.st="ok";d.saved=1;d.got=d.tot=d.tot||estBytes(c);return dlDone(id)}
   const res=await fetch(c.file);if(!res.ok)throw new Error("http "+res.status);
   d.tot=+(res.headers.get("content-length")||0)||estBytes(c);
   const parts=[],rd=res.body&&res.body.getReader?res.body.getReader():null;
-  if(rd){let last=0;for(;;){const r=await rd.read();if(r.done)break;parts.push(r.value);d.got+=r.value.length;const n=Date.now();if(n-last>250){last=n;dlUI(id)}}}
+  if(rd){for(;;){const r=await rd.read();if(r.done)break;parts.push(r.value);d.got+=r.value.length;ui(id)}}
   else{const b=await res.arrayBuffer();parts.push(b);d.got=b.byteLength}
-  d.blob=new Blob(parts,{type:"audio/mpeg"});d.tot=d.got;d.st="ok";
-  if(CAN_CACHE){try{const ca=await caches.open(ACACHE);await ca.put(c.file,new Response(d.blob,{headers:{"content-type":"audio/mpeg","content-length":String(d.blob.size)}}));d.saved=1}catch(e){d.nosave=1}}
-  if(d.saved&&plWant!==id&&plId!==id)d.blob=null;   /* saved on the phone: free the memory (matters on iPhone) */
-  dlDone(id);
+  const blob=new Blob(parts,{type:"audio/mpeg"});d.got=d.tot=blob.size;
+  if(ca){try{await ca.put(c.file,new Response(blob,{headers:{"content-type":"audio/mpeg","content-length":String(blob.size)}}));d.saved=1}catch(e){d.nosave=1;d.blob=blob}}
+  else d.blob=blob;
+  d.st="ok";dlDone(id);
  }catch(e){
-  if(location.protocol==="file:"){d.st="stream";dlUI(id);if(plWant===id){plWant="";plPlay(id,c.file)}return}   /* opened from a file on the computer: stream instead */
-  d.st="err";dlUI(id);if(plWant===id){plWant="";plState="err";plUI()}
+  if(location.protocol==="file:"){d.st="stream";dlDone(id);return}   /* opened from a file on the computer: stream instead */
+  d.st="err";ui(id);if(plId===id&&plState==="wait"){plState="err";ui()}
  }
 }
-function dlDone(id){dlUI(id);dlPill();if(plWant===id){plWant="";plPlay(id)}}
+function dlDone(id){ui(id);if(plId===id&&plState==="wait")plLoad(id)}
 function dlAll(ids){ids.forEach(id=>dlStart(id,false))}
 
 /* ----- playback ----- */
-function plUnlock(){ /* iPhone only lets a page play sound that started from a tap: play a silent sound inside the tap */
- if(plUnlocked)return;plUnlocked=true;try{PL.src=SILENT;PL.play().catch(()=>{})}catch(e){}
+function plUnlock(){ /* iPhone only plays sound that began with a tap: play a silent sound inside the first tap */
+ if(plUnlocked)return;plUnlocked=true;plReal=false;try{PL.src=SILENT;PL.play().catch(()=>{})}catch(e){}
 }
-function plPlay(id,src){
- const d=DL[id];
- Object.keys(DL).forEach(k=>{if(k!==id&&DL[k].saved&&DL[k].blob)DL[k].blob=null});   /* keep only the clip being played in memory */
- if(plUrl){URL.revokeObjectURL(plUrl);plUrl=""}
- if(!src&&d&&d.blob){plUrl=URL.createObjectURL(d.blob);src=plUrl}
- plId=id;PL.src=src;PL.playbackRate=plRate;try{PL.defaultPlaybackRate=plRate}catch(e){}
- plState="wait";plUI();
- PL.play().then(()=>{plState="play";plUI()}).catch(()=>{plState=PL.error?"err":"ready";plUI()});
- const c=clipById(id);
- if(c&&"mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:rtt(c.title_th,c.title_en||c.title_th),artist:teacherName(),album:rtt("บทเรียนที่ ","Lecture ")+c.lecture})}catch(e){}}
+async function plSrc(id){
+ const d=DL[id],c=clipById(id);
+ if(d&&d.st==="stream")return c.file;
+ if(d&&d.blob)return URL.createObjectURL(d.blob);
+ if(!CAN_CACHE)return null;
+ const r=await (await caches.open(ACACHE)).match(c.file);
+ return r?URL.createObjectURL(await r.blob()):null;
+}
+function plLoad(id){
+ const tok=++plTok;
+ plSrc(id).then(src=>{
+  if(tok!==plTok||plId!==id){if(src&&src.indexOf("blob:")===0)URL.revokeObjectURL(src);return}   /* a newer tap won */
+  if(!src){delete DL[id];dlStart(id,true);return}                                                 /* the phone removed it: fetch again */
+  if(plUrl)URL.revokeObjectURL(plUrl);plUrl=src.indexOf("blob:")===0?src:"";
+  plReal=true;PL.src=src;PL.playbackRate=plRate;try{PL.defaultPlaybackRate=plRate}catch(e){}
+  PL.play().then(()=>{if(tok===plTok){plState="play";ui()}}).catch(()=>{if(tok===plTok){plState=PL.error?"err":"pause";ui()}});
+  const c=clipById(id);
+  if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:rtt(c.title_th,c.title_en||c.title_th),artist:teacherName(),album:rtt("บทเรียนที่ ","Lecture ")+c.lecture})}catch(e){}}
+ }).catch(()=>{if(tok===plTok&&plId===id){delete DL[id];dlStart(id,true)}});
 }
 function plStart(id,at){
- const c=clipById(id);if(!c)return;
- if(id===plId&&(plState==="play"||plState==="pause"||plState==="ready")){if(PL.paused){PL.play().then(()=>{plState="play";plUI()}).catch(()=>{})}else PL.pause();return}
- if(id===plId&&plState==="wait"){plWant="";plId="";plState="idle";plUI();return}   /* tap again while waiting = cancel waiting */
- const d=DL[id];
- if(d&&d.st==="ok"&&d.blob){plPlay(id);if(at)PL.currentTime=at;return}
- if(d&&d.st==="ok"&&d.saved&&CAN_CACHE){   /* already on the phone: read it from storage (fast, no internet) */
-  plUnlock();PL.pause();plId=id;plWant=id;plState="wait";plUI();
-  caches.open(ACACHE).then(ca=>ca.match(c.file)).then(r=>r?r.blob():null).then(b=>{
-   if(plWant!==id)return;
-   if(b&&b.size){d.blob=b;d.got=d.tot=b.size;plWant="";plPlay(id);if(at)try{PL.currentTime=at}catch(e){}}
-   else{delete DL[id];dlStart(id,true)}   /* the phone removed it: download again */
-  }).catch(()=>{if(plWant===id){delete DL[id];dlStart(id,true)}});
+ if(!clipById(id))return;
+ if(id===plId&&plReal&&(plState==="play"||plState==="pause")){
+  if(at!=null){try{PL.currentTime=at}catch(e){}}
+  if(PL.paused)PL.play().then(()=>{plState="play";ui()}).catch(()=>{});else if(at==null)PL.pause();
   return}
- if(d&&d.st==="stream"){plPlay(id,c.file);return}
+ if(id===plId&&plState==="wait")return;          /* already on its way: a second tap changes nothing */
  plUnlock();
- PL.pause();plId=id;plWant=id;plState="wait";dlStart(id,true);plUI();
+ PL.pause();plReal=false;plTok++;plId=id;plAt=at||0;plState="wait";ui();
+ const d=DL[id];
+ if(d&&(d.st==="ok"||d.st==="stream"))plLoad(id);
+ else{if(d&&d.st==="err")delete DL[id];dlStart(id,true)}
 }
-function plClose(){PL.pause();plWant="";plId="";plState="idle";plUI()}
-PL.addEventListener("playing",()=>{if(plId){plState="play";plUI()}});
-PL.addEventListener("pause",()=>{if(plId&&plState==="play"){plState="pause";plUI()}});
-PL.addEventListener("ended",()=>{if(plId){plState="pause";plUI()}});
-PL.addEventListener("error",()=>{if(plId&&PL.src&&PL.src.indexOf("data:")!==0){plState="err";plUI()}});
-let plTick=0;PL.addEventListener("timeupdate",()=>{const n=Date.now();if(n-plTick<400)return;plTick=n;plUI()});
+function plClose(){PL.pause();plTok++;plReal=false;plId="";plState="idle";ui()}
+PL.addEventListener("loadedmetadata",()=>{if(plReal&&plAt){try{PL.currentTime=plAt}catch(e){}plAt=0}});
+PL.addEventListener("playing",()=>{if(plReal&&plId){plState="play";ui()}});
+PL.addEventListener("pause",()=>{if(plReal&&plState==="play"){plState="pause";ui()}});
+PL.addEventListener("ended",()=>{if(plReal){plState="pause";ui()}});
+PL.addEventListener("error",()=>{if(plReal&&plId){plState="err";ui()}});
+let plTick=0;PL.addEventListener("timeupdate",()=>{if(!plReal)return;const n=Date.now();if(n-plTick<500)return;plTick=n;ui()});
 
-/* ----- UI ----- */
-function loadBox(c){return `<div class="ald idle" data-lid="${c.id}"><span class="aldb"><i></i></span><span class="aldt"></span><button class="dlb" data-act="dl" data-id="${c.id}" title="${rtt("โหลดรอไว้","Download")}">⬇</button></div>`}
+/* ----- what the screen shows ----- */
+function loadBox(c){return `<div class="ald idle" data-lid="${c.id}"><span class="aldb"><i></i></span><span class="aldt">${dlText(c,DL[c.id])[2]}</span><button class="dlb" data-act="dl" data-id="${c.id}" title="${rtt("โหลดรอไว้","Download")}"${DL[c.id]?" hidden":""}>⬇</button></div>`}
 function playerUI(c){
  return `<div class="cp" data-cid="${c.id}"><button class="cpb" data-act="cplay" data-id="${c.id}" aria-label="${rtt("เล่น","Play")}">▶</button>
  <div class="cpm"><div class="cptr"><span class="cppos"></span><input type="range" class="cps" data-id="${c.id}" min="0" max="${Math.round(c.dur)}" step="1" value="0" aria-label="${rtt("ตำแหน่ง","Position")}"></div>
@@ -4033,29 +4055,25 @@ function playerUI(c){
 function dlText(c,d){
  if(!d)return [0,"idle",rtt("กด ▶ เพื่อฟัง หรือ ⬇ เพื่อโหลดรอไว้","▶ to listen · ⬇ to download for later")];
  const p=d.tot?Math.min(100,Math.round(d.got/d.tot*100)):0;
- if(d.st==="q")return [0,"wait",rtt("⏳ รอคิวโหลด… (โหลดพร้อมกันได้ 3 คลิป)","⏳ Queued…")];
- if(d.st==="dl"&&!d.got)return [0,"wait",rtt("⬇ กำลังเชื่อมต่อ… เลื่อนไปดูหน้าอื่นได้ ระบบโหลดต่อให้","⬇ Connecting…")];
- if(d.st==="dl")return [p,"wait",rtt(`⬇ กำลังโหลด ${p}% · ${mb(d.got)}/${mb(d.tot)} MB · เลื่อนไปดูหน้าอื่นได้ ระบบโหลดต่อให้`,`⬇ Loading ${p}% · you can browse other pages meanwhile`)];
- if(d.st==="ok")return [100,"ok",rtt(`✓ โหลดแล้ว พร้อมฟังทันที${d.saved?" · เก็บไว้ในเครื่องแล้ว":""}`,`✓ Ready${d.saved?" · saved on this device":""}`)];
+ if(d.st==="q")return [0,"wait",rtt("⏳ รอคิวโหลด…","⏳ Queued…")];
+ if(d.st==="dl"&&!d.got)return [0,"wait",rtt("⬇ กำลังเชื่อมต่อ… เลื่อนไปดูหน้าอื่นได้","⬇ Connecting…")];
+ if(d.st==="dl")return [p,"wait",rtt(`⬇ กำลังโหลด ${p}% · ${mb(d.got)}/${mb(d.tot)} MB`,`⬇ Loading ${p}%`)];
+ if(d.st==="ok")return [100,"ok",rtt(`✓ พร้อมฟังทันที${d.saved?" · อยู่ในเครื่องแล้ว":""}`,`✓ Ready${d.saved?" · on this device":""}`)];
  if(d.st==="stream")return [0,"ok",rtt("เล่นแบบสตรีม (เปิดจากไฟล์ในเครื่อง)","Streaming")];
  return [100,"err",rtt("โหลดไม่สำเร็จ แตะ ⬇ เพื่อลองใหม่","Failed. Tap ⬇ to retry")];
 }
-function dlUI(id){
+function paintBox(id){
  const c=clipById(id);if(!c)return;
- const [p,cls,t]=dlText(c,DL[id]);
+ const [p,cls,t]=dlText(c,DL[id]),st=DL[id]&&DL[id].st;
  document.querySelectorAll(`.ald[data-lid="${id}"]`).forEach(box=>{box.className="ald "+cls;box.querySelector("i").style.width=p+"%";box.querySelector(".aldt").textContent=t;
-  const b=box.querySelector(".dlb");if(b){const st=DL[id]&&DL[id].st;b.hidden=st==="ok"||st==="dl"||st==="q"||st==="stream"}});
- if(id===plId)plUI();else dlPill();
+  const b=box.querySelector(".dlb");if(b)b.hidden=!!st&&st!=="err"});
 }
 function dlPill(){
- bulkUI();
- const act=Object.keys(DL).filter(k=>DL[k].st==="q"||DL[k].st==="dl");
- let el=document.getElementById("dlp");
- if(!act.length){if(el)el.remove();return}
+ const act=DLQ.length+DLN;let el=document.getElementById("dlp");
+ if(!act||document.getElementById("splash")){if(el)el.remove();return}
  if(!el){el=document.createElement("div");el.id="dlp";document.body.appendChild(el)}
- const got=act.reduce((a,k)=>a+DL[k].got,0),tot=act.reduce((a,k)=>a+(DL[k].tot||estBytes(clipById(k)||{})),0);
- if(BULK){const b=bulkStat();el.innerHTML=`⬇ ${rtt("โหลดทั้งหมด","All audio")} ${b.ok}/${b.n} · ${b.pc}%`;return}
- el.innerHTML=`⬇ ${rtt("กำลังโหลด","Loading")} ${act.length} ${rtt("คลิป","clip(s)")} · ${tot?Math.round(got/tot*100):0}%`;
+ if(BULK){const b=bulkStat();el.textContent=`⬇ ${rtt("โหลดเสียงทั้งหมด","All audio")} ${b.ok}/${b.n} · ${b.pc}%`;return}
+ el.textContent=`⬇ ${rtt("กำลังโหลด","Loading")} ${act} ${rtt("คลิป","clip(s)")}`;
 }
 function npbBuild(){
  let bar=document.getElementById("npb");if(bar)return bar;
@@ -4065,103 +4083,88 @@ function npbBuild(){
  document.body.appendChild(bar);return bar;
 }
 function plUI(){
- const c=clipById(plId),d=c?DL[plId]:null,dur=c?(isFinite(PL.duration)&&PL.duration>0&&PL.src.indexOf("data:")!==0?PL.duration:c.dur):0;
- const playing=plState==="play";
+ const c=clipById(plId),d=c?DL[plId]:null,busy=plState==="play"||plState==="wait";
+ const dur=c?(plReal&&isFinite(PL.duration)&&PL.duration>0?PL.duration:c.dur):0,t=plReal?PL.currentTime:0;
  document.querySelectorAll(".cp").forEach(el=>{const on=el.dataset.cid===plId;el.classList.toggle("on",on);
-  const b=el.querySelector(".cpb");b.textContent=on&&(playing||plState==="wait")?"❚❚":"▶";b.classList.toggle("spin",on&&plState==="wait");
+  const b=el.querySelector(".cpb");b.textContent=on&&busy?"❚❚":"▶";b.classList.toggle("spin",on&&plState==="wait");
   const pos=el.querySelector(".cppos"),r=el.querySelector(".cps"),cur=el.querySelector(".cur");
-  if(on&&dur&&plState!=="wait"){pos.style.width=Math.min(100,PL.currentTime/dur*100)+"%";if(document.activeElement!==r)r.value=Math.floor(PL.currentTime);cur.textContent=mmss(PL.currentTime)}
-  else{pos.style.width="0";r.value=0;cur.textContent="0:00"}});
- document.querySelectorAll(".mp .cpb").forEach(b=>{const on=b.dataset.id===plId;b.textContent=on&&(playing||plState==="wait")?"❚❚":"▶";b.classList.toggle("spin",on&&plState==="wait")});
- if(!c){const bar=document.getElementById("npb");if(bar)bar.remove();dlPill();return}
+  if(on&&dur&&plReal){pos.style.width=Math.min(100,t/dur*100)+"%";if(document.activeElement!==r)r.value=Math.floor(t);cur.textContent=mmss(t)}
+  else if(pos.style.width!=="0px"){pos.style.width="0";r.value=0;cur.textContent="0:00"}});
+ document.querySelectorAll(".mp .cpb").forEach(b=>{const on=b.dataset.id===plId;b.textContent=on&&busy?"❚❚":"▶";b.classList.toggle("spin",on&&plState==="wait")});
+ if(!c){const bar=document.getElementById("npb");if(bar)bar.remove();return}
  const bar=npbBuild();bar.className=plState;
- bar.querySelector(".cpb").textContent=playing||plState==="wait"?"❚❚":"▶";bar.querySelector(".npg").dataset.id=plId;
+ bar.querySelector(".cpb").textContent=busy?"❚❚":"▶";bar.querySelector(".npg").dataset.id=plId;
  bar.querySelector("b").textContent=rtt(c.title_th,c.title_en||c.title_th);
  const p=d&&d.tot?Math.min(100,Math.round(d.got/d.tot*100)):0;
  bar.querySelector(".npdl").style.width=(plState==="wait"?p:0)+"%";
- bar.querySelector(".cppos").style.width=(dur&&plState!=="wait"?Math.min(100,PL.currentTime/dur*100):0)+"%";
- bar.querySelector(".m").textContent=plState==="wait"?(d&&d.st==="dl"?rtt(`⬇ กำลังโหลด ${p}% · จะเล่นเองเมื่อโหลดเสร็จ`,`⬇ Loading ${p}% · plays when ready`):rtt("⏳ กำลังเตรียมเสียง…","⏳ Preparing…"))
-  :plState==="err"?rtt("โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่","Failed to load")
-  :plState==="ready"?rtt("✓ โหลดเสร็จ กด ▶ เพื่อฟัง","✓ Ready, press ▶")
-  :`${mmss(PL.currentTime)} / ${mmss(dur)}`;
- dlPill();
+ bar.querySelector(".cppos").style.width=(dur&&plReal?Math.min(100,t/dur*100):0)+"%";
+ bar.querySelector(".m").textContent=plState==="wait"?(d&&d.st==="dl"?rtt(`⬇ กำลังโหลด ${p}% · จะเล่นเองเมื่อโหลดเสร็จ`,`⬇ Loading ${p}% · plays when ready`):rtt("⏳ กำลังเปิดเสียง…","⏳ Opening…"))
+  :plState==="err"?rtt("เปิดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกด ▶ อีกครั้ง","Failed. Check internet and press ▶")
+  :`${mmss(t)} / ${mmss(dur)}`;
 }
-function plRefresh(){Object.keys(DL).forEach(id=>dlUI(id));plUI();
- document.querySelectorAll(".ald[data-lid]").forEach(box=>{if(!DL[box.dataset.lid]){const t=dlText(null,null);box.querySelector(".aldt").textContent=t[2]}})}
-async function audioStore(){   /* count only: reading every file back would be slow on phones */
+function plRefresh(){Object.keys(DL).forEach(id=>dirty.add(id));ui()}
+async function audioStore(){
  if(!CAN_CACHE)return null;
- try{const ca=await caches.open(ACACHE),ks=await ca.keys();let sz=0;
-  const byUrl={};CLIPS.forEach(c=>{try{byUrl[new URL(c.file,location.href).href]=c}catch(e){}});
-  ks.forEach(k=>{const c=byUrl[k.url];sz+=c?((DL[c.id]&&DL[c.id].tot)||estBytes(c)):0});
-  return {n:ks.length,sz}}catch(e){return null}
+ try{const ks=await (await caches.open(ACACHE)).keys(),byUrl={};CLIPS.forEach(c=>{try{byUrl[new URL(c.file,location.href).href]=c}catch(e){}});
+  let sz=0;ks.forEach(k=>{const c=byUrl[k.url];if(c)sz+=(DL[c.id]&&DL[c.id].tot)||estBytes(c)});return {n:ks.length,sz}}catch(e){return null}
 }
 
-/* ---------- keep everything on this device (one tap) ----------
-   Downloads every teacher clip + the page's pictures into the phone's storage.
-   Files are written to storage and NOT kept in memory, so even ~180 clips do not
-   overload an iPhone. Later, a clip plays straight from the phone: no waiting, no freezing. */
-const SWCACHE="tajweed-v3";
+/* ---------- keep everything on this device ----------
+   On opening, the welcome screen downloads every clip that is not on the phone yet
+   (with a % bar while the hadith is shown). After that, everything plays instantly. */
+const SWCACHE="tajweed-v4";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./audio/manifest.js","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./icons/madrasah-logo.png",
  "./img/bg.jpg","./img/bg-g.jpg","./img/o-arch.png","./img/o-corner.png","./img/o-star8.png","./img/o-moon.png","./img/o-book.png","./img/o-fleur.png","./img/o-mandala.png","./img/o-swirl.png","./img/o-cal1.png","./img/o-plaque.png"];
-let BULK=false,bulkScanned=false,bulkAssets=0;
-try{BULK=localStorage.getItem("mk-bulk")==="1"}catch(e){}
+let BULK=false,bulkScanned=false,bulkWasDone=null;
 function bulkStat(){
  let ok=0,act=0,err=0,got=0,tot=0;
  CLIPS.forEach(c=>{const d=DL[c.id],e=estBytes(c);
   if(d&&d.st==="ok"&&d.saved){ok++;got+=d.tot||e;tot+=d.tot||e}
-  else if(d&&d.nosave){err++;tot+=e}
   else if(d&&(d.st==="dl"||d.st==="q")){act++;got+=d.got||0;tot+=d.tot||e}
-  else{if(d&&d.st==="err")err++;tot+=e}});
+  else{if(d&&(d.st==="err"||d.nosave))err++;tot+=e}});
  return {n:CLIPS.length,ok,act,err,got,tot,pc:tot?Math.min(100,Math.floor(got/tot*100)):0,done:CLIPS.length>0&&ok===CLIPS.length};
 }
-async function bulkScan(){   /* which clips are already on this phone? */
- if(!CAN_CACHE||!CLIPS.length){bulkScanned=true;return}
- try{const ca=await caches.open(ACACHE),ks=await ca.keys(),have=new Set(ks.map(k=>k.url));
+async function bulkScan(){   /* which clips are already on this phone? (reads only the list, fast) */
+ if(CAN_CACHE&&CLIPS.length){try{const have=new Set((await (await caches.open(ACACHE)).keys()).map(k=>k.url));
   CLIPS.forEach(c=>{let u="";try{u=new URL(c.file,location.href).href}catch(e){}
-   if(have.has(u)&&!(DL[c.id]&&DL[c.id].st==="ok")){const e=estBytes(c);DL[c.id]={st:"ok",saved:1,got:e,tot:e}}});
- }catch(e){}
- bulkScanned=true;
- if(BULK&&!bulkStat().done)bulkStart(true);else{bulkUI();Object.keys(DL).forEach(dlUI)}
+   if(have.has(u)&&!(DL[c.id]&&DL[c.id].st==="ok")){const e=estBytes(c);DL[c.id]={st:"ok",saved:1,got:e,tot:e}}})}catch(e){}}
+ bulkScanned=true;plRefresh();return bulkStat();
 }
-function bulkStart(resume){
- if(!CAN_CACHE)return;
- BULK=true;try{localStorage.setItem("mk-bulk","1")}catch(e){}
+function bulkStart(){
+ if(!CAN_CACHE||!CLIPS.length)return;
+ BULK=true;
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}   /* ask the phone not to clear these files */
- caches.open(SWCACHE).then(ca=>Promise.all(ASSETS.map(a=>ca.add(a).then(()=>bulkAssets++).catch(()=>{})))).then(bulkUI);
- CLIPS.forEach(c=>{const d=DL[c.id];if(!d||d.st==="err"||d.st==="idle"){dlStart(c.id,false);DL[c.id].bulk=1}});
- bulkUI();
+ caches.open(SWCACHE).then(ca=>Promise.all(ASSETS.map(a=>ca.add(a).catch(()=>{})))).catch(()=>{});
+ CLIPS.forEach(c=>{const d=DL[c.id];if(!d||d.st==="err")dlStart(c.id,false)});
+ ui();
 }
 function bulkPause(){
- BULK=false;try{localStorage.setItem("mk-bulk","0")}catch(e){}
- for(let i=DLQ.length-1;i>=0;i--){const id=DLQ[i];if(DL[id]&&DL[id].bulk&&id!==plWant){DLQ.splice(i,1);delete DL[id];dlUI(id)}}
- bulkUI();
+ BULK=false;
+ for(let i=DLQ.length-1;i>=0;i--){const id=DLQ[i];if(id!==plId){DLQ.splice(i,1);delete DL[id];dirty.add(id)}}
+ ui();
 }
-function bulkHtml(){
- if(!CLIPS.length)return "";
- return `<div class="bulk ornc" id="bulk" aria-live="polite">${bulkInner()}</div>`;
-}
+function bulkHtml(){return CLIPS.length?`<div class="bulk ornc" id="bulk" aria-live="polite">${bulkInner()}</div>`:""}
 function bulkInner(){
  const s=bulkStat(),size=mb(CLIPS.reduce((a,c)=>a+estBytes(c),0));
  const ic=s.done?`<span class="bkok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>`:`<span class="bkic orn" style="--m:url(img/o-book.png)" aria-hidden="true"></span>`;
- if(!CAN_CACHE)return `${ic}<div class="bkm"><b>${rtt("โหลดเสียงทั้งหมดเก็บไว้ในเครื่อง","Keep all audio on this device")}</b><p class="m">${rtt("ใช้ได้เมื่อเปิดผ่านลิงก์เว็บ (https://…) หรือจากไอคอนบนหน้าจอเท่านั้น · ตอนนี้เปิดจากไฟล์ในเครื่อง เสียงจะเล่นแบบสตรีม","Works only when opened from the web link or the home-screen icon.")}</p></div>`;
+ if(!CAN_CACHE)return `${ic}<div class="bkm"><b>${rtt("โหลดเสียงทั้งหมดเก็บไว้ในเครื่อง","Keep all audio on this device")}</b><p class="m">${rtt("ใช้ได้เมื่อเปิดผ่านลิงก์เว็บ (https://…) หรือจากไอคอนบนหน้าจอเท่านั้น","Works only when opened from the web link or the home-screen icon.")}</p></div>`;
  if(!bulkScanned)return `${ic}<div class="bkm"><b>${rtt("กำลังตรวจไฟล์ในเครื่อง…","Checking this device…")}</b></div>`;
- if(s.done)return `${ic}<div class="bkm"><b>${rtt("โหลดแล้ว ✓ เสียงอาจารย์ครบทุกคลิปอยู่ในเครื่องนี้","Downloaded ✓ All teacher audio is on this device")}</b><p class="m">${rtt(`${s.n} คลิป · ประมาณ ${mb(s.tot)} MB · กดฟังได้ทันที ไม่ต้องรอโหลด ใช้ได้แม้ไม่มีอินเทอร์เน็ต`,`${s.n} clips · ~${mb(s.tot)} MB · plays instantly, even offline`)}</p></div>`;
- const run=BULK&&(s.act>0);
- const bar=`<div class="bkbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pc}"><i style="width:${s.pc}%"></i></div><span class="bkt">${s.ok} / ${s.n} ${rtt("คลิป","clips")} · ${s.pc}%${s.err?` · <span class="bad">${rtt("ไม่สำเร็จ","failed")} ${s.err}</span>`:""}</span>`;
+ if(s.done)return `${ic}<div class="bkm"><b>${rtt("โหลดแล้ว ✓ เสียงอาจารย์ครบทุกคลิปอยู่ในเครื่องนี้","Downloaded ✓ All teacher audio is on this device")}</b><p class="m">${rtt(`${s.n} คลิป · ประมาณ ${mb(s.tot)} MB · กดฟังได้ทันที ใช้ได้แม้ไม่มีอินเทอร์เน็ต`,`${s.n} clips · ~${mb(s.tot)} MB · plays instantly, even offline`)}</p></div>`;
+ const run=BULK&&s.act>0;
  return `${ic}<div class="bkm"><b>${run?rtt("กำลังโหลดเสียงทั้งหมดเก็บไว้ในเครื่อง…","Downloading all audio…"):rtt("แนะนำ: โหลดเสียงทั้งหมดเก็บไว้ในเครื่อง","Recommended: keep all audio on this device")}</b>
- <p class="m">${run?rtt("เปิดแอปค้างไว้จนเสร็จ (ปิดหน้าจอได้ แต่อย่าปิดแอป) · ระหว่างนี้เรียนหน้าอื่นได้ตามปกติ · ถ้าปิดไปก่อน เปิดใหม่จะโหลดต่อจากเดิม","Keep the app open until done. You can keep studying meanwhile."):rtt(`ตัวเลือกนี้ทำให้เจอปัญหาตอนใช้น้อยลงมาก ไม่ค่อยค้าง กดฟังแล้วเล่นทันที และใช้ได้แม้ไม่มีเน็ต · ใช้พื้นที่ประมาณ ${size} MB · แนะนำให้ต่อ Wi-Fi`,`Far fewer problems and almost no freezing: clips play instantly, even offline. Uses about ${size} MB. Wi-Fi recommended.`)}</p>
- ${s.ok||run?bar:""}</div>
+ <p class="m">${run?rtt("เปิดแอปค้างไว้จนเสร็จ ระหว่างนี้เรียนหน้าอื่นได้ · ถ้าปิดไปก่อน เปิดใหม่จะโหลดต่อจากเดิม","Keep the app open until done."):rtt(`ตัวเลือกนี้ทำให้เจอปัญหาตอนใช้น้อยลงมาก ไม่ค่อยค้าง กดฟังแล้วเล่นทันที ใช้ได้แม้ไม่มีเน็ต · ประมาณ ${size} MB · แนะนำ Wi-Fi`,`Far fewer problems, almost no freezing, works offline. About ${size} MB. Wi-Fi recommended.`)}</p>
+ ${s.ok||run?`<div class="bkbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pc}"><i style="width:${s.pc}%"></i></div><span class="bkt">${s.ok} / ${s.n} ${rtt("คลิป","clips")} · ${s.pc}%${s.err?` · <span class="bad">${rtt("ไม่สำเร็จ","failed")} ${s.err}</span>`:""}</span>`:""}</div>
  <button class="bkbtn${run?" on":""}" data-act="${run?"bulkpause":"bulk"}">${run?rtt("❚❚ หยุดไว้ก่อน","❚❚ Pause"):s.ok?rtt(`⬇ โหลดต่อ (เหลือ ${s.n-s.ok} คลิป)`,`⬇ Continue (${s.n-s.ok} left)`):rtt(`⬇ โหลดทั้งหมด (~${size} MB)`,`⬇ Download all (~${size} MB)`)}</button>`;
 }
-let bulkT=0,bulkWasDone=null;
+let bulkLast=0;
 function bulkUI(){
- const els=document.querySelectorAll(".bulk");if(!els.length)return;
- const n=Date.now();if(n-bulkT<300){clearTimeout(bulkUI.t);bulkUI.t=setTimeout(bulkUI,320);return}bulkT=n;
- const s=bulkStat();
- if(s.done&&BULK){BULK=false;try{localStorage.setItem("mk-bulk","0")}catch(e){}}
- const h=bulkInner();
- els.forEach(el=>{el.classList.toggle("done",s.done);el.classList.toggle("pop",s.done&&bulkWasDone===false);el.innerHTML=h});
+ const n=Date.now(),s=bulkStat();
+ if(s.done)BULK=false;
+ const els=document.querySelectorAll(".bulk");
+ if(els.length&&(n-bulkLast>400||s.done!==bulkWasDone)){bulkLast=n;const h=bulkInner();
+  els.forEach(el=>{el.classList.toggle("done",s.done);el.classList.toggle("pop",s.done&&bulkWasDone===false);el.innerHTML=h})}
  bulkWasDone=s.done;
+ spPre(s);
 }
 
 /* ---------- welcome screen: madrasah logo → app emblem → a short hadith ---------- */
@@ -4211,12 +4214,39 @@ function showSplash(force){
  <div class="sp1"><div class="lgm" role="img" aria-label="Madrasah Al-wabil"></div><span lang="ar">مدرسة الوابل</span></div>
  <div class="sp2"><div class="embw">${EMBLEM}</div><b>ตัจญ์วีด</b><span>มัครอจญ์ · ซีฟาต · หลักการอ่าน</span></div>
  <div class="sp3"><div class="hdc ornc" aria-live="polite">${hdHtml(hdPick())}</div>
+ <div class="sppre" hidden><div class="spbar"><i></i></div><p class="sptx"></p></div>
  <div class="sprow"><button class="spmore" data-act="sphd">↻ ฮะดีษอื่น</button><button class="spgo" data-act="spgo">เข้าเรียน →</button></div>
+ <p class="spnow" hidden><button data-act="spnow">เข้าใช้ก่อน (ให้โหลดต่อเบื้องหลัง)</button></p>
  <p class="spnote">คำแปลเป็นความหมายโดยสรุป</p></div>`;
  document.body.appendChild(el);document.documentElement.classList.add("spon");
- requestAnimationFrame(()=>el.classList.add("run"));
+ requestAnimationFrame(()=>el.classList.add("run"));embCenter(el);
 }
-function closeSplash(){const el=document.getElementById("splash");if(!el)return;el.classList.add("out");document.documentElement.classList.remove("spon");setTimeout(()=>el.remove(),600)}
+function closeSplash(){const el=document.getElementById("splash");if(!el)return;el.classList.add("out");document.documentElement.classList.remove("spon");setTimeout(()=>{el.remove();ui()},600)}
+/* welcome screen as a loading screen: download every clip while the hadith is read */
+function spGate(){
+ const el=document.getElementById("splash");if(!el)return;
+ el.classList.add("gate");el.querySelector(".sppre").hidden=false;el.querySelector(".spnow").hidden=false;
+ const go=el.querySelector(".spgo");go.disabled=true;spPre(bulkStat());
+}
+function spPre(s){
+ const el=document.getElementById("splash");if(!el||!el.classList.contains("gate"))return;
+ const go=el.querySelector(".spgo"),tx=el.querySelector(".sptx");
+ el.querySelector(".spbar i").style.width=s.pc+"%";
+ if(s.done){el.classList.add("ready");go.disabled=false;go.textContent="✓ พร้อมแล้ว เข้าเรียน →";tx.textContent=`เสียงอาจารย์ครบ ${s.n} คลิป อยู่ในเครื่องแล้ว ใช้งานได้ลื่น ไม่ต้องรอโหลด`;el.querySelector(".spnow").hidden=true;return}
+ go.textContent=`กำลังเตรียม ${s.pc}%`;
+ tx.textContent=`กำลังโหลดเสียงอาจารย์เก็บไว้ในเครื่อง ${s.ok}/${s.n} คลิป · ${mb(s.got)}/${mb(s.tot)} MB`+(s.err&&!s.act?` · ไม่สำเร็จ ${s.err} คลิป (ตรวจเน็ตแล้วกดรีเฟรช)`:"")+(s.ok?"":" · ครั้งแรกใช้เวลาสักพัก แนะนำ Wi-Fi · ครั้งต่อไปเข้าได้ทันที");
+ if(s.err&&!s.act){go.disabled=false;go.textContent="เข้าเรียน →"}
+}
+/* centre the ض in the emblem by its real ink, whatever font the phone uses */
+function embCenter(root){
+ const t=root.querySelector(".emb .e4");if(!t)return;
+ const fit=()=>{try{const cv=document.createElement("canvas").getContext("2d");cv.font=`72px ${getComputedStyle(t).fontFamily}`;cv.textAlign="center";cv.textBaseline="alphabetic";
+  const m=cv.measureText("ض");if(!m.actualBoundingBoxAscent)return;
+  t.setAttribute("y",(100+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2).toFixed(1));
+  t.setAttribute("x",(100-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2).toFixed(1))}catch(e){}};
+ fit();if(document.fonts&&document.fonts.load)document.fonts.load("72px Amiri","ض").then(fit,()=>{});
+}
+
 
 
 
@@ -4334,8 +4364,11 @@ document.addEventListener("click",e=>{
  else if(a==="sphd"){const c=document.querySelector("#splash .hdc");if(c){c.classList.add("sw");setTimeout(()=>{c.innerHTML=hdHtml(hdPick());c.classList.remove("sw")},300)}}
  else if(a==="spgo"){closeSplash();setTimeout(()=>showReminder(false),700)}
  else if(a==="spset"){SET.splash=SET.splash===false;saveSET();rer()}
- else if(a==="spshow"){showSplash(true)}
- else if(a==="aclear"){if(CAN_CACHE&&confirm(rtt("ลบเสียงอาจารย์ที่เก็บไว้ในเครื่องทั้งหมด?","Remove all saved audio from this device?"))){bulkPause();caches.delete(ACACHE).then(()=>{Object.keys(DL).forEach(k=>{const d=DL[k];if(d.st==="ok"){if(d.blob)d.saved=0;else delete DL[k]}});rer()})}}
+ else if(a==="spshow"){showSplash(true);if(!bulkStat().done&&CAN_CACHE&&CLIPS.length){spGate();bulkStart()}}
+ else if(a==="preset"){SET.preload=SET.preload===false;saveSET();rer()}
+ else if(a==="refresh"){b.textContent="⟳ …";const go=()=>location.reload();try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration().then(r=>r?r.update().catch(()=>{}):0).then(go,go):go()}catch(x){go()}}
+ else if(a==="spnow"){closeSplash()}
+ else if(a==="aclear"){if(CAN_CACHE&&confirm(rtt("ลบเสียงอาจารย์ที่เก็บไว้ในเครื่องทั้งหมด?","Remove all saved audio from this device?"))){bulkPause();caches.delete(ACACHE).then(()=>{Object.keys(DL).forEach(k=>{if(DL[k].st==="ok"&&!DL[k].blob)delete DL[k];else if(DL[k].saved)DL[k].saved=0});rer()})}}
  else if(a==="bulk")bulkStart();
  else if(a==="bulkpause")bulkPause();
  else if(a==="npclose"){plClose()}
@@ -4369,8 +4402,9 @@ document.addEventListener("click",e=>{
  else if(a==="sfx"){sfAnd.clear();rer()}
  else if(a==="cswap"){location.hash=`#/compare/${document.getElementById("cb").value}/${document.getElementById("ca").value}`}
 });
-document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("cps")){const id=e.target.dataset.id,v=+e.target.value;if(id===plId){PL.currentTime=v;plUI()}else plStart(id,v);return}if(e.target.id==="spass"){document.getElementById("spv").textContent=e.target.value+"%";return}if(e.target.id==="auq"){auQ=e.target.value;document.getElementById("aulist").innerHTML=auList(parse()[1]);return}if(e.target.id==="tempo"){tempo=+e.target.value;document.getElementById("tempo-v").textContent=(tempo/1000).toFixed(2);return}if(e.target.id==="q"){q=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}});
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("cps")){const id=e.target.dataset.id,v=+e.target.value;if(id===plId&&plReal){PL.currentTime=v;ui()}return}if(e.target.id==="spass"){document.getElementById("spv").textContent=e.target.value+"%";return}if(e.target.id==="auq"){auQ=e.target.value;document.getElementById("aulist").innerHTML=auList(parse()[1]);return}if(e.target.id==="tempo"){tempo=+e.target.value;document.getElementById("tempo-v").textContent=(tempo/1000).toFixed(2);return}if(e.target.id==="q"){q=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}});
 document.addEventListener("change",e=>{
+ if(e.target.classList&&e.target.classList.contains("cps")){const id=e.target.dataset.id;if(id!==plId||!plReal)plStart(id,+e.target.value);return}
  if(e.target.id==="impf"&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{try{bkRestore(JSON.parse(fr.result))}catch(x){bkMsg(rtt("ไฟล์ไม่ถูกต้อง","That file is not a valid backup"),0)}};fr.readAsText(e.target.files[0]);return}
  if(e.target.id==="pcol"){SET.custom=e.target.value;saveSET();applyPalette();rer();return}
  if(e.target.id==="spass"){SET.pass=+e.target.value;saveSET();syncProgress();rer();return}
@@ -4395,7 +4429,8 @@ function pageGo(){
 syncProgress();
 render(false);
 (()=>{const v=document.createElement("div");v.className="verb";v.textContent=APP_VER;document.body.appendChild(v)})();
-showSplash(false);bulkScan();
+showSplash(false);
+bulkScan().then(st=>{if(CAN_CACHE&&CLIPS.length&&SET.preload!==false&&!st.done){if(!document.getElementById("splash"))showSplash(true);spGate();bulkStart()}});
 if(!document.getElementById("splash"))setTimeout(()=>showReminder(false),600);
 </script>
 </body>

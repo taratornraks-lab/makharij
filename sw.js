@@ -3,7 +3,7 @@
    the saved copy is used only when there is no connection.
    Teacher audio is kept separately by the page itself (cache "tajweed-audio-v1")
    and is NEVER deleted here, so an update does not wipe downloaded clips. */
-const CACHE="tajweed-v3";
+const CACHE="tajweed-v4";
 const CORE=["./","./index.html","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./icons/madrasah-logo.png","./audio/manifest.js",
  "./img/bg.jpg","./img/bg-g.jpg","./img/o-arch.png","./img/o-corner.png","./img/o-star8.png","./img/o-moon.png","./img/o-book.png","./img/o-fleur.png","./img/o-mandala.png","./img/o-swirl.png","./img/o-cal1.png","./img/o-plaque.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
