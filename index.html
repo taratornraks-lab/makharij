@@ -433,8 +433,8 @@ button.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
 .mpt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
 .mpt b{font-size:.9rem}.mpt .m{font-size:.8rem;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sfp .mp{border-radius:12px}
+.sfp summary .hp{font-size:.8rem;opacity:.7}
 .sfp summary{grid-template-columns:6.2rem 1fr auto auto}
-.mp.mpflash{box-shadow:0 0 0 3px var(--accent);transition:box-shadow .3s}
 .sfp .sfgo{margin:.2rem 0;font-size:.9rem;background:var(--hl);border-color:var(--accent);color:var(--accent)}
 .sfp p.how{color:var(--ink);background:var(--hl);border-radius:8px;padding:.4rem .6rem}
 /* calmer teacher box */
@@ -721,11 +721,143 @@ main section section{background:none}main section section::after{display:none}
 #splash.ready .spgo{animation:okpop .5s cubic-bezier(.2,1.6,.4,1),sppulse 2.4s .6s ease-in-out infinite}
 .spnow{margin:.5rem 0 0}.spnow button{background:none;border:0;color:#e9d7f0;text-decoration:underline;font-size:.82rem;opacity:.75}
 #b-rf{font-size:1.05rem;line-height:1}
+/* ===== v13 ===== */
+/* quiz box at the end of each lesson: the main call to action */
+.qbox{position:relative;isolation:isolate;display:block;margin:2rem 0 1.2rem;padding:1.4rem 1.3rem 1.2rem;border:1.5px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-left-width:1.5px;border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel) 70%);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 14%,transparent);overflow:hidden}
+.qbox::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;z-index:-1;background:var(--accent);opacity:.08;-webkit-mask:url(img/o-mandala.png) center/contain no-repeat;mask:url(img/o-mandala.png) center/contain no-repeat}
+.qbox>div:first-child>b{display:block;font-size:1.25rem;line-height:1.4;color:var(--accent);margin-bottom:.2rem}
+.qbox.ok>div:first-child>b{color:var(--ok)}
+.qbox .row{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:.9rem}
+.qbox .lvb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:.75rem .4rem;border-radius:14px;font-weight:700;font-size:1.02rem;background:var(--accent);color:var(--on);border:1.5px solid var(--accent);text-align:center}
+.qbox .lvb:nth-child(1){background:color-mix(in srgb,var(--accent) 70%,var(--panel))}
+.qbox .lvb:nth-child(3){background:color-mix(in srgb,var(--accent) 80%,#000)}
+.qbox .lvb small{font-weight:400;font-size:.78rem}
+.qbox .lvb.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.qbox .lvb.on::after{content:"✓ ผ่าน";font-size:.72rem;font-weight:600}
+:root[lang=en] .qbox .lvb.on::after{content:"✓ passed"}
+.lbr{margin:.6rem 0 0;padding:.45rem .7rem;border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);font-size:.82rem;line-height:1.6}
+.lvm{display:inline-flex;gap:.25rem;vertical-align:middle}.lvm i{font-style:normal;font-size:.7rem;padding:0 .45rem;border-radius:999px;background:var(--ok);color:#fff}
+.lvm i.lv-e{background:color-mix(in srgb,var(--ok) 60%,var(--panel));color:var(--ink)}
+/* media library */
+.mtabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin:0 0 1rem;padding:.25rem;border-radius:14px;background:var(--hl)}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs a{flex:none;padding:.45rem .9rem;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.92rem;white-space:nowrap}
+.mtabs a[aria-current=page]{background:var(--panel);color:var(--accent);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mcard{display:flex;align-items:center;gap:.9rem;margin:.6rem 0 1.2rem;padding:.85rem 1rem;border-radius:16px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink)}
+.mcard:hover{border-color:var(--accent)}
+.mcard b{display:block}.mcard small{color:var(--muted)}
+.mci{flex:none;width:2.6rem;height:2rem;color:var(--accent)}.mcg{margin-left:auto;color:var(--accent);font-size:1.2rem}
+/* leaderboard */
+.lbme{border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--panel)}
+.lbmen{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:1.05rem}
+.lbmen input{font:inherit;padding:.4rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:12rem}
+.lbwarn{margin:.7rem 0 0;padding:.6rem .8rem;border-radius:10px;background:color-mix(in srgb,var(--bad) 10%,var(--panel));color:var(--ink);font-size:.9rem}
+.lbhd{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+button.sm,.lnk.sm{font-size:.8rem;padding:.15rem .6rem}
+.lbl{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.lbl li{display:grid;grid-template-columns:2rem 1fr auto;grid-template-areas:"i n p" "i b p";align-items:center;column-gap:.7rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.lbl li.me{border-color:var(--accent);background:var(--hl)}
+.lbi{grid-area:i;font-weight:700;text-align:center;color:var(--muted)}
+.lbl li.top .lbi{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;color:#2a0e3a;background:linear-gradient(135deg,#f5d68c,#c99a3c)}
+.lbl li.t2 .lbi{background:linear-gradient(135deg,#eceff3,#aab2bd)}.lbl li.t3 .lbi{background:linear-gradient(135deg,#f0c7a0,#b9783f)}
+.lbn{grid-area:n;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbbar{grid-area:b;height:.35rem;border-radius:999px;background:var(--line);overflow:hidden}.lbbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.lbp{grid-area:p;text-align:right;line-height:1.2}.lbp b{display:block;font-size:1.15rem;color:var(--accent)}.lbp small{color:var(--muted);font-size:.72rem}
+.lbrules{margin-top:1.5rem;padding:1rem 1.2rem;border-radius:16px;background:var(--hl)}
+.lbrules ol{margin:.3rem 0 0;padding-left:1.2rem;line-height:1.75}.lbrules li{margin:.25rem 0}
+.lbnone{border:1px dashed var(--line);border-radius:14px;padding:1rem}
+/* intention reminder before the leaderboard */
+#niy{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1.2rem 1rem calc(1.2rem + env(safe-area-inset-bottom));overflow:auto;color:#fff8e8;text-align:center;transition:opacity .45s,transform .45s}
+#niy.out{opacity:0;transform:scale(1.03)}
+.nyin{position:relative;max-width:30rem;width:100%;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.nyorn{width:84px;height:84px;color:#f5d68c;opacity:0;transform:scale(.5) rotate(-40deg)}
+#niy.run .nyorn{animation:nyspin 1.1s cubic-bezier(.2,1.2,.3,1) forwards}
+@keyframes nyspin{to{opacity:.9;transform:none}}
+.nyk{margin:0;font-size:.95rem;letter-spacing:.02em;color:#f5d68c}
+#niy .hdc{width:100%}
+#niy .nyk,#niy .hdc,#niy .nyl,#niy .nyh,#niy .nyhs,#niy .spgo{opacity:0;transform:translateY(14px)}
+#niy.run .nyk{animation:nyup .6s .5s forwards}#niy.run .hdc{animation:nyup .8s .8s forwards}
+#niy.run .nyl{animation:nyup .7s 1.5s forwards}#niy.run .nyh,#niy.run .nyhs{animation:nyup .7s 1.9s forwards}
+#niy.run .spgo{animation:nyup .6s 2.3s forwards,sppulse 2.4s 3s ease-in-out infinite}
+@keyframes nyup{to{opacity:1;transform:none}}
+.nyl{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;font-size:.95rem}
+.nyl li{padding:.35rem .9rem;border-radius:999px;background:rgba(255,248,232,.08);border:1px solid rgba(245,214,140,.25)}
+.nyh{margin:.2rem 0 0;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.4rem;color:#fff}
+.nyhs{margin:0;font-size:.82rem;color:#e9d7f0}
+@media (prefers-reduced-motion:reduce){#niy *{animation:none!important;opacity:1!important;transform:none!important}}
+/* ===== revision-in-prayer program ===== */
+.appsw{display:inline-flex;padding:3px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(245,214,140,.35);gap:2px;justify-self:start}
+.appsw a{padding:.22rem .8rem;border-radius:999px;color:#f3e7f7;text-decoration:none;font-size:.85rem;white-space:nowrap}
+.appsw a[aria-current=true]{background:linear-gradient(135deg,#f5d68c,#deb862);color:#2a0e3a;font-weight:700}
+.hzhero{display:flex;gap:1rem;align-items:center;margin-bottom:.4rem}
+.hzic{flex:none;width:64px;height:64px;color:var(--accent)}
+.hzsvg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hzsvg .h4{fill:#deb862;stroke:none}
+.hzhero h1::after{display:none}
+.hzmode{display:inline-flex;padding:3px;border-radius:12px;background:var(--hl);gap:3px;margin:.6rem 0 .2rem}
+.hzmode button{border:0;background:none;border-radius:9px;padding:.4rem .9rem}
+.hzmode button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:700}
+.hzmd{margin:.2rem 0 1rem}
+.hzs{border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;margin:.8rem 0;background:var(--panel);background-image:none}
+.hzs::after{display:none}
+.hzs.fajr{background:var(--hl)}
+.hzh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .8rem;align-items:baseline;margin-bottom:.3rem}
+.hzh b{font-size:1.08rem;color:var(--accent)}
+.hzl{list-style:none;margin:.3rem 0;padding:0;display:grid;gap:.45rem}
+.hzl li{display:flex;gap:.75rem;align-items:flex-start;padding:.55rem .6rem;border-radius:12px;background:var(--bg)}
+.hzl li.done{opacity:.6}.hzl li.done .rg{text-decoration:line-through}
+.rg{font-weight:600;line-height:1.6}.rg .ar{font-size:1.15rem}.rg small{font-weight:400;color:var(--muted)}
+.ck{flex:none;width:1.9rem;height:1.9rem;border-radius:9px;border:2px solid var(--accent);background:var(--panel);padding:0;position:relative}
+.ck[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.ck[aria-pressed=true]::after{content:"";position:absolute;left:.55rem;top:.25rem;width:.45rem;height:.85rem;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.rks summary{cursor:pointer;color:var(--accent);font-size:.88rem}.rks ol{margin:.3rem 0;line-height:1.8}
+.hzleft{border:1px dashed var(--bad);border-radius:14px;padding:.8rem 1rem;background:none}
+.hzleft::after{display:none}
+.hzempty{border:1px dashed var(--line);border-radius:14px;padding:1rem}
+.hzq{margin:1.5rem 0 0;padding:1rem 1.2rem;border-radius:16px;background:var(--hl);border:0;text-align:center}
+.hzq .ar{font-size:1.35rem;line-height:2;margin:0}.hzq p{margin:.3rem 0}.hzq cite{font-size:.8rem;color:var(--muted);font-style:normal}
+.hzform{border:1.5px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:18px;padding:1rem 1.1rem;background:var(--panel)}
+.pk{display:flex;gap:.5rem;align-items:center;margin:.45rem 0;flex-wrap:wrap}
+.pk>span{min-width:3.5rem;font-weight:600}
+.pk select,.pk input,.hzss input,.hzlv input,.nin{font:inherit;padding:.45rem .5rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pk select:first-of-type{flex:1;min-width:10rem;font-family:inherit}
+.pk input{flex:1;min-width:10rem}
+.nin{width:4.5rem}
+.lvpick{display:grid;gap:.4rem;margin:.4rem 0}
+.lvpick button{text-align:left;padding:.55rem .8rem;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--bad) calc((1 - var(--k))*100%),var(--ok));background:var(--panel)}
+.lvpick button[aria-pressed=true]{background:color-mix(in srgb,var(--bad) calc((1 - var(--k))*100%),var(--ok));color:#fff;font-weight:700}
+button.pri{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
+.hzcl{list-style:none;padding:0;display:grid;gap:.5rem}
+.hzcl li{border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;background:var(--panel);display:grid;gap:.25rem}
+.mbar{height:.3rem;border-radius:999px;background:var(--line);overflow:hidden}.mbar i{display:block;height:100%;background:var(--ok)}
+.hzss,.hzlv{list-style:none;padding:0;display:grid;gap:.5rem}
+.hzss li{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.hzss input[type=number]{width:4.2rem}
+.hzlv li{display:flex;gap:.5rem;align-items:center}.hzlv input{flex:1}
+.sw2{display:inline-flex;gap:.45rem;align-items:center;margin:.3rem 0}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(20,0,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:1rem;animation:fadein .2s}
+.mbox{background:var(--panel);color:var(--ink);border-radius:20px;padding:1.2rem;max-width:28rem;width:100%;animation:nyup .3s both;transform:translateY(14px)}
+.mbox h2{margin:.2rem 0 .5rem}
+@keyframes fadein{from{opacity:0}}
+/* switching to the revision program */
+#pgsw{position:fixed;inset:0;z-index:95;pointer-events:none;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#5e2a73,#2a0e3a 70%);opacity:0;transition:opacity .35s}
+#pgsw.run{opacity:1}#pgsw.out{opacity:0;transition:opacity .5s}
+.pgswin{display:grid;justify-items:center;gap:.8rem;color:#f5d68c}
+.pgswin b{color:#fff8e8;font-size:1.25rem;opacity:0;transform:translateY(10px);animation:nyup .5s .55s forwards}
+.pgsi{width:110px;height:110px}
+.pgsi .hzsvg path{stroke-dasharray:100;stroke-dashoffset:100}
+#pgsw.run .h1{animation:spdraw .7s .05s forwards}#pgsw.run .h2{animation:spdraw .5s .45s forwards}#pgsw.run .h3{animation:spdraw .3s .75s forwards}
+.pgsi .h4{stroke-dasharray:none;stroke-dashoffset:0;opacity:0;transform-origin:36px 23px;transform:scale(.3)}#pgsw.run .h4{animation:nyspin .5s .8s forwards}
+.hzhero .hzsvg path{stroke-dasharray:100;stroke-dashoffset:0}
+#app.pgin .hzhero .h1{animation:hzdraw .9s ease-out backwards}#app.pgin .hzhero .h2{animation:hzdraw .6s .4s ease-out backwards}
+@keyframes hzdraw{from{stroke-dashoffset:100}}
+@media print{.appsw,.ck{display:none}}
 </style>
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="#/" id="t-title"></a>
+  <div class="appsw" id="appsw" role="group" aria-label="program"><a href="#/" data-p="t">ตัจญ์วีด</a><a href="#/hz" data-p="h">ทวนในละหมาด</a></div>
   <nav id="nav" aria-label="main"></nav>
   <div class="ctl">
     <button id="b-th" data-act="th" aria-pressed="true">ไทย</button>
@@ -2522,7 +2654,7 @@ function sifPanel(l){
  const btn=(k,n)=>`<button data-sfl="${k}" aria-pressed="${g===k}">${n}</button>`;
  return `<aside class="sfp" lang="${g}"><div class="sfh"><b>${th?"ซีฟาตของอักษร":"Sifat of"} <span class="ar" lang="ar">${l.ar}</span></b>
  <span class="sft">${btn("th","ไทย")}${btn("en","English")}</span></div>
- ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span></summary><p>${esc(s.def[g])}</p>${SX[k]?`<p class="how">${esc(SX[k].how)}</p>`:""}<p><a class="${bestClip("sifa:"+SIFID[k])?"lnk sfgo":"m"}"${bestClip("sifa:"+SIFID[k])?' data-sfmp="1"':""} href="#/sifat/${encodeURIComponent(k)}">${bestClip("sifa:"+SIFID[k])?(th?"🎧 ฟังเสียงอาจารย์ที่หน้าซีฟานี้ →":"🎧 Hear the teacher on this sifa's page →"):(th?"เปิดหน้าซีฟาตนี้ →":"Open this sifa →")}</a></p></details>`}).join("")}
+ ${l.sifat.map(k=>{const s=SBY[k];return `<details data-sf="${k}"${sfOpen.has(k)?" open":""}><summary><span class="ar" lang="ar">${s.ar}</span><span>${esc(s.gloss[g])}</span>${bestClip("sifa:"+SIFID[k])?'<span class="hp" title="audio">🎧</span>':""}</summary><p>${esc(s.def[g])}</p>${SX[k]?`<p class="how">${esc(SX[k].how)}</p>`:""}<p><a class="${bestClip("sifa:"+SIFID[k])?"lnk sfgo":"m"}" href="#/sifat/${encodeURIComponent(k)}">${bestClip("sifa:"+SIFID[k])?(th?"🎧 ฟังเสียงอาจารย์ที่หน้าซีฟานี้ →":"🎧 Hear the teacher on this sifa's page →"):(th?"เปิดหน้าซีฟาตนี้ →":"Open this sifa →")}</a></p></details>`}).join("")}
  <p class="m">${th?"กดที่ซีฟาตเพื่อดูคำอธิบาย · เสียงอาจารย์ 🎧 อยู่ที่หน้าซีฟานั้น":"Tap a sifat for its explanation · the teacher's audio 🎧 is on that sifa's page"}</p></aside>`;
 }
 
@@ -2570,7 +2702,7 @@ function homePage(){
  const conf=CONF.map(p=>`<a class="lnk" href="#/compare/${p[0]}/${p[1]}"><span class="ar" lang="ar">${BY[p[0]].ar} · ${BY[p[1]].ar}</span></a>`).join(" ");
  return `<h1>${x.title}</h1>${bulkHtml()}<p class="muted">${x.intro}</p>
  <div class="prog"><b>${rtt("ความคืบหน้า","Your progress")}</b><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${dn}"><i style="width:${Math.round(dn/tot*100)}%"></i></span><span>${dn} / ${tot} ${rtt("อักษร","letters")}</span></div>
- ${!IS_APP&&(IS_IOS||IS_AND)?`<a class="lnk insb" href="#/install">📲 ${rtt("ติดตั้งเป็นแอปบนหน้าจอมือถือ","Add this app to your home screen")}</a>`:""}
+ ${!IS_APP&&(IS_IOS||IS_AND)?`<a class="lnk insb" href="#/install">${rtt("ติดตั้งเป็นแอปบนหน้าจอมือถือ","Add this app to your home screen")}</a>`:""}
  ${mkOverview()}
  <div class="tools"><input type="search" id="q" value="${esc(q)}" placeholder="${esc(x.search)}" aria-label="${esc(x.search)}" autocomplete="off">
  <select id="rf" aria-label="${esc(x.region)}"><option value="all">${x.all}</option>${REGKEYS.map(k=>`<option value="${k}"${regF===k?" selected":""}>${T(REG[k])}</option>`).join("")}</select>
@@ -2593,7 +2725,7 @@ function gridHtml(){
 }
 
 /* ---------- letter page ---------- */
-let swHide=false,swPick={};
+let swHide=false,swPick={},lastR="",lastProg="";
 function switchesHtml(l){
  return PAIRS.map((pr,pi)=>{
   const mine=pr.find(k=>l.set.has(k)),key=l.id+"|"+pi,pk=swPick[key];
@@ -2624,13 +2756,8 @@ function letterPage(l){
    <p class="balrow">${balance(l)}<span class="m">${rtt("ซีฟาตแข็ง","strong")} ${sc} · ${rtt("อ่อน","weak")} ${wc}</span></p>
    ${quizCTA("letter:"+l.id,true)}</div></div>
 
- ${teachBox(["letter:"+l.id],["region:"+l.region])}
- ${jabFor(l).length?`<section><h2>🗣 ${rtt("ฝึกกับเชคญาบิร (ริยาเฎาะตุ้ลลิซาน)","Practise with Sheikh Jabir")}</h2><div class="vids">${jabFor(l).map(jabCard).join("")}</div></section>`:""}
+ ${letterMediaCard(l)}
  <section><h2>${x.h.mk}</h2>${mk}</section>
-
- ${vs.length?`<section><h2>${x.h.how}</h2><div class="vids">${vs.map(v=>vid(v,false)).join("")}</div></section>`:""}
-
- ${vidsFor(l).length?`<section><h2>${x.h.th}</h2><div class="vids">${vidsFor(l).map(v=>vid(v,false)).join("")}</div></section>`:""}
 
  <section><h2>${rtt("สวิตช์ซีฟาต 5 คู่","The 5 sifat switches")}</h2>
   <div class="bctl"><button data-act="swh" aria-pressed="${swHide}">${swHide?rtt("แสดงคำตอบทั้งหมด","Show all answers"):rtt("ซ่อนคำตอบ: ทดสอบตัวเอง","Hide answers: test yourself")}</button><span class="m">${rtt("สีส้มแดง = แข็ง · สีน้ำเงิน = อ่อน แตะที่ซีฟาตเพื่อดูอักษรอื่น ๆ ที่มีเหมือนกัน","Orange = strong · blue = weak. Tap a sifat to see every letter that has it.")}</span></div>
@@ -2661,7 +2788,7 @@ function sifatPage(k){
  const pg=String(s.page||"").replace("BOOK p.",rtt("หนังสือ หน้า ","Book p. "));
  const back=lastLetter&&BY[lastLetter]?`<p class="backl"><a class="lnk" href="#/l/${lastLetter}">← ${rtt("กลับไปหน้าอักษร","Back to letter")} <span class="ar" lang="ar">${BY[lastLetter].ar}</span></a></p>`:"";
  return `${back}<h1>${rtt("ซีฟาต: คุณลักษณะของเสียง","Sifat: the attributes of the sound")}</h1>
- <p class="row"><a class="lnk" href="#memo">📖 ${rtt("สรุปไว้ท่องจำ","Memorise sheet")}</a><a class="lnk" href="#/quiz">📝 ${rtt("แบบทดสอบซีฟาต","Sifat quizzes")}</a></p>
+ <p class="row"><a class="lnk" href="#memo">${rtt("สรุปไว้ท่องจำ","Memorise sheet")}</a><a class="lnk" href="#/quiz">${rtt("แบบทดสอบซีฟาต","Sifat quizzes")}</a></p>
  <p class="muted">${rtt("ซีฟาต 18 ข้อ แบ่งเป็น 5 คู่ตรงข้ามกับอีก 7 ข้อพิเศษ อักษรทุกตัวต้องเลือกด้านหนึ่งของทุกคู่ แตะซีฟาตเพื่อให้อักษรที่มีมันสว่างขึ้น","The 18 sifat form 5 opposite groups plus 7 specials. Every letter sits on one side of every group. Tap a sifat to light up the letters that have it.")}</p>
  <div class="legend"><span class="lg"><i class="st"></i>${rtt("แข็ง (قَوِيَّة)","Strong (qawiyyah)")}</span><span class="lg"><i class="wk"></i>${rtt("อ่อน (ضَعِيفَة)","Weak (da'ifah)")}</span></div>
  <section><h2>${rtt("5 คู่ตรงข้าม","5 opposite groups")}</h2><div class="sws">${pairs}</div></section>
@@ -2753,7 +2880,7 @@ function quizPage(){
   else{const subj=q0.t==="which"?BY[q0.ans]:BY[q0.l];ex=`<p><a class="ar" lang="ar" style="font-size:1.6rem;text-decoration:none" href="#/l/${subj.id}">${subj.ar}</a> ${T(regionOf(subj))}</p>${sfChips(subj)}`}
   fb=`<div class="fb ${ok?"ok":"no"}"><p><b>${ok?Q.right:Q.wrong}</b></p>${ex}</div><button data-act="nextq">${quiz.i+1<quiz.qs.length?Q.next:rtt("ดูผล","See result")}</button>`}
  const dots=quiz.qs.map((z,i)=>`<i class="${i<quiz.i?"p":i===quiz.i?"c":""}"></i>`).join("");
- return `<h1>${Q.title}</h1>${hub}${modes}<div class="q"><div class="qhead"><span class="qdots" aria-label="${quiz.i+1}/${quiz.qs.length}">${dots}</span><span class="m">${Q.score} ${quiz.score} · ${rtt("ต่อเนื่อง","Streak")} ${quiz.streak}🔥</span></div>
+ return `<h1>${Q.title}</h1>${hub}${modes}<div class="q"><div class="qhead"><span class="qdots" aria-label="${quiz.i+1}/${quiz.qs.length}">${dots}</span><span class="m">${Q.score} ${quiz.score} · ${rtt("ต่อเนื่อง","Streak")} ${quiz.streak}</span></div>
  <p>${head}</p><div class="opts">${btns}</div>${fb}</div>`;
 }
 
@@ -3148,7 +3275,7 @@ function drillPage(){
  if(done){const ok=D.pick===q.ans,r=R_(q.ans);
   fb=`<div class="fb ${ok?"ok":"no"}"><p><b>${ok?tt("ถูกต้อง","Correct"):tt("ยังไม่ถูก","Not quite")}</b> · <a href="#/rules/${q.ans}">${esc(RN(r))}</a></p>${eqHtml(r)}<p class="m">${esc(RD(r))}</p></div><button data-act="dnext">${D.i+1<D.qs.length?tt("ข้อถัดไป →","Next →"):tt("ดูผล","See result")}</button>`}
  const dots=D.qs.map((x,i)=>`<i class="${i<D.i?"p":i===D.i?"c":""}"></i>`).join("");
- return `<div class="q"><div class="qhead"><span class="qdots" aria-label="${D.i+1}/${D.qs.length}">${dots}</span><span class="m">${tt("คะแนน","Score")} ${D.score} · ${tt("ต่อเนื่อง","Streak")} ${D.streak}🔥</span></div>
+ return `<div class="q"><div class="qhead"><span class="qdots" aria-label="${D.i+1}/${D.qs.length}">${dots}</span><span class="m">${tt("คะแนน","Score")} ${D.score} · ${tt("ต่อเนื่อง","Streak")} ${D.streak}</span></div>
  <p>${prompt}</p><p class="ar big" lang="ar">${q.head}</p><div class="opts">${btns}</div>${fb}</div>`;
 }
 
@@ -3204,7 +3331,7 @@ function secInfo(id){
  return {href:"",label:v?v.replace(/[-_]/g," "):id,isNew:k==="new"};
 }
 function secChip(id,c){const s=secInfo(id);const t=`${s.ar?`<span class="ar" lang="ar">${s.ar}</span> `:""}${esc(s.label)}`;
- return s.href?`<a class="sec" ${s.g?gS(s.g):""} href="${s.href}">${t}</a>`:`<span class="sec new">${s.isNew?"✦ ":""}${s.isNew&&c?esc(c.title_th):t}</span>`}
+ return s.href?`<a class="sec" ${s.g?gS(s.g):""} href="${s.href}">${t}</a>`:`<span class="sec new">${s.isNew?"":""}${s.isNew&&c?esc(c.title_th):t}</span>`}
 function clipCard(c,showSecs){
  const ty=CTYPE[c.type]||[c.type,c.type],li=(a,cls,h)=>a&&a.length?`<div class="cb ${cls}"><h4>${h}</h4><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
  const more=(c.summary_th?1:0)+(c.examples||[]).length+(c.mistakes_th||[]).length+(c.tips_th||[]).length;
@@ -3264,7 +3391,7 @@ function audioPage(f){
  if(!AUDIO||!CLIPS.length)return `<h1>${rtt("บทเรียนเสียง","Audio lessons")}</h1>
  <div class="res"><p><b>${rtt("ยังไม่มีไฟล์เสียง","No audio yet")}</b></p><p>${rtt("วางโฟลเดอร์ audio (ที่มี manifest.js และ clips) ไว้ข้างไฟล์ index.html นี้ แล้วรีเฟรชหน้า ดูวิธีทำใน README.md ของชุดเครื่องมือ","Put the audio folder (with manifest.js and clips) next to this index.html and refresh. See README.md in the toolkit.")}</p></div>`;
  const types=[["all",rtt("ทั้งหมด","All")]].concat(Object.keys(CTYPE).filter(t=>CLIPS.some(c=>c.type===t)).map(t=>[t,rtt(CTYPE[t][0],CTYPE[t][1])]));
- if(CLIPS.some(c=>c.sections.some(s=>s.indexOf("new:")===0)))types.push(["new",rtt("✦ หัวข้อที่ยังไม่มีในเว็บ","✦ Topics not yet on the site")]);
+ if(CLIPS.some(c=>c.sections.some(s=>s.indexOf("new:")===0)))types.push(["new",rtt("หัวข้อที่ยังไม่มีในเว็บ","Topics not yet on the site")]);
  const fi=f?secInfo(f):null;
  return `<h1>${rtt("บทเรียนเสียง","Audio lessons")}</h1>${bulkHtml()}
  <p class="muted">${esc(AUDIO.course_title_th||"")} · ${esc(teacherName())} · ${CLIPS.length} ${rtt("คลิป","clips")} ${rtt("จาก","from")} ${(AUDIO.lectures||[]).length} ${rtt("บทเรียน","lectures")}</p>
@@ -3306,7 +3433,7 @@ function applyPalette(){
 applyPalette();
 
 /* ---------- topic-quiz progress ---------- */
-const LV=[["e","ง่าย","Easy",6,"🥉"],["m","กลาง","Medium",8,"🥈"],["h","ยาก","Hard",10,"🥇"]];
+const LV=[["e","ง่าย","Easy",6,""],["m","กลาง","Medium",8,""],["h","ยาก","Hard",10,""]];
 const LVI=k=>LV.findIndex(x=>x[0]===k);
 let TQS={};
 try{TQS=JSON.parse(localStorage.getItem("mk-tq")||"{}")}catch(e){}
@@ -3314,7 +3441,7 @@ const saveTQ=()=>{try{localStorage.setItem("mk-tq",JSON.stringify(TQS))}catch(e)
 const tqBest=(t,lv)=>(TQS[t]&&TQS[t][lv])||0;
 const tqPassLv=(t,lv)=>tqBest(t,lv)>=SET.pass;
 const tqPassed=t=>LV.some(x=>LVI(x[0])>=LVI(SET.minLv)&&tqPassLv(t,x[0]));
-const tqMedals=t=>LV.filter(x=>tqPassLv(t,x[0])).map(x=>x[4]).join("");
+const tqMedals=t=>{const a=LV.filter(x=>tqPassLv(t,x[0]));return a.length?`<span class="lvm">${a.map(x=>`<i class="lv-${x[0]}">${rtt(x[1],x[2])}</i>`).join("")}</span>`:""};
 function syncProgress(){
  learned=new Set(RULES.filter(r=>tqPassed("rule:"+r[0])).map(r=>r[0]));
  lLearned=new Set(LET.filter(l=>tqPassed("letter:"+l.id)).map(l=>l.id));
@@ -3656,7 +3783,7 @@ function tqPage(k,v,lv){
  const head=`<p><a href="${info.href}">← ${rtt("กลับไปเรียนเรื่องนี้","Back to the lesson")}</a> · <a href="#/quiz">${rtt("แบบทดสอบทั้งหมด","All quizzes")}</a></p>
  <div class="tqh"${info.g?" "+gS(info.g):""}><span class="ar tqg" lang="ar">${info.ar}</span><div><span class="tag">${esc(rtt(TQK[k][0],TQK[k][1]))}</span><h1>${rtt("แบบทดสอบ","Quiz")}: ${esc(info.label)}</h1>
  <p class="m">${rtt(`ผ่านเมื่อได้ ${SET.pass}% ขึ้นไป · ผ่านแล้วจะนับเป็นความคืบหน้า`,`Pass mark ${SET.pass}% · passing counts toward your progress`)} ${tqPassed(t)?`<b class="passb">✓ ${rtt("ผ่านแล้ว","Passed")} ${tqMedals(t)}</b>`:""}</p></div></div>
- <div class="lvs">${lvBtns}</div>`;
+ <div class="lvs">${lvBtns}</div>${lbRules(true)}`;
  const Q=tq.qs;
  if(!Q.length)return head+`<p class="muted">${rtt("ยังสร้างคำถามสำหรับหัวข้อนี้ไม่ได้","No questions could be made for this topic.")}</p>`;
  if(tq.i>=Q.length){
@@ -3684,15 +3811,17 @@ function finishTQ(){
  TQS[tq.t]=TQS[tq.t]||{};
  if(pct>(TQS[tq.t][tq.lv]||0))TQS[tq.t][tq.lv]=pct;
  saveTQ();TQH.push({t:tq.t,lv:tq.lv,p:pct,d:Date.now()});saveTQH();syncProgress();
+ if(FB_ON&&ME.name&&LVI(tq.lv)>=LVI(LB_LV))setTimeout(()=>lbPush().catch(()=>{}),0);
 }
 
 /* quiz call-to-action used on lesson pages */
 function quizCTA(t,compact){
  const p=tqPassed(t),m=tqMedals(t),[k,v]=t.split(":");
  const best=Math.max(...LV.map(x=>tqBest(t,x[0])));
- if(compact)return `<a class="qcta${p?" ok":""}" href="#/tq/${k}/${encodeURIComponent(v)}">${p?`✓ ${rtt("ผ่านแล้ว","Passed")} ${m}`:`📝 ${rtt("ทำแบบทดสอบ","Take the quiz")}`}${best&&!p?` <small>${best}%</small>`:""}</a>`;
+ if(compact)return `<a class="qcta${p?" ok":""}" href="#/tq/${k}/${encodeURIComponent(v)}">${p?`✓ ${rtt("ผ่านแล้ว","Passed")} ${m}`:`${rtt("ทำแบบทดสอบ","Take the quiz")}`}${best&&!p?` <small>${best}%</small>`:""}</a>`;
  return `<section class="qbox${p?" ok":""}"><div><b>${p?rtt("ผ่านแบบทดสอบเรื่องนี้แล้ว","You passed this topic"):rtt("เรียนจบเรื่องนี้แล้ว? ทดสอบตัวเอง","Finished this topic? Test yourself")}</b> ${m}
  <p class="m">${rtt(`3 ระดับ: ง่าย 6 ข้อ · กลาง 8 ข้อ · ยาก 10 ข้อ · ผ่านที่ ${SET.pass}% ขึ้นไปจึงนับเป็น “เรียนแล้ว”`,`3 levels: easy 6 · medium 8 · hard 10 questions. Only a score of ${SET.pass}% or more marks it as learned.`)}</p></div>
+ ${lbRules(true)}
  <div class="row">${LV.map(x=>`<a class="lnk lvb${tqPassLv(t,x[0])?" on":""}" href="#/tq/${k}/${encodeURIComponent(v)}/${x[0]}">${x[4]} ${rtt(x[1],x[2])}${tqBest(t,x[0])?` <small>${tqBest(t,x[0])}%</small>`:""}</a>`).join("")}</div></section>`;
 }
 
@@ -3730,7 +3859,7 @@ function memCard(k,full){
 function memSheet(){
  const groups=PAIRS.map((p,i)=>`<h3>${esc(rtt(PT[i][0],PT[i][1]))}</h3><div class="mems">${p.map(k=>memCard(k)).join("")}</div>`).join("")+
   `<h3>${rtt("7 ซีฟาตพิเศษ (ไม่มีคู่ตรงข้าม)","The 7 single sifat")}</h3><div class="mems">${EXTRA.map(k=>memCard(k)).join("")}</div>`;
- return `<section id="memo"><h2>📖 ${rtt("สรุปไว้ท่องจำ: ซีฟาตทั้ง 18","Memorise: all 18 sifat")}</h2>
+ return `<section id="memo"><h2>${rtt("สรุปไว้ท่องจำ: ซีฟาตทั้ง 18","Memorise: all 18 sifat")}</h2>
  <p class="m">${rtt("แต่ละการ์ดมี ความหมายทางภาษา · นิยามทางวิชาการ · ลักษณะการออกเสียง · อักษร · คำรวม เปิดโหมดท่องจำเพื่อซ่อนคำตอบแล้วทายก่อนกดเฉลย","Each card: literal meaning · technical definition · how it sounds · letters · mnemonic. Turn on recall mode to hide the answers and test yourself.")}</p>
  <div class="row"><button data-act="memh" aria-pressed="${memHide}">${memHide?rtt("✓ โหมดท่องจำ (ซ่อนคำตอบ)","✓ Recall mode (answers hidden)"):rtt("เปิดโหมดท่องจำ","Turn on recall mode")}</button>
  <details class="memtbl"><summary class="lnk">${rtt("ดูแบบตารางย่อ","Compact table")}</summary><div class="tblw"><table><thead><tr><th>${rtt("ซีฟาต","Sifa")}</th><th>${rtt("อักษร","Letters")}</th><th>${rtt("จำนวน","No.")}</th><th>${rtt("คำรวม","Mnemonic")}</th></tr></thead><tbody>
@@ -3742,10 +3871,10 @@ function memSheet(){
 function settingsPage(){
  const sw=PALS.map(p=>`<button class="swc${!SET.custom&&SET.pal===p[0]?" on":""}" data-act="pal" data-v="${p[0]}" style="--sw:${p[3]}" aria-pressed="${!SET.custom&&SET.pal===p[0]}"><i></i>${esc(rtt(p[1],p[2]))}</button>`).join("");
  const all=SIF.length+LET.length+RULES.length,dn=SIF.filter(s=>tqPassed("sifa:"+SIFID[s.key])).length+LET.filter(l=>tqPassed("letter:"+l.id)).length+RULES.filter(r=>tqPassed("rule:"+r[0])).length;
- return `<h1>⚙ ${rtt("ตั้งค่า","Settings")}</h1>${bulkHtml()}<p><a class="lnk" href="#/install">📲 ${rtt("วิธีติดตั้งเป็นแอปบนหน้าจอ (iPhone / Android / คอม)","How to install as an app")}</a></p><p class="m">${rtt("เวอร์ชันของหน้าเว็บ","Site version")}: <b>${APP_VER}</b></p>
+ return `<h1>⚙ ${rtt("ตั้งค่า","Settings")}</h1>${bulkHtml()}<p><a class="lnk" href="#/install">${rtt("วิธีติดตั้งเป็นแอปบนหน้าจอ (iPhone / Android / คอม)","How to install as an app")}</a></p><p class="m">${rtt("เวอร์ชันของหน้าเว็บ","Site version")}: <b>${APP_VER}</b></p>
  <section><h2>${rtt("สีของเว็บไซต์","Colour theme")}</h2><div class="sws2">${sw}
  <label class="swc${SET.custom?" on":""}"><input type="color" id="pcol" value="${SET.custom||"#5e2a73"}"> ${rtt("เลือกสีเอง","Custom colour")}</label></div>
- <p class="row"><button data-act="theme">${theme==="dark"?rtt("☀ โหมดสว่าง","☀ Light mode"):rtt("🌙 โหมดมืด","🌙 Dark mode")}</button></p></section>
+ <p class="row"><button data-act="theme">${theme==="dark"?rtt("โหมดสว่าง","Light mode"):rtt("โหมดมืด","Dark mode")}</button></p></section>
  <section><h2>${rtt("เกณฑ์ผ่านแบบทดสอบ","Quiz pass mark")}</h2>
  <p><label>${rtt("ต้องได้อย่างน้อย","Minimum score")} <input type="range" id="spass" min="50" max="100" step="5" value="${SET.pass}"> <b id="spv">${SET.pass}%</b></label></p>
  <p><label>${rtt("ระดับต่ำสุดที่นับว่า “เรียนแล้ว”","Lowest level that counts as learned")} <select id="slv">${LV.map(x=>`<option value="${x[0]}"${SET.minLv===x[0]?" selected":""}>${x[4]} ${rtt(x[1],x[2])}</option>`).join("")}</select></label></p>
@@ -3761,7 +3890,7 @@ let resetArm=false;
 
 /* ---------- makharij overview (home) ---------- */
 function mkOverview(){
- return `<details class="ovw"><summary>📚 ${rtt("ภาพรวมฐานเกิด 5 แห่ง และชื่อฟัน 32 ซี่ (จากหนังสือ บทที่ 1 และ 4)","Overview: the 5 makharij and the 32 teeth (book ch. 1 and 4)")}</summary>
+ return `<details class="ovw"><summary>${rtt("ภาพรวมฐานเกิด 5 แห่ง และชื่อฟัน 32 ซี่ (จากหนังสือ บทที่ 1 และ 4)","Overview: the 5 makharij and the 32 teeth (book ch. 1 and 4)")}</summary>
  <div class="ovg"><div><h3>${rtt("ฐานเกิดใหญ่ 2 ประเภท","Two kinds of makhraj")}</h3>
  <p><b>1. ${ARs("مَخْرَجٌ مُحَقَّقٌ")} ${rtt("ฐานเกิดที่ตายตัว","fixed makhraj")}</b> — ${rtt("มีจุดสัมผัสชัดเจน ไม่เปลี่ยนแปลง","a real point of contact that never moves")}</p>
  <ul><li>${rtt("ลำคอ","Throat")} ${ARs("الْحَلْق")} · 6 ${rtt("อักษร","letters")} ${ARs("ء ه ع ح غ خ")}</li><li>${rtt("ลิ้น","Tongue")} ${ARs("اللِّسَان")} · 18 ${rtt("อักษร","letters")}</li><li>${rtt("ริมฝีปาก","Lips")} ${ARs("الشَّفَتَان")} · 4 ${rtt("อักษร","letters")} ${ARs("ف و ب م")}</li></ul>
@@ -3785,7 +3914,7 @@ let clipGroup="orig";
 try{clipGroup=localStorage.getItem("mk-cg")||"orig"}catch(e){}
 function cgToggle(){
  const b=(v,t)=>`<button data-act="cg" data-v="${v}" aria-pressed="${clipGroup===v}">${t}</button>`;
- return `<div class="cgt" role="group" aria-label="${rtt("การจัดเรียงคลิป","Clip order")}">${b("orig",rtt("📜 ตามลำดับที่สอน","📜 As taught"))}${b("type",rtt("🗂 จัดกลุ่มตามประเภท","🗂 Grouped by kind"))}</div>`;
+ return `<div class="cgt" role="group" aria-label="${rtt("การจัดเรียงคลิป","Clip order")}">${b("orig",rtt("ตามลำดับที่สอน","As taught"))}${b("type",rtt("จัดกลุ่มตามประเภท","Grouped by kind"))}</div>`;
 }
 function clipsHtml(list,showSecs){
  if(clipGroup!=="type")return `<div class="clips">${list.map(c=>clipCard(c,showSecs)).join("")}</div>`;
@@ -3815,7 +3944,7 @@ function jabCard(v){
 }
 function jabirPage(){
  const dn=JABIR.filter(v=>JAB[v.id]).length;
- return `<h1>🗣 ${rtt("ฝึกกับเชคญาบิร","Practise with Sheikh Jabir")}</h1>
+ return `<h1>${rtt("ฝึกกับเชคญาบิร","Practise with Sheikh Jabir")}</h1>
  <p class="muted">${rtt("ชุดแบบฝึกหัด “ริยาเฎาะตุ้ลลิซาน” (การออกกำลังกายลิ้น) ฝึกออกเสียงทีละอักษรตามเชค เปิดคลิป ออกเสียงตาม แล้วกดว่าฝึกแล้ว","The “Riyadat al-Lisan” (tongue exercise) series: practise one letter at a time with the Sheikh, then mark it as practised.")}</p>
  <div class="prog"><b>${rtt("ฝึกแล้ว","Practised")}</b><span class="pbar"><i style="width:${Math.round(dn/JABIR.length*100)}%"></i></span><span>${dn} / ${JABIR.length} EP</span><a class="lnk" href="${JABIR_LIST}" target="_blank" rel="noopener">${rtt("เปิดเพลย์ลิสต์ใน YouTube","Open the playlist on YouTube")}</a></div>
  <div class="vids">${JABIR.map(jabCard).join("")}</div>`;
@@ -3868,12 +3997,12 @@ function progressPage(){
  const link=t=>{const [k,v]=t.split(":");return `#/tq/${k}/${encodeURIComponent(v)}`};
  const chip2=(t,extra)=>{const i=topicInfo(t);return `<a class="pchip" href="${link(t)}"${i.g?" "+gS(i.g):""}><span class="ar" lang="ar">${i.ar}</span> ${esc(i.label)}${extra?` <small>${extra}</small>`:""}</a>`};
  const pct=n=>Math.round(n*100);
- return `<h1>📈 ${rtt("ความก้าวหน้าของฉัน","My progress")}</h1>
+ return `<h1>${rtt("ความก้าวหน้าของฉัน","My progress")}</h1>
  <div class="kpis">
   <div class="kpi"><b>${dn}<small>/${all.length}</small></b><span>${rtt("หัวข้อที่ผ่าน","topics passed")}</span></div>
   <div class="kpi"><b>${TQH.length}</b><span>${rtt("ครั้งที่ทำแบบทดสอบ","quizzes taken")}</span></div>
   <div class="kpi"><b>${avg}%</b><span>${rtt("คะแนนเฉลี่ย","average score")}</span></div>
-  <div class="kpi"><b>${hm.streak}🔥</b><span>${rtt("วันต่อเนื่อง","day streak")}</span></div>
+  <div class="kpi"><b>${hm.streak}</b><span>${rtt("วันต่อเนื่อง","day streak")}</span></div>
   <div class="kpi"><b>${JABIR.filter(v=>JAB[v.id]).length}<small>/${JABIR.length}</small></b><span>${rtt("ฝึกกับเชคญาบิร","Jabir drills")}</span></div>
  </div>
  <section><h2>${rtt("แยกตามหมวด","By section")}</h2>
@@ -3891,11 +4020,11 @@ function progressPage(){
   <div><h3>${rtt("2. เส้นการลืม (Ebbinghaus)","2. Forgetting curve (Ebbinghaus)")}</h3>${forgetSvg()}<p>${rtt("ความจำลดลงตามเวลา ประมาณ R = e<sup>−t/S</sup> (t = วันที่ผ่านไป, S = ความแข็งแรงของความจำ) ทุกครั้งที่ทบทวนแล้วผ่าน ความจำจะแข็งแรงขึ้นและลืมช้าลง","Memory fades over time, roughly R = e<sup>−t/S</sup> (t = days since review, S = memory strength). Each successful review makes the memory stronger and the decay slower.")}</p></div>
   <div><h3>${rtt("3. ทบทวนแบบเว้นระยะ (Spaced repetition)","3. Spaced repetition")}</h3><p>${rtt("หน้านี้ถือว่าความแข็งแรงเริ่มที่ 2 วัน และเพิ่มเป็นสองเท่าทุกครั้งที่ผ่านในวันใหม่ (2 → 4 → 8 → 16 → 32 วัน) และแจ้งให้ทบทวนเมื่อความจำโดยประมาณต่ำกว่า 70% ตัวเลขนี้เป็นการประมาณเพื่อช่วยวางแผน ไม่ใช่การวัดจริง","Here memory strength starts at 2 days and doubles each time you pass on a new day (2 → 4 → 8 → 16 → 32 days); a topic is due when estimated memory drops below 70%. It is an estimate to help you plan, not a measurement.")}</p></div>
  </div></section>
- <section><h2>💾 ${rtt("สำรองและย้ายข้อมูล","Back up and move your data")}</h2>
+ <section><h2>${rtt("สำรองและย้ายข้อมูล","Back up and move your data")}</h2>
  <p class="m">${rtt("ความก้าวหน้าเก็บอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น แต่ละคนมีข้อมูลของตัวเอง ใช้ปุ่มด้านล่างเพื่อย้ายไปเครื่องอื่น หรือสำรองไว้ก่อนล้างเบราว์เซอร์","Progress lives only in this browser on this device, so everyone has their own. Use these buttons to move it to another device or keep a backup.")}</p>
  <p class="row"><button data-act="exp">⬇ ${rtt("ดาวน์โหลดไฟล์สำรอง","Download backup file")}</button>
  <label class="lnk">⬆ ${rtt("นำเข้าจากไฟล์","Import from file")}<input type="file" id="impf" accept=".json,application/json" hidden></label>
- <button data-act="expc">📋 ${rtt("คัดลอกเป็นรหัส","Copy as code")}</button><button data-act="impc">📥 ${rtt("วางรหัส","Paste code")}</button></p>
+ <button data-act="expc">${rtt("คัดลอกเป็นรหัส","Copy as code")}</button><button data-act="impc">${rtt("วางรหัส","Paste code")}</button></p>
  <div id="bk" aria-live="polite"></div></section>`;
 }
 function forgetSvg(){
@@ -3907,8 +4036,8 @@ function forgetSvg(){
 }
 
 /* ---------- backup ---------- */
-const APP_VER="2026-12-08 v12b";
-const BK_KEYS=["mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
+const APP_VER="2026-12-09 v14";
+const BK_KEYS=["mk-hz","mk-me","mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
 function bkData(){const o={app:"makharij-tajweed",v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.data[k]=v}catch(e){}});return o}
 function bkRestore(o){
  if(!o||o.app!=="makharij-tajweed"||!o.data)throw new Error("bad");
@@ -3934,7 +4063,7 @@ function showReminder(force){
  if(!due.length)return;
  const link=t=>{const [k,v]=t.split(":");return `#/tq/${k}/${encodeURIComponent(v)}`};
  const el=document.createElement("div");el.id="remind";el.setAttribute("role","status");
- el.innerHTML=`<div class="rmh"><b>📚 ${rtt(`วันนี้ควรทบทวน ${due.length} หัวข้อ`,`${due.length} topic(s) due for review today`)}</b><button class="rmx" data-act="rmclose" aria-label="${rtt("ปิด","Close")}">✕</button></div>
+ el.innerHTML=`<div class="rmh"><b>${rtt(`วันนี้ควรทบทวน ${due.length} หัวข้อ`,`${due.length} topic(s) due for review today`)}</b><button class="rmx" data-act="rmclose" aria-label="${rtt("ปิด","Close")}">✕</button></div>
  <p class="m">${rtt("ตามเส้นการลืม ความจำของหัวข้อเหล่านี้น่าจะลดลงต่ำกว่า 70% แล้ว ทำแบบทดสอบอีกครั้งเพื่อให้จำได้นานขึ้น","By the forgetting curve these have likely dropped below 70%. A quick quiz makes them last longer.")}</p>
  <div class="rml">${due.slice(0,5).map(x=>{const i=topicInfo(x[0]);return `<a href="${link(x[0])}" data-act="rmgo"><span class="ar" lang="ar">${i.ar}</span> ${esc(i.label)} <small>${Math.round(x[1].R*100)}%</small></a>`}).join("")}${due.length>5?`<a href="#/progress" data-act="rmgo">+${due.length-5} ${rtt("ดูทั้งหมด","more")}</a>`:""}</div>`;
  document.body.appendChild(el);
@@ -4102,35 +4231,381 @@ function bulkUI(){
  bulkWasDone=s.done;spPre(s);
 }
 
+/* ---------- leaderboard (Firebase, free plan) ----------
+   Put your two Firebase keys below (see FIREBASE_SETUP.md). While they are empty,
+   the leaderboard page explains how to connect it, and nothing is sent anywhere.
+   What is sent: the name you choose + a short list per topic (weight, last pass, memory strength).
+   Scores are worked out on each viewer's phone at view time, so they fall by themselves
+   when someone stops reviewing, even if that person never opens the app again. */
+const FB={apiKey:"",projectId:""};
+const FB_ON=!!(FB.apiKey&&FB.projectId);
+const LB_PASS=70,LB_LV="m";              /* the leaderboard rule: medium or hard, 70% or more */
+let ME={name:"",uid:"",tok:"",rt:"",exp:0};
+try{Object.assign(ME,JSON.parse(localStorage.getItem("mk-me")||"{}"))}catch(e){}
+const saveME=()=>{try{localStorage.setItem("mk-me",JSON.stringify(ME))}catch(e){}};
+const lbEligible=()=>SET.pass>=LB_PASS;
+function lbItems(){   /* [weight, last pass (minutes since 1970), memory strength in days] per topic */
+ const by={};
+ TQH.forEach(h=>{if(h.p<LB_PASS||LVI(h.lv)<LVI(LB_LV))return;
+  const o=by[h.t]||(by[h.t]={w:2,days:new Set(),last:0});
+  if(h.lv==="h")o.w=3;o.days.add(dkey(h.d));if(h.d>o.last)o.last=h.d});
+ return Object.keys(by).map(t=>{const o=by[t];return [o.w,Math.round(o.last/6e4),Math.min(365,2*Math.pow(2,o.days.size-1))]});
+}
+function lbScore(items,now){
+ now=now||Date.now();let pts=0,mem=0;
+ (items||[]).forEach(it=>{const R=Math.exp(-((now-it[1]*6e4)/DAY)/it[2]);pts+=10*it[0]*R;mem+=R});
+ return {pts:Math.round(pts),n:(items||[]).length,mem:items&&items.length?Math.round(mem/items.length*100):0};
+}
+async function fbAuth(){
+ if(ME.tok&&Date.now()<ME.exp-6e4)return ME.tok;
+ const J=async r=>{if(!r.ok)throw new Error("auth "+r.status);return r.json()};
+ if(ME.rt){try{const j=await J(await fetch(`https://securetoken.googleapis.com/v1/token?key=${FB.apiKey}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(ME.rt)}));
+  ME.tok=j.id_token;ME.rt=j.refresh_token;ME.uid=j.user_id;ME.exp=Date.now()+(+j.expires_in)*1000;saveME();return ME.tok}catch(e){}}
+ const j=await J(await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FB.apiKey}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({returnSecureToken:true})}));
+ ME.tok=j.idToken;ME.rt=j.refreshToken;ME.uid=j.localId;ME.exp=Date.now()+(+j.expiresIn)*1000;saveME();return ME.tok;
+}
+const FSURL=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/lb`;
+async function lbPush(){
+ if(!FB_ON||!ME.name)return;
+ const tok=await fbAuth();
+ const body={fields:{name:{stringValue:ME.name.slice(0,30)},ok:{booleanValue:lbEligible()},items:{stringValue:JSON.stringify(lbItems().slice(0,300))},upd:{integerValue:String(Date.now())}}};
+ const r=await fetch(`${FSURL()}/${ME.uid}?key=${FB.apiKey}`,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error("save "+r.status);
+}
+let LBD=null,LBE="",lbBusy=false,lbT=0;
+async function lbLoad(){
+ if(!FB_ON||lbBusy)return;lbBusy=true;LBE="";
+ try{
+  if(ME.name)await lbPush().catch(e=>{LBE=rtt("ส่งคะแนนไม่สำเร็จ: ","Could not send your score: ")+e.message});
+  const out=[];let pt="";
+  do{const r=await fetch(`${FSURL()}?key=${FB.apiKey}&pageSize=300${pt?"&pageToken="+encodeURIComponent(pt):""}`);if(!r.ok)throw new Error("read "+r.status);
+   const j=await r.json();(j.documents||[]).forEach(d=>{const f=d.fields||{};let it=[];try{it=JSON.parse((f.items||{}).stringValue||"[]")}catch(e){}
+    out.push({uid:d.name.split("/").pop(),name:(f.name||{}).stringValue||"?",ok:!!(f.ok||{}).booleanValue,items:it,upd:+((f.upd||{}).integerValue||0)})});
+   pt=j.nextPageToken||""}while(pt&&out.length<3000);
+  LBD=out;lbT=Date.now();
+ }catch(e){LBE=rtt("โหลดอันดับไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่ ","Could not load the leaderboard. ")+"("+e.message+")"}
+ lbBusy=false;if(parse()[0]==="rank")rer();
+}
+function lbRules(short){
+ if(short)return `<p class="lbr m"><b>Leaderboard</b> ${rtt(`นับเฉพาะระดับ<b>กลาง</b>หรือ<b>ยาก</b>ที่ได้ <b>${LB_PASS}%</b> ขึ้นไป · ถ้าตั้งเกณฑ์ผ่านต่ำกว่า ${LB_PASS}% จะไม่ขึ้นอันดับ (แต่ยังนับในความก้าวหน้าส่วนตัว)`,`counts only medium or hard quizzes scored ${LB_PASS}%+. A pass mark below ${LB_PASS}% keeps you off the board.`)}</p>`;
+ return `<section class="lbrules ornc"><h2>${rtt("กติกา","Rules")}</h2><ol>
+ <li>${rtt(`นับเฉพาะแบบทดสอบระดับ <b>กลาง</b> หรือ <b>ยาก</b> ที่ได้ <b>${LB_PASS}%</b> ขึ้นไป (ระดับง่ายไม่นับ)`,`Only medium or hard quizzes scored ${LB_PASS}% or more count (easy does not).`)}</li>
+ <li>${rtt(`ต้องตั้ง “เกณฑ์ผ่าน” ไว้ไม่ต่ำกว่า <b>${LB_PASS}%</b> ถ้าตั้งต่ำกว่านี้ ชื่อจะไม่ขึ้นอันดับ แต่ความก้าวหน้าส่วนตัวยังนับตามปกติ`,`Your pass mark must be ${LB_PASS}% or more; lower and you are hidden from the board.`)}</li>
+ <li>${rtt("แต่ละหัวข้อได้ 20 คะแนน (กลาง) หรือ 30 คะแนน (ยาก) คูณด้วยความจำที่เหลืออยู่ตามกราฟความลืม คะแนนจึง<b>ค่อย ๆ ลดลงเองถ้าไม่กลับมาทวน</b> ทวนผ่านอีกครั้งในวันใหม่ ความจำจะทนนานขึ้นเท่าตัว","Each topic gives 20 (medium) or 30 (hard) points times the memory left on the forgetting curve, so points fade unless you review. Passing again on a new day doubles how long memory lasts.")}</li>
+ <li>${rtt("ชื่อผูกกับเครื่องนี้ ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง จะเป็นรายชื่อใหม่ (ย้ายความก้าวหน้าได้ด้วยรหัสสำรองในหน้าความก้าวหน้า)","Your name belongs to this device.")}</li></ol></section>`;
+}
+function rankPage(){
+ const mine=lbScore(lbItems()),ok=lbEligible();
+ const head=`<h1>${rtt("อันดับผู้ทบทวน","Leaderboard")}</h1><p class="muted">${rtt("แข่งกันในความดี ไม่ใช่เพื่อเหนือกว่าใคร","Compete in good deeds, not to rise above anyone.")} <button class="lnk sm" data-act="niy">${rtt("อ่านเตือนใจอีกครั้ง","Read the reminder again")}</button></p>`;
+ const meBox=`<section class="lbme"><div class="lbmen">${ME.name?`<b>${esc(ME.name)}</b> <button class="lnk sm" data-act="lbedit">${rtt("เปลี่ยนชื่อ","Rename")}</button>`:`<label>${rtt("ตั้งชื่อที่จะแสดงในอันดับ","Your display name")} <input id="lbn" maxlength="30" placeholder="${rtt("เช่น อับดุลลอฮ์ ม.3","e.g. Abdullah")}" value=""></label> <button data-act="lbname">${rtt("บันทึก","Save")}</button>`}</div>
+ <div class="kpis"><div class="kpi"><b>${mine.pts}</b><span>${rtt("คะแนนตอนนี้","points now")}</span></div><div class="kpi"><b>${mine.n}</b><span>${rtt("หัวข้อที่นับ","topics counted")}</span></div><div class="kpi"><b>${mine.mem}%</b><span>${rtt("ความจำเฉลี่ย","avg memory")}</span></div></div>
+ ${ok?"":`<p class="lbwarn">${rtt(`ตอนนี้ตั้งเกณฑ์ผ่านไว้ ${SET.pass}% ซึ่งต่ำกว่ากติกา (${LB_PASS}%) ชื่อจึงไม่ขึ้นอันดับ`,`Your pass mark (${SET.pass}%) is below ${LB_PASS}%, so you are hidden.`)} <button data-act="lbfix">${rtt(`ปรับเป็น ${LB_PASS}%`,`Set to ${LB_PASS}%`)}</button></p>`}</section>`;
+ if(!FB_ON)return head+meBox+`<section class="lbnone"><h2>${rtt("ยังไม่ได้เชื่อมอันดับรวม","Not connected yet")}</h2><p>${rtt("ผู้ดูแลเว็บต้องเชื่อม Firebase (ฟรี) ก่อน อันดับของทุกคนจึงจะมารวมกันได้ ดูวิธีในไฟล์ FIREBASE_SETUP.md ระหว่างนี้คะแนนของคุณด้านบนยังคำนวณให้ดูได้","The site owner needs to connect Firebase (free) first; see FIREBASE_SETUP.md. Your own points above still work.")}</p></section>`+lbRules();
+ if(!LBD&&!LBE){if(!lbBusy)setTimeout(lbLoad,0);return head+meBox+`<p class="muted lbload">${rtt("กำลังโหลดอันดับ…","Loading…")}</p>`+lbRules()}
+ if(!lbBusy&&Date.now()-lbT>60000)setTimeout(lbLoad,0);
+ const rows=(LBD||[]).filter(u=>u.ok).map(u=>Object.assign({me:u.uid===ME.uid},lbScore(u.items),{name:u.name})).filter(u=>u.n>0||u.me).sort((a,b)=>b.pts-a.pts||b.mem-a.mem);
+ const list=rows.length?`<ol class="lbl">${rows.slice(0,100).map((u,i)=>`<li class="${u.me?"me":""}${i<3?" top t"+(i+1):""}"><span class="lbi">${i+1}</span><span class="lbn">${esc(u.name)}${u.me?` <small>(${rtt("คุณ","you")})</small>`:""}</span><span class="lbbar"><i style="width:${Math.max(2,Math.round(u.pts/(rows[0].pts||1)*100))}%"></i></span><span class="lbp"><b>${u.pts}</b><small>${u.n} ${rtt("หัวข้อ","topics")} · ${rtt("จำ","mem")} ${u.mem}%</small></span></li>`).join("")}</ol>`:`<p class="muted">${rtt("ยังไม่มีใครในอันดับ เริ่มจากทำแบบทดสอบระดับกลางให้ผ่าน","No one yet.")}</p>`;
+ return head+meBox+(LBE?`<p class="lbwarn">${esc(LBE)}</p>`:"")+`<section><div class="lbhd"><h2>${rtt("อันดับตอนนี้","Standings")}</h2><button class="lnk sm" data-act="lbreload"${lbBusy?" disabled":""}>${lbBusy?rtt("กำลังโหลด…","Loading…"):rtt("โหลดใหม่","Reload")}</button></div>${list}</section>`+lbRules();
+}
+
+/* intention reminder before the leaderboard (animated, like the welcome screen) */
+const NIY=[
+ {ar:"وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ",th:"และในสิ่งนั้นแหละ ผู้ที่ปรารถนาจะแข่งขัน ก็จงแข่งขันกันเถิด",src:"อัลมุฏ็อฟฟิฟีน 83:26"},
+ {ar:"فَاسْتَبِقُوا الْخَيْرَاتِ",th:"ดังนั้น พวกเจ้าจงแข่งขันกันในความดีทั้งหลายเถิด",src:"อัลบะเกาะเราะฮ์ 2:148"},
+ {ar:"وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا السَّمَاوَاتُ وَالْأَرْضُ أُعِدَّتْ لِلْمُتَّقِينَ",th:"และพวกเจ้าจงรีบเร่งไปสู่การอภัยโทษจากพระผู้อภิบาลของพวกเจ้า และสู่สวรรค์ที่ความกว้างของมันคือบรรดาชั้นฟ้าและแผ่นดิน ซึ่งถูกเตรียมไว้สำหรับผู้ยำเกรง",src:"อาลิอิมรอน 3:133"},
+ {ar:"لَا حَسَدَ إِلَّا فِي اثْنَتَيْنِ: رَجُلٌ آتَاهُ اللَّهُ الْقُرْآنَ فَهُوَ يَقُومُ بِهِ آنَاءَ اللَّيْلِ وَآنَاءَ النَّهَارِ …",th:"ไม่มีการอิจฉา (ที่ควรมี) เว้นแต่ในสองกรณี: ชายที่อัลลอฮ์ทรงประทานอัลกุรอานแก่เขา แล้วเขายืนหยัดอ่านมันในยามกลางคืนและยามกลางวัน …",src:"ฮะดีษ บันทึกโดยมุสลิม 815"},
+ {ar:"بَادِرُوا بِالْأَعْمَالِ فِتَنًا كَقِطَعِ اللَّيْلِ الْمُظْلِمِ",th:"พวกท่านจงรีบเร่งทำความดี ก่อนที่บททดสอบ (ฟิตนะฮ์) จะมาเหมือนช่วงหนึ่งของคืนที่มืดมิด",src:"ฮะดีษ บันทึกโดยมุสลิม 118"}
+];
+function showNiy(){
+ if(document.getElementById("niy"))return;
+ const n=NIY[Math.floor(Math.random()*NIY.length)];
+ const el=document.createElement("div");el.id="niy";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");
+ el.innerHTML=`<div class="spbg"></div><div class="nyin">
+ <span class="nyorn orn" style="--m:url(img/o-mandala.png)" aria-hidden="true"></span>
+ <p class="nyk">${rtt("ก่อนดูอันดับ ปรับเจตนาสักครู่","Before you look: set your intention")}</p>
+ <div class="hdc ornc"><span class="hdmoon orn" style="--m:url(img/o-moon.png)" aria-hidden="true"></span><p class="hdar" lang="ar" dir="rtl">${n.ar}</p><p class="hdth">“${esc(n.th)}”</p><p class="hdsrc">${esc(n.src)}</p></div>
+ <ul class="nyl"><li>${rtt("ไม่โอ้อวด ไม่ทำเพื่อให้คนเห็น","Not to show off")}</li><li>${rtt("ไม่ยกตนข่มพี่น้อง ดีใจเมื่อพี่น้องได้อันดับดี","Not to look down on others")}</li><li>${rtt("เนียตเพื่อแข่งกันทำความดี เพื่ออัลลอฮ์","Compete in good, for Allah")}</li></ul>
+ <p class="nyh" lang="ar" dir="rtl">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</p><p class="nyhs">${rtt("“แท้จริงการงานทั้งหลายนั้นขึ้นอยู่กับเจตนา” (อัลบุคอรี 1)","“Actions are only by intentions” (al-Bukhari 1)")}</p>
+ <button class="spgo" data-act="niyok">${rtt("ตั้งเจตนาแล้ว เข้าดูอันดับ","I have set my intention")}</button></div>`;
+ document.body.appendChild(el);document.documentElement.classList.add("spon");
+ requestAnimationFrame(()=>el.classList.add("run"));
+ setTimeout(()=>{const b=el.querySelector(".spgo");if(b)b.focus()},1200);
+}
+function closeNiy(){const el=document.getElementById("niy");if(!el)return;el.classList.add("out");document.documentElement.classList.remove("spon");setTimeout(()=>el.remove(),500)}
+
+/* ---------- media library (คลังสื่อ) ---------- */
+const MTABS=[["audio","บทเรียนเสียงอาจารย์","Teacher's audio"],["how","วิดีโอวิธีออกเสียง","How-to videos"],["mistakes","วิดีโอข้อผิดพลาด","Mistake videos"],["jabir","ฝึกกับเชคญาบิร","Sheikh Jabir"]];
+function mediaTabs(cur){return `<nav class="mtabs" aria-label="${rtt("คลังสื่อ","Media")}">${MTABS.map(t=>`<a href="#/${t[0]}"${cur===t[0]?' aria-current="page"':""}>${rtt(t[1],t[2])}</a>`).join("")}</nav>`}
+function letterMediaCount(l){const [P,S]=CLIPS.length?clipsFor(["letter:"+l.id],["region:"+l.region]):[[],[]];return {a:P.length+S.length,v:howFor(l).length+vidsFor(l).length+jabFor(l).length}}
+function letterMediaCard(l){
+ const c=letterMediaCount(l);if(!c.a&&!c.v)return "";
+ return `<a class="mcard" href="#/media/l/${l.id}"><span class="mci orn" style="--m:url(img/o-book.png)" aria-hidden="true"></span><span><b>${rtt("คลังสื่อของอักษรนี้","Media for this letter")}</b><small>${[c.a?`🎧 ${rtt("เสียงอาจารย์","teacher audio")} ${c.a} ${rtt("คลิป","clips")}`:"",c.v?`${rtt("วิดีโอ","videos")} ${c.v} ${rtt("คลิป","")}`:""].filter(Boolean).join(" · ")}</small></span><span class="mcg">→</span></a>`;
+}
+function letterMedia(l){
+ const x=L(),vs=howFor(l),th=vidsFor(l),jb=jabFor(l);
+ const body=teachBox(["letter:"+l.id],["region:"+l.region])
+  +(jb.length?`<section><h2>${rtt("ฝึกกับเชคญาบิร (ริยาเฎาะตุ้ลลิซาน)","Practise with Sheikh Jabir")}</h2><div class="vids">${jb.map(jabCard).join("")}</div></section>`:"")
+  +(vs.length?`<section><h2>${x.h.how}</h2><div class="vids">${vs.map(v=>vid(v,false)).join("")}</div></section>`:"")
+  +(th.length?`<section><h2>${x.h.th}</h2><div class="vids">${th.map(v=>vid(v,false)).join("")}</div></section>`:"");
+ return `<p><a href="#/l/${l.id}">← ${rtt("กลับไปหน้าอักษร","Back to the letter")}</a></p><h1>${rtt("คลังสื่อ","Media")}: <span class="ar" lang="ar">${l.ar}</span> ${esc(l.name||"")}</h1>${body||`<p class="muted">${rtt("ยังไม่มีสื่อของอักษรนี้","No media for this letter yet.")}</p>`}`;
+}
+
+/* Quran metadata (Madani mushaf, 604 pages, Hafs) from the dataset the user supplied: surah names, ayah counts, first ayah of each page, letters per ayah */
+const QD={n:["الفَاتِحَةِ","البَقَرَةِ","آلِ عِمۡرَانَ","النِّسَاءِ","المَائـِدَةِ","الأَنۡعَامِ","الأَعۡرَافِ","الأَنفَالِ","التَّوۡبَةِ","يُونُسَ","هُودٍ","يُوسُفَ","الرَّعۡدِ","إِبۡرَاهِيمَ","الحِجۡرِ","النَّحۡلِ","الإِسۡرَاءِ","الكَهۡفِ","مَرۡيَمَ","طه","الأَنبِيَاءِ","الحَجِّ","المُؤۡمِنُونَ","النُّورِ","الفُرۡقَانِ","الشُّعَرَاءِ","النَّمۡلِ","القَصَصِ","العَنكَبُوتِ","الرُّومِ","لُقۡمَانَ","السَّجۡدَةِ","الأَحۡزَابِ","سَبَإٍ","فَاطِرٍ","يسٓ","الصَّافَّاتِ","صٓ","الزُّمَرِ","غَافِرٍ","فُصِّلَتۡ","الشُّورَىٰ","الزُّخۡرُفِ","الدُّخَانِ","الجَاثِيَةِ","الأَحۡقَافِ","مُحَمَّدٍ","الفَتۡحِ","الحُجُرَاتِ","قٓ","الذَّارِيَاتِ","الطُّورِ","النَّجۡمِ","القَمَرِ","الرَّحۡمَٰن","الوَاقِعَةِ","الحَدِيدِ","المُجَادلَةِ","الحَشۡرِ","المُمۡتَحنَةِ","الصَّفِّ","الجُمُعَةِ","المُنَافِقُونَ","التَّغَابُنِ","الطَّلَاقِ","التَّحۡرِيمِ","المُلۡكِ","القَلَمِ","الحَاقَّةِ","المَعَارِجِ","نُوحٍ","الجِنِّ","المُزَّمِّلِ","المُدَّثِّرِ","القِيَامَةِ","الإِنسَانِ","المُرۡسَلَاتِ","النَّبَإِ","النَّازِعَاتِ","عَبَسَ","التَّكۡوِيرِ","الانفِطَارِ","المُطَفِّفِينَ","الانشِقَاقِ","البُرُوجِ","الطَّارِقِ","الأَعۡلَىٰ","الغَاشِيَةِ","الفَجۡرِ","البَلَدِ","الشَّمۡسِ","اللَّيۡلِ","الضُّحَىٰ","الشَّرۡحِ","التِّينِ","العَلَقِ","القَدۡرِ","البَيِّنَةِ","الزَّلۡزَلَةِ","العَادِيَاتِ","القَارِعَةِ","التَّكَاثُرِ","العَصۡرِ","الهُمَزَةِ","الفِيلِ","قُرَيۡشٍ","المَاعُونِ","الكَوۡثَرِ","الكَافِرُونَ","النَّصۡرِ","المَسَدِ","الإِخۡلَاصِ","الفَلَقِ","النَّاسِ"],c:[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6],ps:[0,7,12,23,31,36,44,55,64,68,76,83,90,95,100,108,112,119,126,133,141,148,152,160,170,176,183,188,193,197,203,209,217,222,226,231,237,240,244,252,255,259,263,266,271,276,281,288,289,293,302,308,315,322,330,338,345,354,363,370,376,384,393,401,408,414,425,433,441,446,450,458,466,473,479,487,493,499,504,507,512,516,519,526,530,537,544,552,558,567,572,579,584,587,594,598,606,614,620,627,633,640,647,655,663,668,671,674,678,682,686,692,700,705,710,714,719,726,733,739,746,752,759,764,772,777,782,789,797,807,816,824,833,841,848,857,862,870,879,883,890,899,907,913,919,926,931,935,940,946,954,965,976,984,991,997,1005,1011,1021,1027,1035,1041,1049,1058,1074,1084,1091,1097,1103,1109,1113,1117,1124,1132,1141,1149,1160,1168,1176,1185,1193,1200,1205,1212,1221,1229,1235,1241,1248,1255,1261,1266,1271,1275,1282,1289,1296,1303,1307,1314,1321,1328,1334,1341,1346,1352,1357,1364,1370,1378,1384,1389,1397,1406,1417,1425,1434,1442,1452,1461,1470,1478,1485,1492,1501,1510,1518,1526,1535,1544,1554,1561,1570,1581,1590,1600,1610,1618,1626,1633,1639,1648,1659,1665,1674,1682,1691,1699,1707,1712,1720,1725,1735,1741,1749,1755,1760,1768,1774,1783,1792,1802,1817,1833,1853,1872,1892,1907,1915,1927,1935,1943,1955,1965,1973,1980,1988,1994,2003,2011,2019,2029,2036,2046,2056,2067,2078,2087,2095,2104,2115,2125,2133,2144,2155,2160,2167,2174,2185,2193,2201,2214,2223,2237,2250,2261,2275,2288,2301,2314,2326,2345,2360,2385,2399,2412,2424,2435,2446,2461,2473,2483,2493,2507,2518,2527,2540,2555,2564,2573,2584,2595,2600,2610,2618,2625,2633,2641,2650,2659,2667,2673,2690,2700,2715,2732,2747,2762,2777,2791,2801,2811,2818,2822,2827,2834,2844,2849,2852,2857,2866,2875,2887,2898,2910,2922,2932,2951,2971,2992,3015,3043,3068,3091,3115,3138,3159,3172,3181,3194,3203,3214,3222,3235,3247,3257,3265,3273,3280,3287,3295,3302,3311,3322,3329,3336,3346,3354,3363,3370,3378,3385,3392,3403,3414,3424,3433,3441,3450,3459,3469,3480,3488,3497,3503,3514,3523,3533,3539,3548,3555,3563,3568,3576,3583,3587,3595,3606,3613,3620,3628,3637,3645,3654,3663,3671,3678,3690,3698,3704,3717,3732,3745,3759,3775,3788,3812,3839,3864,3890,3914,3941,3970,3986,3996,4012,4031,4053,4063,4068,4079,4089,4098,4105,4114,4125,4132,4140,4149,4158,4166,4173,4182,4191,4199,4210,4218,4229,4238,4247,4256,4264,4272,4282,4287,4294,4303,4316,4323,4335,4347,4358,4372,4385,4398,4414,4432,4453,4473,4486,4495,4505,4515,4524,4530,4538,4545,4556,4564,4574,4583,4592,4598,4606,4611,4616,4623,4630,4645,4665,4681,4705,4726,4749,4766,4784,4810,4828,4852,4873,4895,4919,4942,4970,4995,5029,5055,5078,5086,5093,5099,5104,5110,5115,5125,5129,5135,5142,5150,5155,5161,5168,5177,5185,5192,5199,5208,5217,5222,5229,5236,5241,5253,5267,5287,5313,5331,5358,5385,5415,5429,5447,5460,5475,5494,5513,5542,5570,5596,5616,5641,5672,5702,5728,5758,5798,5829,5852,5881,5908,5931,5958,5989,6015,6041,6067,6092,6118,6135,6151,6176,6193,6207,6221],l:"0j0h0c0b0j0i17030q1a1g0x1b1f1c1d1f170t28220x1j1z0j2b2s1g2p251t3v4a281m1w321w1b2q1p262c171w1c1u2615151i1a111j1v2c1e1f0u113c1m0t2g2l253a702y1x1h1g172a281y1p2o171k3v242v10182t2j1e1d421x671r3t1a2y2x3c1d3l1u172u201h16172f8e1e1r2p1q1l1z3d251x1m3t341f1g192u17331w1j1t27313d1q24291y0w1v321h1o3o29101p3c1h2g5e403l200r221t3u2f0w1g1d1r17152h2f1l1r100y513g1l2l1s1e2i1u1o2l3c1o1k7a4i11241i1j1p3e55257s2c391l3i0o1q2y1u813a311d2p1m0z2u1t1n1g1d1t1c1z222l5u3k2s2j6p203b37523c281t1s1h0s4u5a365m417w3d5j323x151t350w0v2w111w5v4k376o243d155q2b542t364h6x412m2j184s3e413g1u1t1k2f343o2556192f1j1z1g1if73s2t3b5f030o1g21111e5b1i1b1r1w17373d2u1f1f202w3b2e1c271s1g2j2c34252o1q1a1c0r1t303t1g2i1q281l0z282h0w270y54280x2f1a0t3m1n1l0v1c0p351i0s3i1v211o1u1h101d29360y3y103538381t3z0s1o3g1e281a10171p2i1k2o171a152p1b231u211i4c1y1s28161c16341b461m2914202q3f3i2f1c1l1b1m1w1w17181n1p0q0t1h1y2v1u1h0t152x0x1m1f2x2p2e2e1e1q0p2a4l2v812g4b1h0s3d231v1g0v2y201a43201h271b1x241r1h2d1f22423b2n113a1g2p2y2p2e101f2n182m1m520s0t2a3a1l3f27321k25542h1x1y1p7h88241i2w1w2h2w4c2a1c1r6v4z711p1n0x2o1g1j2y2d522j48262b1x1i171p5n1q184w3b1x1i142l171129132l2n2s3n3f1s1z1t2x252y0q0j2i0s1d1q212j3t2l5o3z201c2t1k3q2e231l1o2f3k4j4i6i1x4p4k103i1r143d2n7r2w2m1u0u1h2a231e1a1f3q2o291u1510300y0w2j1z1s1z174s3i2u163g121d1q4g3j280r1y3q4e2g1m2b182k1d1h1d2s15274d2g2t0u3k0w1j1n1z3r3h1l1u1o161e172o5t2e3k1c215b2o6n7o3r5d7s2d381a122z5o3u382h244a3m2x2j1w212r1t1f1p2s1r1i112u4g3v1g1v2f1c1r1d1x7p321w5b3v391t693r182u36264b1w1c301i23311x1p1u5z1n2w2k3h2i2f263s2m142p1m2g1x16251x3k2h1q1r121w1f5h282i1z372w5d2d3711181z2r0x2d2t2e5v3g2n1m7m1q2d1t2q1x46301b2q141u1d1e171h3s1t1h161k142p102i0t101k0w3t1v1g1l17153p1a1u1n1324321o1s2i351e1x281w1p1a1k1q25152g1j1t162v1t2w1y2x0y22241m332m1z1b1z102w0w0l2t1b4v4e122u1m1b1h1x1s1f2i2k1g1k2o0x161g1n271s4r2s5j3h1x1p1v1l541t1q1g151n17181g2v2h1l2r2m1p2v1b1r1313381m2m2p1w3b31131445113o110z200r203j2n362l2a3x1v2v4n3k3c1e3z0z394u452223161n3y3s251s1s120w2w2d041d1l15190y0r181i1a1x1l1d0l0g0z1s1i1w2u0p3l1h1b0y2a3s2m1x241s31301b221j4a4h1q2u151v452z1b2d1n1z1w2c2m16423w0z1s3c1z230v10161n1x1k1l110s361z2y1s3n362o111s0w1p1f1a1i0y134a2y2b2k4e1g0w1m1p1n2a2c131217262s141y0w1s0z0o0p0v0u0x0f190m131i150p0o0g0k0b27140m1u2r232g1b2l1c272g161l3r2p0z132d2w4j1p2h481p2g214q191x1n1r4n3k643s0w5g2j213829261327204p1f272v1t0q1r3m1a153d1w0v130i142e13452w3f1j0r0x1j1r2s101b1g0v171c0u2h161w1c2g290x1a1a1e2r0w1f1v2q2v1m0t1i292e0p2o1i10131d2n1m2m1n1a29211w201g2l1m2p281n1t1a45442f2g1p1t233u211t10221w291217171j0z3r1e1h2410352x2612192l1i5s1l2e2n141r3q2n3q212v231j131v242j1m192t272s3027160u2n4l2n2a14353c2u2r1p1o3t2c4b3n3d1x4v1x341f221x1y2b1r1q1t1k2l1a2l2619161p2a36371j1r201s1u2s234h3d3n2s1n591f121v1a2k2u3717311y1z291a221h282v2i2d3m2g1m1x1z333e2q231s1u2b1j382e2p1o4t2u2c2d1p1m303i145h252u25291h1k271o1i0l2q333i2s1l1y0u1y1s2d2v2e143v1t1h391y1x2d4l335d181y362h191s351b131t2p1n2a1t27191n1b19152f1r1d0t281g141g162c1k0l1q1821233y100m1s162g1n2k0z1m3q1o2a2k1w121b260p131s0w2f1g1b0p2c3m1f3a0s1p2x2a160u0y2m1o1h1l1s1a2r121i2d2e180z0z2p0s2d1r3h2l181i1a2n211s1p1s412q1d2r150r1s1p0z1434282j113e1j121u1g1n1i21162o1c1z2e291j201p1x221q1e291p1u0s1t281p1d1v312a2d1y1a2113191o1w191b1n1a0k1h1c2z170v381k0u312116293r2411251s272d110t191915102m171l0k10111i202620161a1u1s0t330z151p1x140i1y0l0u1s1p1o2x0u1k1m1u150x1h11230j252022143u172g232h1u0z17151z3m2b1v151137332v173j2c1x2s111e2l1l1h132g2x1b1i1p0x201013200z0r201x1t322h30311r1s0r181b0n163e2c1q1c3t1y1e1y1e1d1c272r122c12191k1b0q20100z1l4m2u1l0q0y1c0u1m1v3e262l1n342o2x302h1l1m0s1h3c162b2v1g51503a1m0x1i2s1x0t2l211w1h112y5f1j3t1h2f2t21290w1l1w1y1r1w1f23232b3a1c1e4c3x332725170n0p1q2g1i0i3t54261n1j1d2c1e0l1h2d2v161p1j1m341p1g13121l18311r1f161b0w0v101m0p0u130v0q100w120s0s0x0n0q130z0z0j0t1e0w161n0r150p0v0r160z0l0q0t120k0o0o0h0i1a0k0i140k0t0j0h120u0q0m0h100r0z0u0t0n0q0p0s0l0g0s0l1o140m0n0i0m0o0o0j140k0f0j0m0s0o0u0v0j0o1v0i111q0l0l0l0i0e0r0i0z0s0n0m141v0x0t120v1m1c181b1x1w1c2s1b0k0r130p140v1i1d131w2d2n29162i1t1q2i163a3b19201g10260p1n1q1u0s0v1u1j0w1d1a16120y1j0w111s1m2n1z1y1q1p1v1r1i2j212j2m1n162t301x1z1u382y0s121f192j171m2t282f3k1u2a1l1s231415141x1l1x1b1e2k1p1i0q1s1e2z171k2c2l0j1t1y160y151c222i1g1f0w2l1j0v1m231i301c1y1615381i0u2a1v1h1z1g191d112y1f1f1a191e1j1c1k0x2h1y1k1k1c0o1w1l191d0s2d1n2b2316170j2s181w1i1t1g2c202j341l1r152l0y1i201l2f261w131r0z1b1n161p191j0y1l1e141h1e0u251i11171g2j1m1n1b341w2h1q221s131o18181z0y0u2i20151v0c0r1l19180q151q0v121c2523273i304s1k3w450q1m10271h3l3k1b3c1w1d1d151e1l0s1r1q0u2613102s1r1f1q3b311l1t1f1i2b2i3a23161d1d1e2c0z1e110l0o10161s0r121q0t192u1c231d1442120y092i1a1e0a1h0n0a1f251d270x1d1b0q1b1s0o1d1r161a0o1u2j050j0h1g1f0v171f161a1a0w0p0p0x151f0u0v111m0o1k120y241312120y1c0s0z0y1g0y1b1a1a0y0x1c1c11181h0y1k1n11140x0s1a150w0f3j1f1e19190x1p1h0u0z16100t0y0z220y2p1m120s0v0m0y0x130p0r0o100k0d160g0o110h0n16181a020o0f0t0j160u0t0f1y0i110n1814110h1d0d0k0w150j0i0f0a0g0a0i070a0c0c0b0e0j0j0k2l3i0d0u0j0u0z0r2c0z0g0t0l0y2111140r0x1o0x0n1n0t1s16121d0j0l1m1138231o16171a1w110j1y1r0z0j0x102v221c181u100q0i1w0f1q2w13180u0s100q1b0v0f0k1k17120z141q1t11151c0m0m1e1u0m1y1a0s121d1t0z2d221l1h261c0v1620181k0z1l141710190t1a0m0z0y141g1j0p0s1g0k2a1h110t1n1e251k131a141d21110t1p191k1d1k2a1a192717110w10180p0v0u1g0y100x0v0z0u111010150y0z0u0s131128200r1e1m1m1x171q1d141w0w0t2712162h1k0w0t1a0u111z150z0q12111k1t1f0l0n151f0w0s16132c1618771918171o0y2t1c161x2d102r3y1x0n0e1g2n112y221f2j1a2p290z162f223h2h1818402c100h1d1o2p1o190u14132w202h1s1l14240z1k1m1n1j172t161u0s141n1p3r3c0v18151r5i0e0k0l0j0k140u0p0o0e0s0q0l2t0i0l141i1h141s0l1q2x0u0j3t1p110o0p1j320v150j16150j0l1a0q0q2c1012110o0u1d1d0w130j0s0q0p0m0l190u1c190z0r140k170r15200z0n101717181a0u180m131b0t0m0v0l1c0m0o270t0k0p0q100o0h0u1s170t190r0y110u0l1p17100n0w0x13151q0s1c3d212i17240z1c0z122t1m1r1r1y1i120u2d12423c1s1b1d2n2d2f1x1t9k285z1o5j1j2d1m2p2y270x3u162y191z1c0s1u2b19232t4q1d1h5v2c2r8i4y3c2c171z2k1u1a1d1y1s151o131116111e121w2f1t2o2b1e110x11171c0r1a151d1w101c151b1v110w1x181x111i1l0l1c1i18160q0v1s1b1j0n171g1w1p1b1d1n0q1b0k1b2e0y1v0y16181q170p1a030i0q181712130t0l0v0g0k0y0n0w0v0j120v0p1a0v0k120k0o0u13110j0m0o0p0p0z0x0g0n0m0v1e0p0q1b0v0g0k0b2p0r150z0o0j0f0e0i0e0l0e100k1l0g0n0f0t0l0i0n0r0k0h0t0m0k0m0h0j0g0i0u0p0n0m0o0h0j0k0i0i0m0s0k0g0j0k0i0j0d0b0q0t0l0i0o0e0h120h0q0o0p0j0g0z0g140r0i0t0l0f0o0e0h120m0n0k0h0o0f090n0z0i0d170l0g0o0e0h120l0a0i0p0h0k0r0m110v0v0j150l0i0o0e0h120m140y0l0k0h0h0e0v0t0l0j0k0e0h120t0l160t0m0y100j150t0l0j0g0m0d0h0z0m0p0n0t0m0i0h0i0k0n0r0f0h0m0j0z0j0s0q0k0f0f0h0o0h0m0k0m0l2j0p0g1b18170t1v1i0r220z1z101l1w22162a2v18191b16231o0r0r1a0w0x0n1e1j1p131x1n1b1k3t1b1n16301l1o1e161v0v15180t121b1n100v1d2u2e1y27251j17181b130w0t0w120v101b0l0y0s191h1x151j0x1q1r1z151g1r1r1e030i132c1m1h2k1o1v1u111r1s1d421a10203a221518301e2x192z1m3426212q0x1k20201v2v1g1b161a231f2a252e2w1b2j0t0x1k1s1y1e2p1z2a1t1y142b1s0x0z161k0s1m242e1p141x302y2t241x1t341u221u1m1o1s03151j161a131w2f153c11291n1w111j391f1b200w1n1n2336182c1j2u0r1x1u2h1e0v2112231s3g2g1714172g322d1g1k1p1r2g1t111k120s2a0p1h1q1e2c1t1s10211s1a03090v1a0x16162n461k0x0q160q161l0r111n14291p1q2b1t0s26321n2k1c191z0y161q1k202i2b1v1k1k121d2a2e35111x151a1g291j2c16250w13030i0g1b0x201v110y2u1g1y1g2033271w1i182y2f1t1s0u1r1224142n1l1v2j3c2s030t1u2i1r0u0z0o1m1i16231u1r1t1j1a0u1l2n1d1e1l1f181v220t170q1m170q3c3h3v24132q23101l2v1o1g1l281v4a2s1u2c221y22231m251r1u1r283e1k5j2j5e231n1t0z0g1r0y0z0t0x1k2u753t2c7y123f1q1r1t2o2e0y171p0s0w1i1a1220141m2h2g1t1w3b1d181t1p1t2x1g1c2y2c3123220x292b191x2j2c1n0x1a1c1h0t143z1w4e1h111d2q18201e1l253m1b1n2f1g0p0s1l0z11121l2n1w2b171q1l1p2j222y353j35281a0n0i3u0l0h0g1p0c1b1t0r2j2421111s2p1k191j202y152p3k222a33392p020e0e0c0h0u0u171e101i1k111l1j0s0m1j11190s0v1l0g0k0t0r1b0s1a190n1e16111i1113101l100n0x0l19172k0t0y0x131g12150q0t0m0f0o1d0m100l0o1k191b0u170w1c0w0s0w0u10141311181n0x0y090b0b0b0w0v0h110h0s190d0h0k0l0y0g0f0r0n0r110s0g0e0h0o0s0l0y0p0i0p0k120z0m0n0n0j0g0d0b0d0j0f0o0i0d0o0n0j0x0f0m0j0q0d0s0j0k0n0k0n0k0v0n0k0l0i0m0k0n0j0q0o0k0j0i0j0j0f0h0g0p0n0h0g0b0f0r0d0k0g0i0j0v0s0n0f0e2p0j0f0v0k0e0j0c0g0j0o1a0k0s0m0m0l0l0f0j0l0j0i0r0p0i0j0j0d0j0j0i0i0h0e0m0g0i0k0j0j0l0m0k0m0p0j0t0q0l0i0k0e0a0d0m1b0g0j0e0g0g0k0f0g0f0m0k0i0t0g0i0e0h0h0u0e0f0m0f0i0g0m11160v1g111e0v190o0y0x0m0y0w17100k0x0v2j1n3q0x3b1x1t1b0v0r160u121d0x0j0m0s0m190q191h180p0s110n0k0x0k0l0l0i0l0k0f131914120s0l130y0c0d0x0r0u0z0l0r1h0y0k0n0o0h0i0n0k0h0v0z0h0h0s183h1p2s3n3i3d2x2l0v0n0t0l2b1o1n1v122738223m1n141n190t280g0t1l0y0x1m1l153z120w242y1h1924202o1629171u1m2c1g1s1d0w16181s1e0r1h0x1p0n2823210w45172j2023020s1k1e2o153l221f1u1t1q1h101q1l1b1t0s1q3b1q0t0u2e1x1c402r151j0q1g2w2k102i111a2f141o2d1e151q2a191h1y1h19140j1g2i1f1w171q29140w2o1g223a1712170t0n0n1n1a141m3f161m0s2w1u1g1w020j0x0x23210z131p1s1v2f122k2t2h200s0y1j262b191c2q1h1j1o262j1y0e1e1y161d2f1h2h2t12191h3n20182y14143l1i1f2113020317102f1h2j1x1n1n2c1i4735431z1f2o12232b2x382h1f1q1w1g1p151c0s1i0q0z221c1r0t1k0z1u0s1z3c1k1w331n1a252x1h020c0t0q0z0n0w0w1e191e1b2a0j100v1a0z1p1g0w1b2c1n0z130m0w140z1732240s1g11121c14130q0x0z0p1g1i0u1j1a0u1t0y190z100n0x1c140z180s260z1b140y0x0t0s1w0z0q0p0m0r0y0w0m1c0u0x15181p1f110q0p020c0w0h0n0q0z130e0s0k0q0s0p0u0t0z0v0z0o0l0n0o0r0h0e0j0m110w0s0r0s0e0w0n1d0y0z0m0x0t0c0a0i0a0o0p0k0j0j0a0q0i0m1c0p0s0h020s0s0y2e1h0e1l181z151r1l1q171x2s1i1q0v2b1i2l261u1x1e1h1a1p1n26161o240y14020s1y2t1r181m2q222l25211f155627341t153k2n1i1j231n3n1a2229241o1s29272y0y28284n0h0k1a0t0y20182w1h1c4m2x0x1t203a1c19100y1p1t131a131r1d2c1i1j1l1r0x3j0j1o0j2i2g34120p1d2w452d161n3w3f302d112h1g1e15254x3l3d1o6u1s2o24141c253h0s3z1h4c3l2i362h1r21170f170r0z0w1f1d0k170l110t0i0z101k110q0y0n0n190l0l0h16100y0u0x0p0m0t0n0p1h151g1d0n0t0w0q101i0b0b0b0c0f0c0f0f0c0a0i0h0j0w0j130o0j0p0k0j0n110r100n0m11130w0n0q0k0j0q0s110w0o0w0u0w0r100v0u0t0n0t0t141a0l0j0p0r0u0r160v0609090d0d0d0d0a0h0f0h0i0l0p0m1h0j120s0v2b0q0w0w0o0r0s0v0v0s0r0u0n0s0q0t0s130j0q0l0x0w130v0w16150n0c0g0e0e0d0b0f0a0i0i0g0g0g0e0e0i0g0l0h0i0i0e2r0e0h1p1a1e151i1x3h0e0f0j0k0e0i0k0d0j0g0f0f0q0d0j0f0e0i0d0w0d0b0i0k0a0k0j0f0a0h0m0w0v0s0j0s130y170l0p120k0o0n0g0u0n100r0g0u0e130w0n100w0m0g140u0g120o0t160m0f0u0k0y0z0k0l0t0j0z0h0p0q0i0h0i0l060a090a0h0i0n0h0y0h0o0k0k0m0k0k0l0k0h0i0k0n0k0u0k0c0q0k0w0k0i0k220k0y0k0v0k0q0k120k0q0m0k0j0k0a0k0g0k0i0k140k0z0k0k0k0l0k0e0k080k0h0k0i0k0c0k0h0k0m0k0p0k0p0e0f0a0e0d0e0e0p0n0f0d0b0c0e0c0h0j0n0l0f0g070i0i0p0f0n0a0908090a0h0a0f0d0a0b0c0d0n0b0a0d0l0p1a0g0j0n0p0h0g0i0e0g0k0e0o0w0y0w0f0o0r0a0c0m0x0r0l0t0q0h0i0k0d0a0h0g0m0m0j0g0s0k0j0j0i0l0i0q0a0a0g0h1114133o0z1e241w1v44162w3l2r1s391h1j2w4v311w1n1k3r1z592n2c202p2h36271s4f4l2t293u2j372114161n201w110y6115511o1f1n2i4l2l3o2w3i20192l1b1t1b201e192b1d2d23631w1o631k221r2h2p702k4o27150y0w182r3i1u1f1o1a1y1z154i1e2i12132v1x18242g202d271e192v1u1x2f2h202b181l1b1b1o1i291x1f391k1m1m112d11271d0r4r3n20321h412k1q0v1z432m1j1c352h1y2y1e5b1n3a2p240w1h1q161t0y0w1h1q120u12120r1n141c0u1o1h161a1h0v0t0y1f1l1d140g0j0i0f0d0d130e0h0g0d0h0d0f0w0f1c0a0r0d0d0q0i0q0g0n0c0s0o0n0l12130p0n0e0h0h180g11121d180i0q0l16130n1p0i06080g0k0n0r1v0g0x0s0t0s0m0t0h0p160q140j0e0a0b13150e0h0e0c090c0v0n0k0j0h0g0g0b0f0q0o0g0n0g0h0k0h0l0j0d0h0g0g0f1a0e0e0a0j0h0f140b0f0m0a0a0g090g0f0h0a0m0l0e0l0o0i0k140u0p0l0o0g0o0l0s0l0w0v1514161f0l0p1t0q0l270g0s0r0l150k0e0t0v0n0p0l0k1d0f1i0x1g10151w1e0z0v0s111a0x141e1810131h1c0q10130u150r0o141o19100q181e0b0e0i0p0l0s0l0q100w0z0j0m141e0u0y0q0v960b07080a0b0d0a0g0g0h0g0h0a0d0c0k0b0a0a0b05090d0j0g090d0c0a0c6t090b0d0e0a0o0h0d0d0a0c0i0g0i0h0e0k0l0f0a0v0j0b0a180g0k0n0m0m0g0c090f0n080i0q0k0e0k0i0k0e0h0c0e0c0f0h0h090c0h0h0c0c0h0b0d0k0i0h0q0p121b0v0x0z0x0z11140t100n170x110o0u0j1a0t1m0u0s0y0l0s14190v15150c0b0b0b0c0a0e0e0e0e0d0a090i0g0e0f0h0g0i0g0b0h0g0h0b0y0g0o0k0k0i0b0g0e0i0g0p0i0g0j0e0s0j0g0q0g0o0g0i0a0d0g0a0c0g0d0c0g0f0h0k0g0o0g0a0i0q0l0l0g0a0f0o0e090l0h0g0n0e0b0c0a0n0i191l0w1u0b0b0b0b0c0e0d0e0a0r0f0j0f0e0e0p0i0g0h0g080a090h0q0j0p0e0k0h0k0d0f0k0j0h090h0h0w0g0o0e0d0j10080c0g0i0b0a0e0e070b0c0a0a0b09080g0b0f0c0d0d0f0k0g0f0e0a0c0a090f0e0h090b0o0e0c0j0a0j0c0g0e0e0e0e0e0f0a0d0e0e0e0e0d0b0c0d0f0j0a0f0k0i0h0a0h0i0v0f0h0e0f0i0q0i0h0h0e0a0e0g0g0f0g0i0j0x0b0u0o0m080m0l0e080g0k0m0w0u0q0i0p0n0f080d0g0g0m0g0u0d0j110j0v0r0j0v0g0o0e0e0c0g0e0y0k0j0j0m0e0a0i0d0i0d0b0d0f0e0r0i0h0f140g0d0b0e0e0d0r14121s1q0d0e0f0d0b0g0a0j0h0d0a0e0g0b0j0h0c0m0f0e0h0f0e0a0b0e090m0f0b0c0f0d0d0v0c0g0b0e0j0j0c0e0k0f0j0e0g0d0a0d0e0j0i0e0b0a0e0c0d0c0c0c0p0h0h0g0f0e0d0m0d0f06080c0b0g0i0c0m0q0f0g0h0i0e1c130j0m0k0h0k0j170k0k0f0j0l0c0a0f0f0b0j0k0h0f0e0c0d0e0g060i0c0f1a0g0t0d0c0e0f0e0f0e0c0k0d0d0f0d0t130c0c0e0i0b0f0b0d0g0b0d0l0c0j0g0h0c0e0h0l0l09060b0f0k0i0g0d0f0h0h0g0d0d0c0c0e0d0d0c0x090f0p0g150h0k0i0e0e0d0h0g0c0e0d0a0i0c0f0h0q0e0a0c0k130j0k100h1j0o0b18261s15280k0i0f0g0d0v0m0l0b0c0c0b0b0h0f0h0p0e0j07090h0q0o0g0e0f090d080d0e0c0e0k0b0i0k060e1f0e0g0f0h0g0e0h0e0a0o0j0k0i0f090l0i0r0j0h0k0b0k0d0e0f0c0f0e0e0i0h0i0e0j0v0u0f0j0f0h0f0b090c0f0e090f0i0f0e08080h0k0d"};
+/* ===================== Program 2: Quran revision in sunnah prayers =====================
+   Chunks (ก้อน) = ranges you will recite to the teacher. Each day the planner fills the
+   time of each sunnah prayer with chunks, in mushaf order, whole surahs where they fit;
+   long surahs continue next time from where you stopped. Unfinished parts stay in the backlog
+   (the chunk remembers its position), so tomorrow starts there. */
+const QL=[];for(let i=0;i<QD.l.length;i+=2)QL.push(parseInt(QD.l.substr(i,2),36));
+const QS=[];{let g=0;QD.c.forEach(c=>{QS.push(g);g+=c})}
+const QAVG=QL.reduce((a,b)=>a+b,0)/604;               /* letters on an average page */
+const gOf=(s,a)=>QS[s-1]+a-1, sEnd=s=>QS[s-1]+QD.c[s-1]-1;
+function sOf(g){let lo=0,hi=113;while(lo<hi){const m=(lo+hi+1)>>1;if(QS[m]<=g)lo=m;else hi=m-1}return lo+1}
+const aOf=g=>g-QS[sOf(g)-1]+1;
+function pgOf(g){const p=QD.ps;let lo=0,hi=603;while(lo<hi){const m=(lo+hi+1)>>1;if(p[m]<=g)lo=m;else hi=m-1}return lo+1}
+function wOf(a,b){let x=0;for(let g=Math.max(a,7);g<=b;g++)x+=QL[g];return x/QAVG}   /* pages; al-Fatiha is not counted */
+const sNm=s=>`<span class="ar" lang="ar">${QD.n[s-1]}</span>`;
+function rangeHtml(a,b){
+ const s1=sOf(a),s2=sOf(b);
+ if(s1===s2)return a===QS[s1-1]&&b===sEnd(s1)?`${s1}. ${sNm(s1)} <small>${rtt("ทั้งซูเราะฮ์","whole surah")}</small>`:`${s1}. ${sNm(s1)} <small>${rtt("อายะฮ์","āyah")} ${aOf(a)}–${aOf(b)}</small>`;
+ return `${s1}. ${sNm(s1)} ${aOf(a)} → ${s2}. ${sNm(s2)} ${aOf(b)}`;
+}
+const fmtMin=m=>m<1?rtt("ไม่ถึง 1 นาที","<1 min"):`${Math.round(m)} ${rtt("นาที","min")}`;
+
+const HZDEF={chunks:[],seq:1,mpp:2,ovh:1,mode:"curve",fill:true,fajr:false,plan:null,
+ lv:[["l1","ลืมเกือบหมด ต้องท่องใหม่"],["l2","จำได้บางส่วน ติดบ่อย"],["l3","จำได้ แต่อ่านไม่คล่อง"],["l4","คล่อง ติดเล็กน้อย"],["l5","แม่นยำ คล่องมาก"]],
+ ss:[{id:"fajr",n:"ซุนนะฮ์ก่อนศุบห์",g:"r",rak:2,min:4,on:1,fajr:1},{id:"duha",n:"ฎุฮา",g:"d",rak:4,min:12,on:1},
+  {id:"zb",n:"ซุนนะฮ์ก่อนซุฮรี",g:"r",rak:4,min:10,on:1},{id:"za",n:"ซุนนะฮ์หลังซุฮรี",g:"r",rak:2,min:5,on:1},
+  {id:"ma",n:"ซุนนะฮ์หลังมัฆริบ",g:"r",rak:2,min:5,on:1},{id:"is",n:"ซุนนะฮ์หลังอิชาอ์",g:"r",rak:2,min:5,on:1},
+  {id:"qiyam",n:"กิยามุลลัยล์",g:"q",rak:8,min:40,on:1}]};
+let HZ=JSON.parse(JSON.stringify(HZDEF));
+try{Object.assign(HZ,JSON.parse(localStorage.getItem("mk-hz")||"{}"))}catch(e){}
+const saveHZ=()=>{try{localStorage.setItem("mk-hz",JSON.stringify(HZ))}catch(e){}};
+const hzC=id=>HZ.chunks.find(c=>c.id===id);
+const lvIdx=id=>{const i=HZ.lv.findIndex(l=>l[0]===id);return i<0?0:i};
+const lvName=id=>(HZ.lv[lvIdx(id)]||["",""])[1];
+const capOf=s=>Math.max(0,s.min-s.rak*HZ.ovh)/HZ.mpp;          /* pages of recitation that fit */
+const hzStart=c=>c.pos>c.a&&c.pos<=c.b?c.pos:c.a;
+/* forgetting curve for memorised Quran: the weakest level lasts ½ day, the strongest 8 days,
+   and every completed review that keeps or raises the level makes it last 1.8× longer */
+function hzMem(c,now){
+ if(!c.last)return {R:0,S:0,due:true};
+ const n=HZ.lv.length,r=lvIdx(c.lv),base=.5*Math.pow(16,n>1?r/(n-1):1),S=base*Math.pow(1.8,Math.min(c.reps||0,6));
+ const R=Math.exp(-((now||Date.now())-c.last)/DAY/S);return {R,S,due:R<.8,next:c.last+S*Math.log(1/.8)*DAY};
+}
+function hzOrder(){
+ const now=Date.now(),inprog=c=>c.pos>c.a&&c.pos<=c.b;
+ const cs=HZ.chunks.map(c=>Object.assign({c},hzMem(c,now)));
+ const key=HZ.mode==="prio"?((x,y)=>inprog(y.c)-inprog(x.c)||lvIdx(x.c.lv)-lvIdx(y.c.lv)||(x.c.last||0)-(y.c.last||0)||x.c.a-y.c.a)
+  :((x,y)=>inprog(y.c)-inprog(x.c)||(x.next||0)-(y.next||0)||x.c.a-y.c.a);   /* soonest to be forgotten first */
+ cs.sort(key);
+ if(HZ.mode==="prio")return cs.map(x=>[x.c.id,1]);
+ const due=cs.filter(x=>x.due||inprog(x.c)).map(x=>[x.c.id,1]),rest=cs.filter(x=>!(x.due||inprog(x.c))).map(x=>[x.c.id,0]);
+ return HZ.fill?due.concat(rest):due;
+}
+function hzBuild(){
+ const old=HZ.plan&&HZ.plan.d===dkey(Date.now())?HZ.plan:null;
+ const order=hzOrder(),cur={};HZ.chunks.forEach(c=>cur[c.id]=hzStart(c));
+ const plan={d:dkey(Date.now()),mode:HZ.mode,ss:[],left:[]};let qi=0;
+ HZ.ss.filter(s=>s.on).forEach(s=>{
+  const kept=old?((old.ss.find(x=>x.id===s.id)||{segs:[]}).segs.filter(x=>x.done)):[];
+  if(s.fajr&&!HZ.fajr){plan.ss.push({id:s.id,short:1,segs:kept});return}
+  const full=capOf(s);let cap=full-kept.reduce((a,x)=>a+wOf(x.a,x.b),0);const segs=kept.slice();
+  while(cap>.04&&qi<order.length){
+   const [id,due]=order[qi],c=hzC(id);if(!c){qi++;continue}
+   const g=Math.max(cur[id],7);
+   if(g>c.b){qi++;continue}
+   const s0=sOf(g),end=Math.min(c.b,sEnd(s0)),need=wOf(g,end);
+   if(need<=cap){segs.push({c:id,a:g,b:end,x:due?0:1});cap-=need;cur[id]=end+1;if(end>=c.b)qi++;continue}
+   const whole=wOf(QS[s0-1],sEnd(s0));
+   if(g===QS[s0-1]&&whole<=full&&segs.length)break;        /* a short surah is never cut: it goes to the next prayer */
+   let e=g-1,acc=0;while(e<end&&acc+QL[e+1]/QAVG<=cap){e++;acc+=QL[e]/QAVG}
+   if(e<g||(segs.length&&wOf(g,e)<.25))break;              /* no lonely āyah at the end of a prayer */
+   for(let k=e;k>g;k--){if(pgOf(k+1)!==pgOf(k)&&wOf(g,k)>=.6*cap){e=k;break}}   /* prefer to stop at the end of a page */
+   segs.push({c:id,a:g,b:e,x:due?0:1});cur[id]=e+1;cap=0;
+  }
+  plan.ss.push({id:s.id,segs});
+ });
+ for(let i=qi;i<order.length;i++)if(order[i][1]&&hzC(order[i][0]))plan.left.push(order[i][0]);
+ HZ.plan=plan;saveHZ();
+}
+function hzTick(si,k){
+ const seg=HZ.plan.ss[si].segs[k],c=hzC(seg.c);if(!c)return;
+ if(!seg.done){seg.done=1;c.pos=Math.max(hzStart(c),seg.b+1);if(c.pos>c.b){saveHZ();hzRate(c.id);return}}
+ else{if(c.pos===seg.b+1){seg.done=0;c.pos=seg.a}else{alert(rtt("ยกเลิกไม่ได้ เพราะท่องส่วนถัดไปไปแล้ว","Can't undo: later parts are already ticked."));return}}
+ saveHZ();rer();
+}
+function hzRate(id){
+ const c=hzC(id);if(!c)return;
+ const el=document.createElement("div");el.id="hzr";el.className="modal";
+ el.innerHTML=`<div class="mbox"><p class="m">${rtt("ทวนครบก้อนแล้ว","Chunk complete")}</p><h2>${rangeHtml(c.a,c.b)}</h2><p>${rtt("ครั้งนี้จำได้แค่ไหน?","How well did you know it this time?")}</p>
+ <div class="lvpick">${HZ.lv.map((l,i)=>`<button data-act="hzrate" data-id="${c.id}" data-v="${l[0]}" style="--k:${i/(HZ.lv.length-1||1)}">${esc(l[1])}</button>`).join("")}</div></div>`;
+ document.body.appendChild(el);
+}
+function hzRated(id,v){
+ const c=hzC(id);const el=document.getElementById("hzr");if(el)el.remove();if(!c)return;
+ c.reps=lvIdx(v)>=lvIdx(c.lv)&&c.last?(c.reps||0)+1:(lvIdx(v)>=lvIdx(c.lv)?1:0);
+ c.lv=v;c.last=Date.now();c.pos=c.a;(c.hist=c.hist||[]).push([c.last,v]);if(c.hist.length>60)c.hist.shift();
+ saveHZ();rer();
+}
+/* split one prayer's recitation across its rak'ahs (at āyah ends) */
+function rakSplit(segs,rak){
+ const ay=[];segs.forEach(x=>{for(let g=Math.max(x.a,7);g<=x.b;g++)ay.push(g)});if(ay.length<2||rak<2)return "";
+ const tot=ay.reduce((a,g)=>a+QL[g],0),out=[];let acc=0,i=0;
+ for(let r=1;r<=rak&&i<ay.length;r++){const st=i,tgt=tot*r/rak;
+  while(i<ay.length&&(i===st||acc+QL[ay[i]]/2<=tgt)){acc+=QL[ay[i]];i++}
+  if(r===rak)i=ay.length;out.push([ay[st],ay[i-1]])}
+ return `<details class="rks"><summary>${rtt("แนะนำการแบ่งตามร็อกอะฮ์","Suggested split by rak'ah")}</summary><ol>${out.map(o=>`<li>${o[0]===o[1]?`${sNm(sOf(o[0]))} ${aOf(o[0])}`:rangeHtml(o[0],o[1])}</li>`).join("")}</ol></details>`;
+}
+const HZG={r:rtt("ซุนนะฮ์ร่อติบะฮ์ 12 ร็อกอะฮ์","12 regular sunnah rak'ahs"),d:"",q:""};
+function hzToday(){
+ if(!HZ.plan||HZ.plan.d!==dkey(Date.now())||HZ.plan.mode!==HZ.mode)hzBuild();
+ const P=HZ.plan;let tot=0,done=0,avail=0;
+ const cards=P.ss.map((x,si)=>{const s=HZ.ss.find(z=>z.id===x.id);if(!s)return "";
+  if(x.short)return `<section class="hzs fajr"><div class="hzh"><b>${esc(s.n)}</b><span class="m">${s.rak} ${rtt("ร็อกอะฮ์","rak'ah")}</span></div>
+   <p class="m">${rtt("อ่านสั้นตามซุนนะฮ์ ไม่จัดทวนในรอบนี้ ท่านนบี ﷺ อ่าน","Kept short as in the sunnah; the Prophet ﷺ recited")} <span class="ar" lang="ar">قُلْ يَا أَيُّهَا الْكَافِرُونَ</span> ${rtt("และ","and")} <span class="ar" lang="ar">قُلْ هُوَ اللَّهُ أَحَدٌ</span> ${rtt("ในสองร็อกอะฮ์นี้ (มุสลิม 726)","in these two rak'ahs (Muslim 726)")}</p></section>`;
+  const cap=capOf(s);avail+=cap*HZ.mpp;
+  const rows=x.segs.map((g,k)=>{const w=wOf(g.a,g.b),c=hzC(g.c);tot+=w;if(g.done)done+=w;
+   return `<li class="${g.done?"done":""}"><button class="ck" data-act="hztick" data-s="${si}" data-k="${k}" aria-pressed="${!!g.done}" aria-label="${rtt("ท่องแล้ว","Done")}"></button>
+   <div><div class="rg">${rangeHtml(g.a,g.b)}</div><span class="m">${w.toFixed(1)} ${rtt("หน้า","pages")} · ~${fmtMin(w*HZ.mpp)}${c?` · ${esc(c.name||rtt("ก้อน","chunk")+" "+c.n)}`:""}${g.x?` · ${rtt("ทวนล่วงหน้า","extra")}`:""}${c&&g.b<c.b?` · ${rtt("ค้างไว้ต่อครั้งหน้า","continues next time")}`:""}</span></div></li>`}).join("");
+  const used=x.segs.reduce((a,g)=>a+wOf(g.a,g.b),0);
+  return `<section class="hzs"><div class="hzh"><b>${esc(s.n)}</b><span class="m">${s.rak} ${rtt("ร็อกอะฮ์","rak'ah")} · ${s.min} ${rtt("นาที","min")} · ${rtt("อ่านได้ราว","room for")} ${cap.toFixed(1)} ${rtt("หน้า","pages")}</span></div>
+  ${rows?`<ol class="hzl">${rows}</ol>${rakSplit(x.segs,s.rak)}`:`<p class="m">${HZ.chunks.length?rtt("ไม่มีอะไรต้องทวนในรอบนี้","Nothing to revise here"):rtt("ยังไม่มีก้อนท่องจำ","No chunks yet")}</p>`}
+  ${rows&&cap-used>.3?`<p class="m">${rtt("เหลือเวลาว่างราว","Spare time about")} ${fmtMin((cap-used)*HZ.mpp)}</p>`:""}</section>`}).join("");
+ const left=P.left.map(id=>hzC(id)).filter(Boolean);
+ const pc=tot?Math.round(done/tot*100):0;
+ return `<div class="hzhero"><span class="hzic" aria-hidden="true">${HZICON}</span><div><h1>${rtt("ตารางทวนวันนี้","Today's revision")}</h1>
+ <p class="m">${new Date().toLocaleDateString(lang==="th"?"th-TH":"en-GB",{weekday:"long",day:"numeric",month:"long"})} · ${rtt("ทวนรวม","total")} ${tot.toFixed(1)} ${rtt("หน้า","pages")} (~${fmtMin(tot*HZ.mpp)})</p></div></div>
+ ${HZ.chunks.length?"":`<section class="hzempty"><p>${rtt("เริ่มจากเพิ่ม “ก้อน” ที่คุณท่องจำไว้และจะไปสอบกับอาจารย์ แล้วระบบจะจัดตารางทวนลงในละหมาดซุนนะฮ์ให้","Start by adding the chunks you have memorised.")}</p><a class="lnk" href="#/hz/c">${rtt("+ เพิ่มก้อนท่องจำ","+ Add a chunk")}</a></section>`}
+ <div class="hzmode" role="group">${[["curve",rtt("ตามกราฟความลืม","By forgetting curve")],["prio",rtt("ตามลำดับความสำคัญ","By priority")]].map(m=>`<button data-act="hzmode" data-v="${m[0]}" aria-pressed="${HZ.mode===m[0]}">${m[1]}</button>`).join("")}</div>
+ <p class="m hzmd">${HZ.mode==="curve"?rtt("จัดก้อนที่ใกล้ลืมที่สุดก่อน (ความจำต่ำกว่า 80%) ส่วนที่ค้างจากเมื่อวานจะมาก่อนเสมอ","Chunks nearest to being forgotten come first; yesterday's unfinished parts always come first."):rtt("จัดก้อนที่ระดับความมั่นใจต่ำที่สุดก่อน ตามลำดับที่ตั้งไว้ในหน้าตั้งค่า แล้ววนครบทุกก้อน","Lowest-confidence chunks first, cycling through all.")}</p>
+ ${tot?`<div class="prog"><b>${rtt("ทำแล้ว","Done")}</b><span class="pbar"><i style="width:${pc}%"></i></span><span>${pc}%</span></div>`:""}
+ ${cards}
+ ${left.length?`<section class="hzleft"><h2>${rtt("คลังค้าง","Backlog")} <span class="m">${left.length} ${rtt("ก้อน","chunks")}</span></h2><p class="m">${rtt("ถึงเวลาทวนแล้ว แต่เวลาวันนี้ไม่พอ ระบบจะจัดให้ก่อนในวันถัดไป หรือเพิ่มนาทีในหน้าตั้งค่า","Due but no time today; they come first tomorrow.")}</p><ul>${left.map(c=>`<li>${rangeHtml(hzStart(c),c.b)} <span class="m">· ${esc(lvName(c.lv))}</span></li>`).join("")}</ul></section>`:""}
+ <p class="row"><button data-act="hzbuild">${rtt("จัดตารางใหม่","Re-plan")}</button><a class="lnk" href="#/hz/s">${rtt("ปรับเวลาละหมาด / ความเร็ว","Prayer times / speed")}</a></p>
+ ${hzHad()}`;
+}
+/* chunk editor: native pickers (a scrolling wheel on iPhone and Android) */
+let hzEdit=null;
+const plainAr=t=>t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,"");   /* phone system fonts lack some Uthmani marks */
+function surOpts(sel){let o="";for(let s=1;s<=114;s++)o+=`<option value="${s}"${s===sel?" selected":""}>${s}. ${plainAr(QD.n[s-1])}</option>`;return o}
+function ayOpts(s,sel){let o="";for(let a=1;a<=QD.c[s-1];a++)o+=`<option value="${a}"${a===sel?" selected":""}>${a}</option>`;return o}
+function hzChunks(){
+ const now=Date.now();
+ const e=hzEdit;
+ const form=e?`<section class="hzform ornc"><h2>${e.id?rtt("แก้ไขก้อน","Edit chunk"):rtt("เพิ่มก้อนใหม่","New chunk")}</h2>
+ <div class="pk"><span>${rtt("เริ่ม","From")}</span><select id="hs1">${surOpts(e.s1)}</select><select id="ha1">${ayOpts(e.s1,e.a1)}</select></div>
+ <div class="pk"><span>${rtt("ถึง","To")}</span><select id="hs2">${surOpts(e.s2)}</select><select id="ha2">${ayOpts(e.s2,e.a2)}</select></div>
+ <p class="m" id="hzw"></p>
+ <label class="pk"><span>${rtt("ชื่อ (ไม่ใส่ก็ได้)","Name (optional)")}</span><input id="hnm" maxlength="40" value="${esc(e.name||"")}"></label>
+ <p><b>${rtt("ความมั่นใจตอนนี้","Confidence now")}</b></p><div class="lvpick">${HZ.lv.map((l,i)=>`<button data-act="hzlv" data-v="${l[0]}" aria-pressed="${e.lv===l[0]}" style="--k:${i/(HZ.lv.length-1||1)}">${esc(l[1])}</button>`).join("")}</div>
+ <p class="row"><button class="pri" data-act="hzsave">${rtt("บันทึก","Save")}</button><button data-act="hzcancel">${rtt("ยกเลิก","Cancel")}</button></p></section>`:"";
+ const list=HZ.chunks.slice().sort((x,y)=>x.a-y.a).map(c=>{const m=hzMem(c,now),w=wOf(c.a,c.b);
+  return `<li><div class="rg">${esc(c.name||rtt("ก้อน","Chunk")+" "+c.n)} · ${rangeHtml(c.a,c.b)}</div>
+  <span class="m">${w.toFixed(1)} ${rtt("หน้า","pages")} · ~${fmtMin(w*HZ.mpp)} · ${esc(lvName(c.lv))}${c.last?` · ${rtt("ความจำ","memory")} ${Math.round(m.R*100)}%`:` · ${rtt("ยังไม่เคยทวน","not reviewed yet")}`}${hzStart(c)>c.a?` · ${rtt("ค้างที่","stopped at")} ${sNm(sOf(hzStart(c)))} ${aOf(hzStart(c))}`:""}</span>
+  <span class="mbar"><i style="width:${Math.round(m.R*100)}%"></i></span>
+  <span class="row"><button class="sm" data-act="hzedit" data-id="${c.id}">${rtt("แก้ไข","Edit")}</button><button class="sm" data-act="hzdel" data-id="${c.id}">${rtt("ลบ","Delete")}</button></span></li>`}).join("");
+ const totW=HZ.chunks.reduce((a,c)=>a+wOf(c.a,c.b),0);
+ return `<h1>${rtt("ก้อนท่องจำ","Memorised chunks")}</h1><p class="muted">${rtt("ใส่ช่วงที่ท่องจำแล้วและจะไปสอบกับอาจารย์ แต่ละก้อนเลือกซูเราะฮ์และอายะฮ์เริ่มต้นถึงสิ้นสุด","Add each range you will recite to your teacher.")}</p>
+ <div class="kpis"><div class="kpi"><b>${HZ.chunks.length}</b><span>${rtt("ก้อนที่จะไปสอบ","chunks")}</span></div><div class="kpi"><b>${totW.toFixed(1)}</b><span>${rtt("หน้ารวม","pages")}</span></div></div>
+ ${form||`<p><button class="pri" data-act="hznew">${rtt("+ เพิ่มก้อนใหม่","+ New chunk")}</button></p>`}
+ ${list?`<ol class="hzcl">${list}</ol>`:""}`;
+}
+function hzFormSync(){
+ const g=id=>document.getElementById(id);if(!g("hs1"))return;
+ const s1=+g("hs1").value;if(+g("hs2").value<s1){g("hs2").value=s1;g("ha2").innerHTML=ayOpts(s1,QD.c[s1-1])}
+ const s2=+g("hs2").value;
+ if(+g("ha1").options.length!==QD.c[s1-1])g("ha1").innerHTML=ayOpts(s1,1);
+ if(+g("ha2").options.length!==QD.c[s2-1])g("ha2").innerHTML=ayOpts(s2,QD.c[s2-1]);
+ const a=gOf(s1,+g("ha1").value),b=gOf(s2,+g("ha2").value);
+ g("hzw").innerHTML=b<a?`<span class="bad">${rtt("จุดสิ้นสุดต้องอยู่หลังจุดเริ่ม","The end must come after the start")}</span>`:`${rtt("หน้า","Pages")} ${pgOf(a)}–${pgOf(b)} · ${wOf(a,b).toFixed(1)} ${rtt("หน้า","pages")} · ${rtt("อ่านราว","about")} ${fmtMin(wOf(a,b)*HZ.mpp)}`;
+}
+let hzTimer=0;
+function hzSet(){
+ const ss=HZ.ss.map((s,i)=>`<li><label class="sw2"><input type="checkbox" data-hz="on" data-i="${i}"${s.on?" checked":""}><b>${esc(s.n)}</b></label>
+  <label>${rtt("ร็อกอะฮ์","Rak'ah")} <input type="number" min="1" max="40" data-hz="rak" data-i="${i}" value="${s.rak}"></label>
+  <label>${rtt("นาที","Minutes")} <input type="number" min="1" max="300" data-hz="min" data-i="${i}" value="${s.min}"></label>
+  <span class="m">${s.fajr&&!HZ.fajr?rtt("อ่านสั้นตามซุนนะฮ์","kept short"):`${rtt("อ่านได้ราว","room for")} ${capOf(s).toFixed(1)} ${rtt("หน้า","pages")}`}</span>${s.cu?`<button class="sm" data-act="hzssdel" data-i="${i}">${rtt("ลบ","Delete")}</button>`:""}</li>`).join("");
+ const lv=HZ.lv.map((l,i)=>`<li><input data-hz="lvn" data-i="${i}" value="${esc(l[1])}" maxlength="50"><span class="row"><button class="sm" data-act="hzlvup" data-i="${i}"${i?"":" disabled"} aria-label="up">▲</button><button class="sm" data-act="hzlvdn" data-i="${i}"${i<HZ.lv.length-1?"":" disabled"} aria-label="down">▼</button>${HZ.lv.length>2?`<button class="sm" data-act="hzlvdel" data-i="${i}">${rtt("ลบ","Delete")}</button>`:""}</span></li>`).join("");
+ return `<h1>${rtt("ตั้งค่าการทวน","Revision settings")}</h1>
+ <section><h2>${rtt("ละหมาดที่ใช้ทวน","Prayers used for revision")}</h2><p class="m">${rtt("ใส่นาทีทั้งหมดที่ใช้ในละหมาดนั้น ระบบหักเวลาฟาติฮะฮ์ รุกูอ์ สุญูด และนั่ง ร็อกอะฮ์ละ","Total minutes for the prayer. Time per rak'ah for al-Fatiha, rukūʿ, sujūd is subtracted:")} <input type="number" step="0.1" min="0" max="5" data-hz="ovh" value="${HZ.ovh}" class="nin"> ${rtt("นาที","min")}</p>
+ <ul class="hzss">${ss}</ul><p class="row"><button data-act="hzssadd">${rtt("+ เพิ่มละหมาดอื่น","+ Add another prayer")}</button></p>
+ <label class="sw2"><input type="checkbox" data-hz="fajr"${HZ.fajr?" checked":""}> ${rtt("จัดทวนในซุนนะฮ์ก่อนศุบห์ด้วย (ปกติอ่านสั้นตามซุนนะฮ์)","Also revise in the 2 rak'ahs before Fajr")}</label><br>
+ <label class="sw2"><input type="checkbox" data-hz="fill"${HZ.fill?" checked":""}> ${rtt("โหมดกราฟความลืม: ใช้เวลาที่เหลือทวนก้อนที่ใกล้ลืมถัดไปด้วย","Curve mode: use spare time for the next-weakest chunks")}</label></section>
+ <section><h2>${rtt("ความเร็วในการอ่าน","Reading speed")}</h2><p>${rtt("1 หน้ามุศฮัฟใช้เวลา","One mushaf page takes")} <input type="number" step="0.1" min="0.5" max="10" data-hz="mpp" value="${HZ.mpp}" class="nin"> ${rtt("นาที","min")}</p>
+ <div class="tmr"><p class="m">${rtt("วัดจริง: กดเริ่ม แล้วอ่าน 1 หน้าด้วยความเร็วแบบในละหมาด แล้วกดหยุด","Measure: press start, recite one page at prayer pace, press stop.")}</p><button data-act="hztmr" id="tmrb">${hzTimer?rtt("หยุด (อ่านจบ 1 หน้าแล้ว)","Stop"):rtt("เริ่มจับเวลา","Start timer")}</button> <span id="tmrv" class="m"></span></div></section>
+ <section><h2>${rtt("ระดับความมั่นใจ","Confidence levels")}</h2><p class="m">${rtt("เรียงจากบนลงล่าง = สำคัญมากไปน้อย (บนสุดคือจำได้น้อยที่สุด จะถูกจัดให้ทวนก่อนและบ่อยที่สุด) แก้ข้อความ เพิ่ม หรือสลับลำดับได้","Top = weakest = revised first and most often.")}</p>
+ <ol class="hzlv">${lv}</ol><p class="row"><button data-act="hzlvadd">${rtt("+ เพิ่มระดับ","+ Add level")}</button><button data-act="hzreset">${rtt("คืนค่าเริ่มต้น","Reset to defaults")}</button></p></section>`;
+}
+const HZICON=`<svg viewBox="0 0 64 64" class="hzsvg"><path class="h1" d="M12 58V30C12 18 22 10 32 4c10 6 20 14 20 26v28" pathLength="100"/><path class="h2" d="M18 46c5-3 10-3 14 0 4-3 9-3 14 0v8c-5-3-10-3-14 0-4-3-9-3-14 0z" pathLength="100"/><path class="h3" d="M32 46v8" pathLength="100"/><path class="h4" d="M36 18a7 7 0 1 0 0 10a5.5 5.5 0 1 1 0-10z"/></svg>`;
+function progSwitchFx(){
+ if(RMOTION)return;const el=document.createElement("div");el.id="pgsw";
+ el.innerHTML=`<div class="pgswin"><span class="pgsi">${HZICON}</span><b>${rtt("ทวนอัลกุรอานในละหมาด","Revision in prayer")}</b></div>`;
+ document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add("run"));setTimeout(()=>el.classList.add("out"),1250);setTimeout(()=>el.remove(),1750);
+}
+function hzHad(){const h=HADITH.filter(x=>/ละหมาด|ทบทวน|ท่องจำ/.test(x.t));const x=h[new Date().getDate()%h.length];
+ return `<blockquote class="hzq"><p class="ar" lang="ar" dir="rtl">${x.ar}</p><p>“${esc(x.th)}”</p><cite>${rtt("บันทึกโดย","")} ${esc(x.src)}</cite></blockquote>`}
+
 /* ---------- welcome screen: madrasah logo → app emblem → a short hadith ---------- */
 /* Short, well-known authentic hadith. The Thai is a meaning-translation; check with your teacher. */
 const HADITH=[
- {t:"อัลกุรอาน",ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",th:"ผู้ที่ดีที่สุดในหมู่พวกท่าน คือผู้ที่เรียนอัลกุรอานและสอนอัลกุรอาน",src:"อัลบุคอรี 5027"},
- {t:"อัลกุรอาน",ar:"الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ",th:"ผู้ที่อ่านอัลกุรอานได้คล่องจะอยู่ร่วมกับมลาอิกะฮ์ผู้มีเกียรติและดีงาม ส่วนผู้ที่อ่านอย่างติดขัดและรู้สึกยากลำบาก เขาจะได้รับสองผลบุญ",src:"มุสลิม 798"},
- {t:"อัลกุรอาน",ar:"اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ",th:"จงอ่านอัลกุรอานเถิด เพราะในวันกิยามะฮ์ อัลกุรอานจะมาเป็นผู้ช่วยเหลือ (ชะฟาอะฮ์) แก่ผู้ที่อยู่กับมัน",src:"มุสลิม 804"},
- {t:"อัลกุรอาน",ar:"مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا",th:"ผู้ใดอ่านอักษรหนึ่งจากคัมภีร์ของอัลลอฮ์ เขาจะได้หนึ่งความดี และหนึ่งความดีนั้นเท่ากับสิบเท่า",src:"อัตติรมิซี 2910"},
- {t:"การท่องจำ",ar:"يُقَالُ لِصَاحِبِ الْقُرْآنِ: اقْرَأْ وَارْتَقِ وَرَتِّلْ كَمَا كُنْتَ تُرَتِّلُ فِي الدُّنْيَا، فَإِنَّ مَنْزِلَكَ عِنْدَ آخِرِ آيَةٍ تَقْرَؤُهَا",th:"จะมีเสียงกล่าวแก่ผู้ที่อยู่กับอัลกุรอานว่า จงอ่านและไต่ระดับขึ้นไป และอ่านอย่างตัรตีลเหมือนที่เคยอ่านในโลกดุนยา เพราะที่พำนักของท่านอยู่ที่อายะฮ์สุดท้ายที่ท่านอ่าน",src:"อบูดาวูด 1464 · อัตติรมิซี 2914"},
- {t:"การทบทวน",ar:"تَعَاهَدُوا الْقُرْآنَ، فَوَالَّذِي نَفْسِي بِيَدِهِ لَهُوَ أَشَدُّ تَفَصِّيًا مِنَ الْإِبِلِ فِي عُقُلِهَا",th:"จงหมั่นทบทวนอัลกุรอาน ขอสาบานด้วยพระองค์ผู้ทรงครองชีวิตฉัน อัลกุรอานหลุดหายง่ายยิ่งกว่าอูฐที่หลุดจากเชือกผูก",src:"อัลบุคอรี 5033"},
- {t:"การทำความดีสม่ำเสมอ",ar:"أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",th:"การงานที่อัลลอฮ์ทรงรักที่สุด คือการงานที่ทำสม่ำเสมอ แม้จะเพียงเล็กน้อย",src:"อัลบุคอรี 6464 · มุสลิม 783"},
- {t:"ความรู้",ar:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",th:"ผู้ใดเดินบนเส้นทางเพื่อแสวงหาความรู้ อัลลอฮ์จะทรงทำให้เส้นทางสู่สวรรค์ง่ายดายสำหรับเขา",src:"มุสลิม 2699"},
+ {t:"อัลกุรอาน",ar:"خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",th:"ผู้ที่ดีที่สุดในหมู่พวกท่าน คือผู้ที่เรียนอัลกุรอานและสอนมัน",src:"อัลบุคอรี 5027"},
+ {t:"อัลกุรอาน",ar:"الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ",th:"ผู้ที่ชำนาญในอัลกุรอาน จะอยู่ร่วมกับเหล่าอัสสะฟะเราะฮ์ (มลาอิกะฮ์) ผู้มีเกียรติ ผู้ดีงาม และผู้ที่อ่านอัลกุรอานอย่างติดขัด โดยที่มันเป็นเรื่องยากลำบากสำหรับเขา เขาจะได้รับสองผลบุญ",src:"มุสลิม 798"},
+ {t:"อัลกุรอาน",ar:"اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ",th:"พวกท่านจงอ่านอัลกุรอาน เพราะแท้จริงมันจะมาในวันกิยามะฮ์ เป็นผู้ให้ความช่วยเหลือ (ชะฟาอะฮ์) แก่เจ้าของของมัน",src:"มุสลิม 804"},
+ {t:"อัลกุรอาน",ar:"مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا",th:"ผู้ใดอ่านหนึ่งอักษรจากคัมภีร์ของอัลลอฮ์ เขาจะได้รับหนึ่งความดีด้วยอักษรนั้น และหนึ่งความดีนั้นเท่ากับสิบเท่าของมัน",src:"อัตติรมิซี 2910"},
+ {t:"การท่องจำ",ar:"يُقَالُ لِصَاحِبِ الْقُرْآنِ: اقْرَأْ وَارْتَقِ وَرَتِّلْ كَمَا كُنْتَ تُرَتِّلُ فِي الدُّنْيَا، فَإِنَّ مَنْزِلَكَ عِنْدَ آخِرِ آيَةٍ تَقْرَؤُهَا",th:"จะมีการกล่าวแก่เจ้าของอัลกุรอานว่า: จงอ่านและจงไต่ขึ้นไป และจงอ่านอย่างตัรตีล ดังที่ท่านเคยอ่านอย่างตัรตีลในโลกดุนยา เพราะแท้จริงตำแหน่งของท่านอยู่ที่อายะฮ์สุดท้ายที่ท่านอ่าน",src:"อบูดาวูด 1464 · อัตติรมิซี 2914"},
+ {t:"การทบทวน",ar:"تَعَاهَدُوا الْقُرْآنَ، فَوَالَّذِي نَفْسِي بِيَدِهِ لَهُوَ أَشَدُّ تَفَصِّيًا مِنَ الْإِبِلِ فِي عُقُلِهَا",th:"พวกท่านจงหมั่นทบทวนอัลกุรอาน ขอสาบานด้วยพระองค์ผู้ซึ่งชีวิตของฉันอยู่ในพระหัตถ์ของพระองค์ แน่แท้อัลกุรอานหลุดลอยไปง่ายยิ่งกว่าอูฐที่หลุดจากเชือกผูกของมัน",src:"อัลบุคอรี 5033"},
+ {t:"การทบทวน",ar:"إِنَّمَا مَثَلُ صَاحِبِ الْقُرْآنِ كَمَثَلِ صَاحِبِ الْإِبِلِ الْمُعَقَّلَةِ، إِنْ عَاهَدَ عَلَيْهَا أَمْسَكَهَا، وَإِنْ أَطْلَقَهَا ذَهَبَتْ",th:"แท้จริงอุปมาเจ้าของอัลกุรอาน ดั่งเจ้าของอูฐที่ถูกผูกไว้ หากเขาหมั่นดูแลมัน เขาก็จะรั้งมันไว้ได้ และหากเขาปล่อยมัน มันก็จะหนีไป",src:"อัลบุคอรี 5031 · มุสลิม 789"},
+ {t:"การทำความดีสม่ำเสมอ",ar:"أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",th:"การงานที่อัลลอฮ์ทรงรักที่สุด คือการงานที่ทำต่อเนื่องที่สุด แม้จะน้อยก็ตาม",src:"อัลบุคอรี 6464 · มุสลิม 783"},
+ {t:"ความรู้",ar:"مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",th:"ผู้ใดเดินบนเส้นทางหนึ่งเพื่อแสวงหาความรู้ อัลลอฮ์จะทรงทำให้เส้นทางสู่สวรรค์ง่ายดายแก่เขาด้วยสิ่งนั้น",src:"มุสลิม 2699"},
  {t:"ความรู้",ar:"مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",th:"ผู้ใดที่อัลลอฮ์ทรงประสงค์ความดีแก่เขา พระองค์จะทรงให้เขาเข้าใจในศาสนา",src:"อัลบุคอรี 71"},
- {t:"เจตนา",ar:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",th:"แท้จริงการงานทั้งหลายขึ้นอยู่กับเจตนา",src:"อัลบุคอรี 1"},
- {t:"การบริจาค",ar:"مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",th:"การบริจาคทานไม่ได้ทำให้ทรัพย์สินลดน้อยลงเลย",src:"มุสลิม 2588"},
- {t:"การบริจาค",ar:"اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",th:"จงป้องกันตัวเองจากไฟนรก แม้ด้วยการบริจาคอินทผลัมเพียงครึ่งผล",src:"อัลบุคอรี 1417"},
- {t:"การบริจาค",ar:"إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",th:"เมื่อมนุษย์เสียชีวิต การงานของเขาก็สิ้นสุดลง ยกเว้นสามประการ: ทานที่ให้ผลต่อเนื่อง ความรู้ที่ยังเป็นประโยชน์ และลูกที่ดีที่ขอดุอาอ์ให้เขา",src:"มุสลิม 1631"},
- {t:"ความดี",ar:"الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",th:"คำพูดที่ดีเป็นทานอย่างหนึ่ง",src:"อัลบุคอรี 2989 · มุสลิม 1009"},
- {t:"ความดี",ar:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",th:"การยิ้มให้พี่น้องของท่าน เป็นทานสำหรับท่าน",src:"อัตติรมิซี 1956"},
- {t:"ความดี",ar:"لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",th:"อย่าดูแคลนความดีใด ๆ แม้เพียงการพบพี่น้องของท่านด้วยใบหน้าที่ยิ้มแย้ม",src:"มุสลิม 2626"},
- {t:"ความดี",ar:"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ",th:"ผู้ใดชี้นำไปสู่ความดี เขาจะได้ผลบุญเหมือนผู้ที่ลงมือทำ",src:"มุสลิม 1893"},
- {t:"มารยาท",ar:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",th:"ผู้ใดศรัทธาต่ออัลลอฮ์และวันสุดท้าย จงพูดแต่สิ่งที่ดี หรือมิฉะนั้นก็จงนิ่งเงียบ",src:"อัลบุคอรี 6018 · มุสลิม 47"},
- {t:"มารยาท",ar:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",th:"มุสลิมคือผู้ที่มุสลิมคนอื่นปลอดภัยจากลิ้นและมือของเขา",src:"อัลบุคอรี 10"},
- {t:"ภราดรภาพ",ar:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",th:"คนหนึ่งในพวกท่านยังไม่ศรัทธาอย่างสมบูรณ์ จนกว่าเขาจะรักให้พี่น้องได้ในสิ่งที่เขารักให้ตัวเองได้",src:"อัลบุคอรี 13"},
- {t:"ความเมตตา",ar:"ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ",th:"จงเมตตาผู้ที่อยู่บนแผ่นดิน แล้วผู้ที่อยู่บนฟากฟ้าจะเมตตาพวกท่าน",src:"อัตติรมิซี 1924"},
- {t:"ความสะอาด",ar:"الطُّهُورُ شَطْرُ الْإِيمَانِ",th:"ความสะอาดเป็นครึ่งหนึ่งของการศรัทธา",src:"มุสลิม 223"}
+ {t:"เจตนา",ar:"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",th:"แท้จริงการงานทั้งหลายนั้นขึ้นอยู่กับเจตนา",src:"อัลบุคอรี 1"},
+ {t:"การบริจาค",ar:"مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",th:"การทำทานไม่ได้ทำให้ทรัพย์สินใดลดลงเลย",src:"มุสลิม 2588"},
+ {t:"การบริจาค",ar:"اتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ",th:"พวกท่านจงป้องกันตัวจากไฟนรก แม้ด้วยอินทผลัมเพียงครึ่งผล",src:"อัลบุคอรี 1417"},
+ {t:"การบริจาค",ar:"إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",th:"เมื่อมนุษย์ตาย การงานของเขาก็ขาดตอนจากเขา ยกเว้นจากสามประการ: ทานที่ไหลต่อเนื่อง หรือความรู้ที่ถูกใช้ประโยชน์ หรือลูกที่ดีที่ขอดุอาอ์ให้เขา",src:"มุสลิม 1631"},
+ {t:"การบริจาค",ar:"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى",th:"มือที่อยู่ข้างบน (มือผู้ให้) ดีกว่ามือที่อยู่ข้างล่าง (มือผู้รับ)",src:"อัลบุคอรี 1429 · มุสลิม 1033"},
+ {t:"ความดี",ar:"الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ",th:"ถ้อยคำที่ดีเป็นทาน",src:"อัลบุคอรี 2989 · มุสลิม 1009"},
+ {t:"ความดี",ar:"تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",th:"การยิ้มของท่านต่อหน้าพี่น้องของท่าน เป็นทานสำหรับท่าน",src:"อัตติรมิซี 1956"},
+ {t:"ความดี",ar:"لَا تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",th:"ท่านอย่าได้ดูแคลนความดีใด ๆ เลย แม้แต่การที่ท่านพบพี่น้องของท่านด้วยใบหน้าที่เบิกบาน",src:"มุสลิม 2626"},
+ {t:"ความดี",ar:"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ",th:"ผู้ใดชี้นำสู่ความดี เขาจะได้รับผลบุญเหมือนผลบุญของผู้ที่ลงมือทำ",src:"มุสลิม 1893"},
+ {t:"ความดี",ar:"مَنْ سَنَّ فِي الْإِسْلَامِ سُنَّةً حَسَنَةً فَلَهُ أَجْرُهَا وَأَجْرُ مَنْ عَمِلَ بِهَا بَعْدَهُ",th:"ผู้ใดริเริ่มแบบอย่างที่ดีในอิสลาม เขาจะได้รับผลบุญของมัน และผลบุญของผู้ที่ปฏิบัติตามมันหลังจากเขา",src:"มุสลิม 1017"},
+ {t:"ความดี",ar:"إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ",th:"แท้จริงความสัจจริงนำไปสู่ความดี และแท้จริงความดีนำไปสู่สวรรค์",src:"อัลบุคอรี 6094 · มุสลิม 2607"},
+ {t:"มารยาท",ar:"مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",th:"ผู้ใดศรัทธาต่ออัลลอฮ์และวันสุดท้าย ก็จงพูดสิ่งที่ดี หรือไม่ก็จงนิ่งเงียบ",src:"อัลบุคอรี 6018 · มุสลิม 47"},
+ {t:"มารยาท",ar:"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",th:"มุสลิมคือผู้ที่บรรดามุสลิมปลอดภัยจากลิ้นของเขาและมือของเขา",src:"อัลบุคอรี 10"},
+ {t:"มารยาท",ar:"إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا",th:"แท้จริงส่วนหนึ่งจากคนที่ดีที่สุดในหมู่พวกท่าน คือผู้ที่มีมารยาทดีที่สุดในหมู่พวกท่าน",src:"อัลบุคอรี 3559"},
+ {t:"มารยาท",ar:"مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",th:"ส่วนหนึ่งจากความดีงามของการเป็นมุสลิมของคนคนหนึ่ง คือการที่เขาละทิ้งสิ่งที่ไม่เกี่ยวข้องกับเขา",src:"อัตติรมิซี 2317"},
+ {t:"มารยาท",ar:"لَا تَغْضَبْ",th:"ท่านอย่าโกรธ",src:"อัลบุคอรี 6116"},
+ {t:"มารยาท",ar:"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ",th:"ท่านจงยำเกรงอัลลอฮ์ไม่ว่าท่านจะอยู่ที่ใด จงตามความชั่วด้วยความดี แล้วความดีจะลบล้างมัน และจงปฏิบัติต่อผู้คนด้วยมารยาทที่ดี",src:"อัตติรมิซี 1987"},
+ {t:"ภราดรภาพ",ar:"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",th:"คนหนึ่งคนใดในพวกท่านยังไม่ศรัทธา จนกว่าเขาจะรักให้แก่พี่น้องของเขา ในสิ่งที่เขารักให้แก่ตัวเขาเอง",src:"อัลบุคอรี 13"},
+ {t:"ภราดรภาพ",ar:"وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ",th:"และอัลลอฮ์ทรงช่วยเหลือบ่าว ตราบใดที่บ่าวช่วยเหลือพี่น้องของเขา",src:"มุสลิม 2699"},
+ {t:"ภราดรภาพ",ar:"الدِّينُ النَّصِيحَةُ",th:"ศาสนาคือการหวังดี (อันนะศีหะฮ์)",src:"มุสลิม 55"},
+ {t:"ความเมตตา",ar:"ارْحَمُوا مَنْ فِي الْأَرْضِ يَرْحَمْكُمْ مَنْ فِي السَّمَاءِ",th:"พวกท่านจงเมตตาผู้ที่อยู่บนแผ่นดิน แล้วผู้ที่อยู่บนฟากฟ้าจะเมตตาพวกท่าน",src:"อัตติรมิซี 1924"},
+ {t:"ความเมตตา",ar:"يَسِّرُوا وَلَا تُعَسِّرُوا، وَبَشِّرُوا وَلَا تُنَفِّرُوا",th:"พวกท่านจงทำให้ง่าย และอย่าทำให้ยาก จงแจ้งข่าวดี และอย่าทำให้ผู้คนหนีห่าง",src:"อัลบุคอรี 69"},
+ {t:"ความสะอาด",ar:"الطُّهُورُ شَطْرُ الْإِيمَانِ",th:"ความสะอาดบริสุทธิ์เป็นครึ่งหนึ่งของการศรัทธา",src:"มุสลิม 223"},
+ {t:"หัวใจ",ar:"إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",th:"แท้จริงอัลลอฮ์ไม่ทรงมองไปยังรูปร่างของพวกท่านและทรัพย์สินของพวกท่าน แต่พระองค์ทรงมองไปยังหัวใจของพวกท่านและการงานของพวกท่าน",src:"มุสลิม 2564"},
+ {t:"ละหมาด",ar:"مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ",th:"ผู้ใดละหมาดสองเวลาที่อากาศเย็น (ศุบห์และอัศรี) เขาจะได้เข้าสวรรค์",src:"อัลบุคอรี 574 · มุสลิม 635"},
+ {t:"ละหมาดซุนนะฮ์",ar:"مَنْ صَلَّى اثْنَتَيْ عَشْرَةَ رَكْعَةً فِي يَوْمٍ وَلَيْلَةٍ بُنِيَ لَهُ بِهِنَّ بَيْتٌ فِي الْجَنَّةِ",th:"ผู้ใดละหมาดสิบสองร็อกอะฮ์ในหนึ่งวันหนึ่งคืน จะมีบ้านหลังหนึ่งถูกสร้างให้แก่เขาในสวรรค์ด้วยร็อกอะฮ์เหล่านั้น",src:"มุสลิม 728"},
+ {t:"ละหมาดซุนนะฮ์",ar:"رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا",th:"สองร็อกอะฮ์ (ซุนนะฮ์) ก่อนศุบห์ ดีกว่าโลกดุนยาและสิ่งที่อยู่ในนั้น",src:"มุสลิม 725"},
+ {t:"ละหมาดฎุฮา",ar:"يُصْبِحُ عَلَى كُلِّ سُلَامَى مِنْ أَحَدِكُمْ صَدَقَةٌ … وَيُجْزِئُ مِنْ ذَلِكَ رَكْعَتَانِ يَرْكَعُهُمَا مِنَ الضُّحَى",th:"ในทุกเช้า ทุกข้อต่อของคนหนึ่งในพวกท่านมีทานที่ต้องจ่าย … และสองร็อกอะฮ์ที่เขาละหมาดในเวลาฎุฮาก็เพียงพอแทนสิ่งนั้นแล้ว",src:"มุสลิม 720"},
+ {t:"ละหมาดกลางคืน",ar:"أَفْضَلُ الصَّلَاةِ بَعْدَ الْفَرِيضَةِ صَلَاةُ اللَّيْلِ",th:"ละหมาดที่ประเสริฐที่สุดหลังจากละหมาดฟัรฎู คือละหมาดในยามค่ำคืน",src:"มุสลิม 1163"},
+ {t:"ละหมาดกลางคืน",ar:"مَنْ قَامَ بِعَشْرِ آيَاتٍ لَمْ يُكْتَبْ مِنَ الْغَافِلِينَ، وَمَنْ قَامَ بِمِائَةِ آيَةٍ كُتِبَ مِنَ الْقَانِتِينَ، وَمَنْ قَامَ بِأَلْفِ آيَةٍ كُتِبَ مِنَ الْمُقَنْطِرِينَ",th:"ผู้ใดยืนละหมาดด้วยสิบอายะฮ์ เขาจะไม่ถูกบันทึกเป็นผู้หลงลืม ผู้ใดยืนละหมาดด้วยร้อยอายะฮ์ เขาจะถูกบันทึกเป็นผู้ภักดี และผู้ใดยืนละหมาดด้วยพันอายะฮ์ เขาจะถูกบันทึกเป็นผู้ได้รับผลบุญมหาศาล",src:"อบูดาวูด 1398"},
+ {t:"ละหมาดกลางคืน",ar:"يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الْآخِرُ، يَقُولُ: مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ، مَنْ يَسْأَلُنِي فَأُعْطِيَهُ، مَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ",th:"พระผู้อภิบาลของเรา ผู้ทรงจำเริญและสูงส่ง ทรงลงมายังฟากฟ้าชั้นดุนยาทุกคืน เมื่อเหลือหนึ่งในสามส่วนสุดท้ายของคืน พระองค์ตรัสว่า: ใครวิงวอนต่อข้า ข้าจะตอบรับเขา ใครขอต่อข้า ข้าจะให้เขา ใครขออภัยโทษต่อข้า ข้าจะอภัยให้เขา",src:"อัลบุคอรี 1145 · มุสลิม 758"},
+ {t:"อัลกุรอาน",ar:"لَا حَسَدَ إِلَّا فِي اثْنَتَيْنِ: رَجُلٌ آتَاهُ اللَّهُ الْقُرْآنَ فَهُوَ يَقُومُ بِهِ آنَاءَ اللَّيْلِ وَآنَاءَ النَّهَارِ، وَرَجُلٌ آتَاهُ اللَّهُ مَالًا فَهُوَ يُنْفِقُهُ آنَاءَ اللَّيْلِ وَآنَاءَ النَّهَارِ",th:"ไม่มีการอิจฉา (ที่ควรมี) เว้นแต่ในสองกรณี: ชายที่อัลลอฮ์ทรงประทานอัลกุรอานแก่เขา แล้วเขายืนหยัดอ่านมันในยามกลางคืนและยามกลางวัน และชายที่อัลลอฮ์ทรงประทานทรัพย์สินแก่เขา แล้วเขาใช้จ่ายมันในยามกลางคืนและยามกลางวัน",src:"มุสลิม 815"},
+ {t:"อัลกุรอาน",ar:"إِنَّ اللَّهَ يَرْفَعُ بِهَذَا الْكِتَابِ أَقْوَامًا وَيَضَعُ بِهِ آخَرِينَ",th:"แท้จริงอัลลอฮ์ทรงยกระดับกลุ่มชนจำนวนหนึ่งด้วยคัมภีร์นี้ และทรงลดระดับกลุ่มอื่น ๆ ด้วยมัน",src:"มุสลิม 817"},
+ {t:"อัลกุรอาน",ar:"مَا اجْتَمَعَ قَوْمٌ فِي بَيْتٍ مِنْ بُيُوتِ اللَّهِ يَتْلُونَ كِتَابَ اللَّهِ وَيَتَدَارَسُونَهُ بَيْنَهُمْ إِلَّا نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ، وَغَشِيَتْهُمُ الرَّحْمَةُ، وَحَفَّتْهُمُ الْمَلَائِكَةُ، وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ",th:"ไม่มีกลุ่มชนใดรวมตัวกันในบ้านหลังหนึ่งจากบรรดาบ้านของอัลลอฮ์ อ่านคัมภีร์ของอัลลอฮ์และศึกษามันร่วมกัน เว้นแต่ความสงบจะลงมาเหนือพวกเขา ความเมตตาจะปกคลุมพวกเขา มลาอิกะฮ์จะห้อมล้อมพวกเขา และอัลลอฮ์จะทรงกล่าวถึงพวกเขาในหมู่ผู้ที่อยู่ ณ พระองค์",src:"มุสลิม 2699"},
+ {t:"อัลกุรอาน",ar:"مَثَلُ الْمُؤْمِنِ الَّذِي يَقْرَأُ الْقُرْآنَ كَمَثَلِ الْأُتْرُجَّةِ، رِيحُهَا طَيِّبٌ وَطَعْمُهَا طَيِّبٌ",th:"อุปมาผู้ศรัทธาที่อ่านอัลกุรอาน ดั่งผลอุตรุจญะฮ์ (ผลไม้ตระกูลส้ม) กลิ่นของมันหอม และรสของมันดี",src:"อัลบุคอรี 5020 · มุสลิม 797"},
+ {t:"การอ่านอัลกุรอาน",ar:"زَيِّنُوا الْقُرْآنَ بِأَصْوَاتِكُمْ",th:"พวกท่านจงประดับอัลกุรอานด้วยเสียงของพวกท่าน",src:"อบูดาวูด 1468 · อันนะสาอี 1015"},
+ {t:"การอ่านอัลกุรอาน",ar:"لَيْسَ مِنَّا مَنْ لَمْ يَتَغَنَّ بِالْقُرْآنِ",th:"ไม่ใช่พวกเรา ผู้ที่ไม่อ่านอัลกุรอานด้วยเสียงที่ไพเราะ",src:"อัลบุคอรี 7527"},
+ {t:"การเผยแผ่",ar:"بَلِّغُوا عَنِّي وَلَوْ آيَةً",th:"พวกท่านจงเผยแผ่ (คำสอน) จากฉัน แม้เพียงหนึ่งอายะฮ์",src:"อัลบุคอรี 3461"},
+ {t:"ซิกรุลลอฮ์",ar:"كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",th:"สองถ้อยคำที่เบาบนลิ้น หนักบนตาชั่ง และเป็นที่รักยิ่งต่อพระผู้ทรงกรุณา: ซุบฮานัลลอฮิ วะบิฮัมดิฮี ซุบฮานัลลอฮิลอะซีม",src:"อัลบุคอรี 6406 · มุสลิม 2694"},
+ {t:"ดุอาอ์",ar:"الدُّعَاءُ هُوَ الْعِبَادَةُ",th:"การขอดุอาอ์ คือการอิบาดะฮ์",src:"อบูดาวูด 1479 · อัตติรมิซี 2969"},
+ {t:"ความมุ่งมั่น",ar:"احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللَّهِ، وَلَا تَعْجَزْ",th:"ท่านจงมุ่งมั่นในสิ่งที่เป็นประโยชน์แก่ท่าน จงขอความช่วยเหลือจากอัลลอฮ์ และอย่าท้อแท้",src:"มุสลิม 2664"},
+ {t:"ความมุ่งมั่น",ar:"بَادِرُوا بِالْأَعْمَالِ فِتَنًا كَقِطَعِ اللَّيْلِ الْمُظْلِمِ",th:"พวกท่านจงรีบเร่งทำความดี ก่อนที่บททดสอบ (ฟิตนะฮ์) จะมาเหมือนช่วงหนึ่งของคืนที่มืดมิด",src:"มุสลิม 118"}
 ];
 let hdI=-1;
 function hdPick(){let i;do{i=Math.floor(Math.random()*HADITH.length)}while(i===hdI&&HADITH.length>1);hdI=i;return HADITH[i]}
-function hdHtml(h){return `<span class="hdmoon orn" style="--m:url(img/o-moon.png)" aria-hidden="true"></span><span class="hdtag">${esc(h.t)}</span><p class="hdar" lang="ar" dir="rtl">${h.ar}</p><p class="hdth">“${esc(h.th)}”</p><p class="hdsrc">รายงานโดย ${esc(h.src)}</p>`}
+function hdHtml(h){return `<span class="hdmoon orn" style="--m:url(img/o-moon.png)" aria-hidden="true"></span><span class="hdtag">${esc(h.t)}</span><p class="hdar" lang="ar" dir="rtl">${h.ar}</p><p class="hdth">“${esc(h.th)}”</p><p class="hdsrc">บันทึกโดย ${esc(h.src)}</p>`}
 const EMBLEM=`<svg class="emb" viewBox="0 0 200 200" aria-hidden="true">
  <defs><radialGradient id="eg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#6e308a"/><stop offset="1" stop-color="#2a0e3a"/></radialGradient></defs>
  <rect class="e0" x="6" y="6" width="188" height="188" rx="44" fill="url(#eg)"/>
@@ -4152,7 +4627,7 @@ function showSplash(force){
  <div class="sppre" hidden><div class="spbar"><i></i></div><p class="sptx"></p></div>
  <div class="sprow"><button class="spmore" data-act="sphd">↻ ฮะดีษอื่น</button><button class="spgo" data-act="spgo">เข้าเรียน →</button></div>
  <p class="spnow" hidden><button data-act="spnow">เข้าใช้ก่อน (ให้โหลดต่อเบื้องหลัง)</button></p>
- <p class="spnote">คำแปลเป็นความหมายโดยสรุป</p></div>`;
+ </div>`;
  document.body.appendChild(el);document.documentElement.classList.add("spon");
  requestAnimationFrame(()=>el.classList.add("run"));embCenter(el);
 }
@@ -4197,24 +4672,24 @@ window.addEventListener("appinstalled",()=>{instEvt=null;if(parse()[0]==="instal
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 function installPage(){
  const step=(n,t)=>`<li><span class="stn">${n}</span><div>${t}</div></li>`;
- const ios=`<section class="ins${IS_IOS?" me":""}"><h2>🍎 iPhone / iPad</h2><ol class="steps">
+ const ios=`<section class="ins${IS_IOS?" me":""}"><h2>iPhone / iPad</h2><ol class="steps">
   ${step(1,"เปิดลิงก์เว็บนี้ด้วย <b>Safari</b>")}
   ${step(2,"<b>iOS 26 ขึ้นไป:</b> กดปุ่ม <b>เมนู</b> (<b>⋯</b> หรือ <b>☰</b>) ที่อยู่ข้างช่องที่อยู่เว็บ แล้วกด <b>แชร์</b><br><span class='m'>iOS รุ่นเก่า: กดปุ่ม <b>แชร์</b> <span class='ico'>⬆︎</span> ที่แถบด้านล่างได้เลย (iPad อยู่มุมขวาบน)</span>")}
   ${step(3,"เลื่อนรายการลง แล้วกด <b>เพิ่มไปยังหน้าจอโฮม</b> (Add to Home Screen) · ถ้ายังไม่เห็น ให้กด <b>ดูเพิ่มเติม</b> ก่อน")}
   ${step(4,"ดูให้สวิตช์ <b>เปิดเป็นเว็บแอป</b> (Open as Web App) เปิดอยู่ ชื่อจะขึ้นว่า <b>ตัจญ์วีด</b> → กด <b>เพิ่ม</b>")}
  </ol><p class="m">เปิดจากไอคอนเสมอ: เว็บจะเต็มจอเหมือนแอป และความคืบหน้าจะไม่ถูกลบ</p></section>`;
- const and=`<section class="ins${IS_AND?" me":""}"><h2>🤖 Android</h2>
-  ${instEvt?`<p><button class="bigin" data-act="install">📲 ติดตั้งแอปตอนนี้</button></p><p class="m">หรือทำเองตามขั้นตอนด้านล่าง</p>`:""}
+ const and=`<section class="ins${IS_AND?" me":""}"><h2>Android</h2>
+  ${instEvt?`<p><button class="bigin" data-act="install">ติดตั้งแอปตอนนี้</button></p><p class="m">หรือทำเองตามขั้นตอนด้านล่าง</p>`:""}
   <ol class="steps">${step(1,"เปิดลิงก์เว็บนี้ด้วย <b>Chrome</b> (บางเครื่องจะมีแถบ <b>ติดตั้ง</b> เด้งขึ้นด้านล่างเอง กดได้เลย)")}
   ${step(2,"กดเมนู <b>⋮</b> (จุดสามจุด) มุมขวาบน")}
   ${step(3,"กด <b>เพิ่มลงในหน้าจอหลัก</b> (Add to home screen) · Chrome บางรุ่นใช้คำว่า <b>ติดตั้งแอป</b>")}
   ${step(4,"ถ้ามีให้เลือก ให้เลือก <b>ติดตั้ง</b> (Install) ไม่ใช่ “สร้างทางลัด” แล้วกด <b>ติดตั้ง</b> อีกครั้ง ไอคอนจะอยู่บนหน้าจอหลักและในลิ้นชักแอป")}</ol>
   <p class="m">Samsung Internet: กด <b>≡</b> มุมขวาล่าง → <b>เพิ่มหน้าลงใน</b> → <b>หน้าจอหลัก</b></p></section>`;
- const pc=`<section class="ins${!IS_IOS&&!IS_AND?" me":""}"><h2>💻 คอมพิวเตอร์ (Chrome / Edge)</h2>
-  ${instEvt&&!IS_AND?`<p><button class="bigin" data-act="install">📲 ติดตั้งแอปตอนนี้</button></p>`:""}
+ const pc=`<section class="ins${!IS_IOS&&!IS_AND?" me":""}"><h2>คอมพิวเตอร์ (Chrome / Edge)</h2>
+  ${instEvt&&!IS_AND?`<p><button class="bigin" data-act="install">ติดตั้งแอปตอนนี้</button></p>`:""}
   <ol class="steps">${step(1,"กดไอคอน <b>ติดตั้ง</b> ⊕ ที่ท้ายช่องที่อยู่เว็บ หรือเมนู <b>⋮</b> → <b>บันทึกและแชร์</b> / <b>แอป</b> → <b>ติดตั้ง</b>")}${step(2,"แอปจะเปิดเป็นหน้าต่างของตัวเอง และมีไอคอนใน Start / Dock")}</ol></section>`;
  const order=IS_IOS?[ios,and,pc]:IS_AND?[and,ios,pc]:[pc,ios,and];
- return `<h1>📲 ${rtt("ติดตั้งเป็นแอปบนหน้าจอ","Install as an app")}</h1>
+ return `<h1>${rtt("ติดตั้งเป็นแอปบนหน้าจอ","Install as an app")}</h1>
  <div class="insh"><img src="icons/icon-192.png" alt="" width="96" height="96"><div><b>ตัจญ์วีด</b><p class="m">${IS_APP?"✓ ตอนนี้คุณเปิดจากไอคอนแอปอยู่แล้ว":"ติดตั้งครั้งเดียว ไม่ต้องโหลดจาก App Store / Play Store ฟรี และอัปเดตเองทุกครั้งที่เว็บอัปเดต"}</p></div></div>
  ${location.protocol==="file:"?`<p class="miss">ต้องเปิดผ่านลิงก์ GitHub Pages (https://…) ก่อน จึงจะติดตั้งได้ เปิดจากไฟล์ในเครื่องติดตั้งไม่ได้</p>`:""}
  ${order.join("")}`;
@@ -4227,38 +4702,42 @@ function render(scroll){
  document.documentElement.lang=lang;
  document.documentElement.dataset.theme=theme;
  document.title=x.title+" · Makharij";
- document.getElementById("t-title").textContent=x.title;
+ document.getElementById("t-title").textContent=r==="hz"?rtt("ทวนอัลกุรอานในละหมาด","Quran revision in prayer"):x.title;
  document.getElementById("b-th").setAttribute("aria-pressed",lang==="th");
  document.getElementById("b-en").setAttribute("aria-pressed",lang==="en");
  document.getElementById("b-theme").textContent=theme==="dark"?x.light:x.dark;
  document.getElementById("b-print").textContent=x.print;
- const cur=r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":r;
- document.getElementById("nav").innerHTML=[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["audio","#/audio",rtt("🎧 บทเรียนเสียง","🎧 Audio lessons")],["how","#/how",x.nav.how],["mistakes","#/mistakes",x.nav.mist],["compare","#/compare",x.nav.cmp],["jabir","#/jabir",rtt("🗣 ฝึกกับเชคญาบิร","🗣 Sheikh Jabir")],["quiz","#/quiz",x.nav.quiz],["progress","#/progress",rtt("📈 ความก้าวหน้า","📈 My progress")+dueBadge()],["sources","#/sources",x.nav.srcs]].map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
+ const prog=r==="hz"?"h":"t";
+ document.querySelectorAll("#appsw a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===prog));
+ if(lastProg&&prog!==lastProg&&prog==="h")progSwitchFx();lastProg=prog;
+ const cur=r==="hz"?(h[1]==="c"?"hzc":h[1]==="s"?"hzs":"hz"):r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":/^(audio|how|mistakes|jabir|media)$/.test(r)?"media":r;
+ document.getElementById("nav").innerHTML=(r==="hz"?[["hz","#/hz",rtt("ตารางวันนี้","Today")],["hzc","#/hz/c",rtt("ก้อนท่องจำ","Chunks")],["hzs","#/hz/s",rtt("ตั้งค่าการทวน","Settings")]]:[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["media","#/media",rtt("คลังสื่อ","Media")],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["progress","#/progress",rtt("ความก้าวหน้า","My progress")+dueBadge()],["rank","#/rank",rtt("อันดับ","Leaderboard")],["sources","#/sources",x.nav.srcs]]).map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
  let html;
  if(r==="l"&&BY[h[1]])html=letterPage(BY[h[1]]);
  else if(r==="compare")html=comparePage(h[1],h[2]);
  else if(r==="quiz")html=quizPage();
  else if(r==="sifat")html=sifatPage(h[1]);
- else if(r==="audio")html=audioPage(h[1]);
+ else if(r==="audio"||(r==="media"&&h[1]!=="l"))html=mediaTabs("audio")+audioPage(r==="audio"?h[1]:"");
+ else if(r==="media"&&BY[h[2]])html=letterMedia(BY[h[2]]);
+ else if(r==="rank")html=rankPage();
+ else if(r==="hz")html=h[1]==="c"?hzChunks():h[1]==="s"?hzSet():hzToday();
  else if(r==="sources")html=sourcesPage();
  else if(r==="rules")html=rulesPage(h[1]);
- else if(r==="how")html=howPage();
- else if(r==="mistakes")html=mistakesPage();
+ else if(r==="how")html=mediaTabs("how")+howPage();
+ else if(r==="mistakes")html=mediaTabs("mistakes")+mistakesPage();
  else if(r==="tq")html=tqPage(h[1],h[2],h[3]);
  else if(r==="settings")html=settingsPage();
- else if(r==="jabir")html=jabirPage();
+ else if(r==="jabir")html=mediaTabs("jabir")+jabirPage();
  else if(r==="install")html=installPage();
  else if(r==="progress")html=progressPage();
  else html=homePage();
  document.getElementById("app").innerHTML=html;
+ if(r==="hz"&&hzEdit)hzFormSync();
+ if(r==="rank"&&lastR!=="rank"&&!document.getElementById("splash"))showNiy();lastR=r;
  plRefresh();
  if(r==="settings"&&CAN_CACHE)audioStore().then(x=>{const e=document.getElementById("astore");if(e&&x)e.innerHTML=`🎧 เสียงอาจารย์ที่เก็บไว้ในเครื่อง: <b>${x.n}</b> คลิป · ${mb(x.sz)} MB ${x.n?'<button data-act="aclear">ล้างไฟล์เสียงที่เก็บไว้</button>':""}`});
  if(scroll)window.scrollTo(0,0);
- if(pendingMp){pendingMp=false;if(r==="sifat"){const m=document.querySelector(".sfd .mp");if(m){m.scrollIntoView({block:"center"});m.classList.add("mpflash");setTimeout(()=>m.classList.remove("mpflash"),1800)}}}
 }
-/* from a letter's sifat panel: land on the teacher's audio player of that sifa */
-let pendingMp=false;
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-sfmp]"))pendingMp=true},true);
 
 function rer(){const y=scrollY;render(false);scrollTo(0,y)}
 /* thumbnails: retry on a slow connection instead of disappearing */
@@ -4301,6 +4780,34 @@ document.addEventListener("click",e=>{
  else if(a==="dl"){dlStart(b.dataset.id,true)}
  else if(a==="dlall"){dlAll(b.dataset.ids.split(","));b.disabled=true;b.textContent=rtt("✓ เข้าคิวโหลดแล้ว","✓ Queued")}
  else if(a==="sphd"){const c=document.querySelector("#splash .hdc");if(c){c.classList.add("sw");setTimeout(()=>{c.innerHTML=hdHtml(hdPick());c.classList.remove("sw")},300)}}
+ else if(a==="niy")showNiy();
+ else if(a==="hztick")hzTick(+b.dataset.s,+b.dataset.k);
+ else if(a==="hzrate")hzRated(b.dataset.id,b.dataset.v);
+ else if(a==="hzmode"){HZ.mode=b.dataset.v;saveHZ();hzBuild();rer()}
+ else if(a==="hzbuild"){hzBuild();rer()}
+ else if(a==="hznew"){hzEdit={s1:2,a1:1,s2:2,a2:5,lv:HZ.lv[Math.min(2,HZ.lv.length-1)][0],name:""};rer()}
+ else if(a==="hzedit"){const c=hzC(b.dataset.id);if(c){hzEdit={id:c.id,s1:sOf(c.a),a1:aOf(c.a),s2:sOf(c.b),a2:aOf(c.b),lv:c.lv,name:c.name||""};rer();scrollTo(0,0)}}
+ else if(a==="hzlv"){hzEdit.lv=b.dataset.v;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+ else if(a==="hzcancel"){hzEdit=null;rer()}
+ else if(a==="hzsave"){const g=id=>+document.getElementById(id).value,A=gOf(g("hs1"),g("ha1")),B=gOf(g("hs2"),g("ha2")),nm=document.getElementById("hnm").value.trim().slice(0,40);
+  if(B<A){hzFormSync();return}
+  if(hzEdit.id){const c=hzC(hzEdit.id);if(c.a!==A||c.b!==B){c.a=A;c.b=B;c.pos=A}c.lv=hzEdit.lv;c.name=nm}
+  else{const n=HZ.seq++;HZ.chunks.push({id:"c"+n+"-"+Date.now().toString(36),n,a:A,b:B,pos:A,lv:hzEdit.lv,last:Date.now(),reps:0,name:nm,hist:[[Date.now(),hzEdit.lv]]})}
+  hzEdit=null;saveHZ();hzBuild();rer()}
+ else if(a==="hzdel"){const c=hzC(b.dataset.id);if(c&&confirm(rtt("ลบก้อนนี้?","Delete this chunk?"))){HZ.chunks=HZ.chunks.filter(x=>x!==c);saveHZ();hzBuild();rer()}}
+ else if(a==="hzssadd"){const n=prompt(rtt("ชื่อละหมาด เช่น ตะฮัจญุด, ตะรอวีห์","Prayer name"),"");if(n&&n.trim()){HZ.ss.push({id:"u"+Date.now().toString(36),n:n.trim().slice(0,40),rak:2,min:5,on:1,cu:1});saveHZ();hzBuild();rer()}}
+ else if(a==="hzssdel"){HZ.ss.splice(+b.dataset.i,1);saveHZ();hzBuild();rer()}
+ else if(a==="hzlvup"||a==="hzlvdn"){const i=+b.dataset.i,j=a==="hzlvup"?i-1:i+1;[HZ.lv[i],HZ.lv[j]]=[HZ.lv[j],HZ.lv[i]];saveHZ();hzBuild();rer()}
+ else if(a==="hzlvdel"){const i=+b.dataset.i,id=HZ.lv[i][0];HZ.lv.splice(i,1);const fb=HZ.lv[Math.min(i,HZ.lv.length-1)][0];HZ.chunks.forEach(c=>{if(c.lv===id)c.lv=fb});saveHZ();hzBuild();rer()}
+ else if(a==="hzlvadd"){HZ.lv.push(["x"+Date.now().toString(36),rtt("ระดับใหม่","New level")]);saveHZ();rer()}
+ else if(a==="hzreset"){if(confirm(rtt("คืนค่าละหมาดและระดับความมั่นใจเป็นค่าเริ่มต้น? (ก้อนท่องจำไม่หาย)","Reset prayers and levels?"))){const d=JSON.parse(JSON.stringify(HZDEF));HZ.lv=d.lv;HZ.ss=d.ss;HZ.mpp=d.mpp;HZ.ovh=d.ovh;HZ.chunks.forEach(c=>{if(lvIdx(c.lv)<0||!HZ.lv.some(l=>l[0]===c.lv))c.lv=HZ.lv[2][0]});saveHZ();hzBuild();rer()}}
+ else if(a==="hztmr"){if(!hzTimer){hzTimer=Date.now();b.textContent=rtt("หยุด (อ่านจบ 1 หน้าแล้ว)","Stop");const t=()=>{const v=document.getElementById("tmrv");if(!hzTimer||!v)return;v.textContent=mmss((Date.now()-hzTimer)/1000);setTimeout(t,500)};t()}
+  else{const m=(Date.now()-hzTimer)/60000;hzTimer=0;if(m>.2){HZ.mpp=Math.round(Math.min(10,Math.max(.5,m))*10)/10;saveHZ();hzBuild()}rer()}}
+ else if(a==="niyok")closeNiy();
+ else if(a==="lbname"){const v=(document.getElementById("lbn").value||"").trim().replace(/\s+/g," ").slice(0,30);if(v){ME.name=v;saveME();LBD=null;rer()}}
+ else if(a==="lbedit"){const v=prompt(rtt("ชื่อที่จะแสดงในอันดับ","Display name"),ME.name);if(v&&v.trim()){ME.name=v.trim().slice(0,30);saveME();LBD=null;rer()}}
+ else if(a==="lbfix"){SET.pass=LB_PASS;saveSET();syncProgress();LBD=null;rer()}
+ else if(a==="lbreload"){lbT=0;lbLoad();rer()}
  else if(a==="spgo"){closeSplash();setTimeout(()=>showReminder(false),700)}
  else if(a==="spset"){SET.splash=SET.splash===false;saveSET();rer()}
  else if(a==="spshow"){showSplash(true);if(!bulkStat().done&&CAN_CACHE&&CLIPS.length){spGate();bulkStart()}}
@@ -4343,6 +4850,13 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("cps")){const id=e.target.dataset.id,v=+e.target.value;if(id===plId){try{PL.currentTime=v}catch(x){}ui()}return}if(e.target.id==="spass"){document.getElementById("spv").textContent=e.target.value+"%";return}if(e.target.id==="auq"){auQ=e.target.value;document.getElementById("aulist").innerHTML=auList(parse()[1]);return}if(e.target.id==="tempo"){tempo=+e.target.value;document.getElementById("tempo-v").textContent=(tempo/1000).toFixed(2);return}if(e.target.id==="q"){q=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}});
 document.addEventListener("change",e=>{
+ const hk=e.target.dataset&&e.target.dataset.hz;
+ if(hk){const i=+e.target.dataset.i,v=e.target.type==="checkbox"?e.target.checked:e.target.value;
+  if(hk==="on")HZ.ss[i].on=v?1:0;else if(hk==="rak")HZ.ss[i].rak=Math.max(1,+v||1);else if(hk==="min")HZ.ss[i].min=Math.max(1,+v||1);
+  else if(hk==="ovh")HZ.ovh=Math.max(0,+v||0);else if(hk==="mpp")HZ.mpp=Math.max(.5,+v||2);else if(hk==="fajr")HZ.fajr=v;else if(hk==="fill")HZ.fill=v;
+  else if(hk==="lvn"){HZ.lv[i][1]=String(v).trim().slice(0,50)||HZ.lv[i][1];saveHZ();return}
+  saveHZ();hzBuild();rer();return}
+ if(/^h[sa][12]$/.test(e.target.id)){hzFormSync();return}
  if(e.target.classList&&e.target.classList.contains("cps")){const id=e.target.dataset.id;if(id!==plId)plStart(id,+e.target.value);return}
  if(e.target.id==="impf"&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>{try{bkRestore(JSON.parse(fr.result))}catch(x){bkMsg(rtt("ไฟล์ไม่ถูกต้อง","That file is not a valid backup"),0)}};fr.readAsText(e.target.files[0]);return}
  if(e.target.id==="pcol"){SET.custom=e.target.value;saveSET();applyPalette();rer();return}
