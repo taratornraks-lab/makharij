@@ -1078,13 +1078,68 @@ header.bar .brand{padding-right:3rem}
 @media (max-width:600px){.vstat{grid-template-columns:1fr}.vnum{grid-template-columns:repeat(3,1fr)}.vgb{grid-template-columns:1fr}.vgc{text-align:left}
  .vopt{grid-template-columns:1fr}.vopt.ar4{grid-template-columns:1fr 1fr}.vlist li a{grid-template-columns:2.2rem minmax(5rem,7rem) 1fr .7rem}}
 @media (max-width:430px){.appsw a{padding:.2rem .5rem;font-size:.78rem}}
+/* ===== Halaqah (#/hq) and Big Test (#/v/b) ===== */
+.appsw{max-width:100%;overflow-x:auto;scrollbar-width:none}.appsw::-webkit-scrollbar{display:none}
+.hqsvg .p4{fill:#deb862;stroke:none}
+#pgsw .hqsvg .p4{opacity:0}
+.hqmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.hqmode{display:grid;gap:.25rem;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:.7rem .85rem;color:var(--ink);font:inherit}
+.hqmode b{font-size:1.02rem}.hqmode span{font-size:.84rem;color:var(--muted);line-height:1.45}
+.hqmode[aria-pressed=true],.vgb[aria-pressed=true]{color:var(--ink);}
+.hqmode[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%,var(--panel))}
+.hqsrc{font-size:.86rem;line-height:1.6;border-left:3px solid var(--gold);padding:.35rem .7rem;background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:6px}
+.hqr{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.hqr select,.vset select{font:inherit;padding:.4rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.hqr label{display:flex;gap:.35rem;align-items:center}
+.hqsc{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.hqsh h2{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.hqdot{width:.7rem;height:.7rem;border-radius:50%;background:var(--muted)}.hqdot.on{background:var(--ok);animation:hqpulse 1.2s ease-in-out infinite}
+@keyframes hqpulse{50%{transform:scale(1.5);opacity:.5}}
+.hqay{line-height:2.3}.hqay .hqcur{background:color-mix(in srgb,var(--gold) 30%,transparent);border-radius:6px}
+.hqbig{font-size:1.35rem;font-weight:700;margin:.2rem 0}
+.hqhint{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.6rem;color:var(--muted)}
+.hqstk summary{cursor:pointer;color:var(--bad);font-weight:600}
+.hqpick{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}.hqpick button{min-width:2.6rem}
+.hqgr{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.hqgr button{display:grid;gap:.1rem;padding:.6rem .5rem;border-radius:12px;font:inherit;font-weight:600}
+.hqgr button span{font-size:.8rem;font-weight:500;color:var(--muted)}
+.hqgr .g0{border-color:var(--ok)}.hqgr .g1{border-color:var(--pend)}.hqgr .g2{border-color:var(--bad)}
+.hqmiss{border-color:color-mix(in srgb,var(--bad) 60%,var(--line))}
+.hqm{align-items:center}
+.hqbox{text-align:center}.hqbox h2{margin:.3rem 0}
+.hqbtn{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.8rem}
+.hqring{position:relative;width:4.6rem;height:4.6rem;margin:0 auto}
+.hqring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hqring circle{fill:none;stroke:var(--line);stroke-width:3.5}
+.hqring .hqarc{stroke:var(--gold);stroke-dasharray:100;stroke-dashoffset:0;stroke-linecap:round;animation:hqarc linear forwards}
+@keyframes hqarc{to{stroke-dashoffset:100}}
+.hqring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.vnum.hq4{grid-template-columns:repeat(4,1fr)}.vnum span.bad b{color:var(--bad)}
+.hqlog{list-style:none;padding:0;display:grid;gap:.3rem}
+.hqlog li{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem .7rem;border:1px solid var(--line);border-left-width:4px;border-radius:8px}
+.hqlog .r-ok{border-left-color:var(--ok)}.hqlog .r-sm{border-left-color:var(--pend)}.hqlog .r-bad,.hqlog .r-miss,.hqlog .r-stuck{border-left-color:var(--bad)}
+.hqt{width:100%;border-collapse:collapse;font-size:.9rem;margin:.6rem 0}.hqt th,.hqt td{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.vbline,.vbpool{display:flex;flex-wrap:wrap;gap:.4rem;min-height:3.4rem;align-items:center;padding:.5rem;border-radius:12px}
+.vbline{border:2px dashed color-mix(in srgb,var(--gold) 60%,var(--line));margin:.5rem 0}
+.vbpool{background:var(--hl)}
+.vbt{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.55rem;line-height:1.7;padding:.05rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+span.vbt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}span.vbt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.vbm{display:grid;gap:.45rem}
+.vbm label{display:grid;grid-template-columns:minmax(5rem,8rem) 1fr;gap:.6rem;align-items:center}
+.vbm label span,.vbm.res div span[lang]{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.45rem;text-align:right}
+.vbm input{font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.vbm.res div{display:grid;grid-template-columns:minmax(5rem,8rem) 1fr 1fr auto;gap:.5rem;align-items:center;padding:.25rem .4rem;border-radius:8px;border-left:4px solid var(--line)}
+.vbm.res .ok{border-left-color:var(--ok)}.vbm.res .bad{border-left-color:var(--bad)}
+.vbcard{display:flex;gap:1rem;align-items:center;justify-content:space-between;border:1px solid color-mix(in srgb,var(--gold) 60%,var(--line));border-radius:16px;padding:.8rem 1rem;background:color-mix(in srgb,var(--gold) 8%,var(--panel));margin:.8rem 0}
+@media (max-width:600px){.hqmodes{grid-template-columns:1fr}.hqgr{grid-template-columns:1fr}.vnum.hq4{grid-template-columns:repeat(2,1fr)}
+ .vbm.res div{grid-template-columns:5rem 1fr}.vbcard{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="#/" id="t-title"></a>
   <a class="rkbtn" id="b-rank" href="#/rank" title="อันดับผู้ทบทวน / Leaderboard" aria-label="อันดับผู้ทบทวน"></a>
-  <div class="appsw" id="appsw" role="group" aria-label="program"><a href="#/" data-p="t">ตัจญ์วีด</a><a href="#/hz" data-p="h">ทวนในละหมาด</a><a href="#/fx" data-p="f">เรียนแก้</a><a href="#/v" data-p="v">คำศัพท์</a></div>
+  <div class="appsw" id="appsw" role="group" aria-label="program"><a href="#/" data-p="t">ตัจญ์วีด</a><a href="#/hz" data-p="h">ทวนในละหมาด</a><a href="#/fx" data-p="f">เรียนแก้</a><a href="#/v" data-p="v">คำศัพท์</a><a href="#/hq" data-p="q">ฮะละเกาะฮ์</a></div>
   <nav id="nav" aria-label="main"></nav>
   <div class="ctl">
     <button id="b-th" data-act="th" aria-pressed="true">ไทย</button>
@@ -4302,8 +4357,8 @@ function forgetSvg(){
 }
 
 /* ---------- backup ---------- */
-const APP_VER="2026-12-09 v18";
-const BK_KEYS=["mk-voc","mk-vset","mk-fx","mk-hz","mk-me","mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
+const APP_VER="2026-12-09 v19";
+const BK_KEYS=["mk-hq","mk-hqh","mk-voc","mk-vset","mk-fx","mk-hz","mk-me","mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
 function bkData(){const o={app:"makharij-tajweed",v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.data[k]=v}catch(e){}});return o}
 function bkRestore(o){
  if(!o||o.app!=="makharij-tajweed"||!o.data)throw new Error("bad");
@@ -4941,7 +4996,7 @@ const FXICON=`<svg viewBox="0 0 64 64" class="hzsvg pi fxsvg">
  <g class="fxw2"><path d="M14 27v0"/><path d="M18 23v8"/><path d="M22 19v16"/><path d="M26 22v10"/><path class="bad" d="M30 16v22"/><path d="M34 21v12"/><path d="M38 25v4"/></g>
  <path class="p4c" d="M44 10l4 4 8-9" pathLength="100"/></svg>`;
 const TJICON=`<svg viewBox="0 0 64 64" class="hzsvg pi tjsvg"><rect class="p1" x="16" y="16" width="32" height="32" pathLength="100"/><rect class="p5" x="16" y="16" width="32" height="32" transform="rotate(45 32 32)" pathLength="100"/><circle class="p3" cx="32" cy="32" r="13.5" pathLength="100"/><text class="tjl" x="32" y="40" text-anchor="middle">ض</text></svg>`;
-const PROGS={t:{name:"ตัจญ์วีด",en:"Tajweed",href:"#/",icon:()=>TJICON,title:["ตัจญ์วีด · มัครอจญ์และซีฟาต","Tajweed · makharij and sifat"]},r:{icon:()=>TROPHY,title:["อันดับผู้ทบทวน","Leaderboard"]},h:{name:"ทวนในละหมาด",en:"Revise in prayer",href:"#/hz",icon:()=>HZICON,title:["ทวนอัลกุรอานในละหมาด","Revision in prayer"]},f:{name:"เรียนแก้",en:"Fix mistakes",href:"#/fx",icon:()=>FXICON,title:["เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"]},v:{name:"คำศัพท์",en:"Vocabulary",href:"#/v",icon:()=>VCICON,title:["คำศัพท์อัลกุรอาน","Quran vocabulary"]}};
+const PROGS={t:{name:"ตัจญ์วีด",en:"Tajweed",href:"#/",icon:()=>TJICON,title:["ตัจญ์วีด · มัครอจญ์และซีฟาต","Tajweed · makharij and sifat"]},r:{icon:()=>TROPHY,title:["อันดับผู้ทบทวน","Leaderboard"]},h:{name:"ทวนในละหมาด",en:"Revise in prayer",href:"#/hz",icon:()=>HZICON,title:["ทวนอัลกุรอานในละหมาด","Revision in prayer"]},f:{name:"เรียนแก้",en:"Fix mistakes",href:"#/fx",icon:()=>FXICON,title:["เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"]},v:{name:"คำศัพท์",en:"Vocabulary",href:"#/v",icon:()=>VCICON,title:["คำศัพท์อัลกุรอาน","Quran vocabulary"]},q:{name:"ฮะละเกาะฮ์",en:"Halaqah",href:"#/hq",icon:()=>HQICON,title:["ฮะละเกาะฮ์ ทดสอบการท่องจำ","Halaqah: memorisation test"]}};
 function progSwitchFx(pg){
  const P=PROGS[pg];if(!P||!P.icon)return;snd("open");if(RMOTION)return;
  const old=document.getElementById("pgsw");if(old)old.remove();
@@ -4959,7 +5014,7 @@ let QT=null,qtBusy=false,qtErr="";
 function qtLoad(){
  if(QT||qtBusy)return;qtBusy=true;qtErr="";
  fetch("data/quran-uthmani.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>{if(Array.isArray(a)&&a.length===6236)QT=a;else throw new Error("bad file")})
-  .catch(e=>{qtErr=rtt("โหลดตัวบทอัลกุรอานไม่สำเร็จ (ไฟล์ data/quran-uthmani.json) ","Could not load the Quran text ")+e.message}).finally(()=>{qtBusy=false;if(parse()[0]==="fx"||parse()[0]==="v")rer()});
+  .catch(e=>{qtErr=rtt("โหลดตัวบทอัลกุรอานไม่สำเร็จ (ไฟล์ data/quran-uthmani.json) ","Could not load the Quran text ")+e.message}).finally(()=>{qtBusy=false;if(parse()[0]==="fx"||parse()[0]==="v"||parse()[0]==="hq")rer()});
 }
 const arNorm=w=>String(w||"").replace(/[ً-ٰٟۖ-ۭـࣰ-ࣿ]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ؤ]/g,"و").replace(/[ئ]/g,"ي").replace(/[^ء-ي]/g,"");
 function qtWords(s,a){if(!QT||!s||!a||a>QD.c[s-1])return null;return QT[gOf(s,a)].split("\n").pop().split(" ")}
@@ -5233,7 +5288,7 @@ function snd(k){
  else if(k==="open")air(t,500,1300,.035,.6);
  }catch(e){}
 }
-const SNDQ=new Set(["vans1","vans2","tqans","hztick","hzrate","fxgo","fxcopy","tqnext"]);
+const SNDQ=new Set(["hqyes","hqno","hqgrade","vbchk","vbok","vbadd","vans1","vans2","tqans","hztick","hzrate","fxgo","fxcopy","tqnext"]);
 document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("button,summary,label,.ck");if(!el||el.closest("a"))return;const a=el.dataset&&el.dataset.act;if(a&&SNDQ.has(a))return;snd("tap")},true);
 
 /* ---------- welcome screen: madrasah logo → app emblem → a short hadith ---------- */
@@ -5492,10 +5547,11 @@ function vNext(){
 /* ----- sound: play only the word, cut from the ayah recording ----- */
 const VA=new Audio();VA.preload="auto";
 let vaEnd=0,vaSt=0,vaOn=false,vaMsg="";
-const vaUrl=(s,a)=>VTM.url.replace("SSSAAA",String(s).padStart(3,"0")+String(a).padStart(3,"0"));
+const vaUrl=(s,a)=>(VTM?VTM.url:"https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/SSSAAA.mp3").replace("SSSAAA",String(s).padStart(3,"0")+String(a).padStart(3,"0"));
 function vaPrep(o){if(!VTM||!o)return;const u=vaUrl(o.s,o.a);if(VA.dataset.u!==u){VA.src=u;VA.dataset.u=u}}
 function vaPlay(o,whole){
- if(!VTM||!o)return;const t=VTM.t[o.s+":"+o.a+":"+o.w];if(!t&&!whole)return;
+ if(!o)return;const t=VTM?VTM.t[o.s+":"+o.a+":"+o.w]:null;if(!t&&!whole)return;
+ try{if(typeof HA!=="undefined")haStop()}catch(e){}
  try{if(typeof PL!=="undefined"&&!PL.paused)PL.pause()}catch(e){}
  const u=vaUrl(o.s,o.a);vaSt=whole?0:Math.max(0,t[0]-60)/1000;vaEnd=whole?0:(t[1]+150)/1000;vaMsg="";
  if(VA.dataset.u!==u){VA.src=u;VA.dataset.u=u}
@@ -5537,6 +5593,7 @@ function vHome(){
  +`<section class="vstat"><div class="vready"><b>${S.ready.toFixed(1)}%</b><span>${rtt("ความพร้อมในการฟัง","Listening readiness")}</span><i class="m">${rtt("ส่วนของคำที่ได้ยินในอัลกุรอานซึ่งยังจำความหมายได้ตอนนี้","Share of the words you hear in the Quran whose meaning you still remember now")}</i></div>
  <div class="vnum"><span><b>${S.known.toLocaleString()}</b>${rtt("คำที่จำได้แล้ว","words known")}</span><span><b>${S.due}</b>${rtt("ถึงกำหนดทบทวน","due now")}</span><span><b>${nl}</b>${rtt("คำใหม่วันนี้ที่เหลือ","new left today")}</span></div></section>
  ${vNoSound()}
+ <div class="vbcard"><div><b>Big Test</b><p class="m">${rtt("ฟังอายะฮ์ เรียงคำให้ครบ แล้วเขียนความหมายรายคำเพื่อแต้มพิเศษ","Hear an ayah, order its words, then write their meanings")}${VOC.bt&&VOC.bt.h.length?` · ${rtt("สถิติดีที่สุด","best")} ${VOC.bt.h.reduce((m,x)=>Math.max(m,x.pts),0)}`:""}</p></div><a class="vstart" href="#/v/b">${rtt("ไปที่ Big Test","Open")}</a></div>
  <p class="vgo"><button class="vstart" data-act="vstart">${sc.due||nl?rtt("เริ่มทบทวน","Start"):rtt("ฝึกเพิ่ม","Practise more")}</button><span class="m">${rtt("ขอบเขต","Scope")}: <b>${esc(vScopeName())}</b> · ${rtt(`ครั้งละ ${VSET.n} คำ`,`${VSET.n} per round`)}${VSET.scope!=="all"?` · <button class="lnkb" data-act="vscope" data-v="all">${rtt("ทุกหมวด","All")}</button>`:""}</span></p>
  <h2>${rtt("หมวดตามความถี่ที่ได้ยิน","Groups by how often you hear them")}</h2><ul class="vgl">${grp}</ul>
  <details class="vthm"${VSET.scope[0]==="t"?" open":""}><summary>${rtt("หรือเลือกตามหัวเรื่อง","Or choose by topic")}</summary><div class="vtb">${th}</div></details>
@@ -5554,7 +5611,7 @@ function vDetail(o,full){
  ${o.en?`<p class="m">EN: ${esc(o.en)}${o.cu?` <span class="vtag ok">${rtt("ผู้ใช้ตรวจแล้ว","curated")}</span>`:""}</p>`:""}
  <p class="vmeta"><span>${rtt(VP_TH[o.pos],VD.pos[o.pos])}</span>${o.root?`<span>${rtt("รากศัพท์","Root")} <b lang="ar">${esc(o.root)}</b></span>`:""}<span>${rtt("พบ","Occurs")} <b>${o.f.toLocaleString()}</b> ${rtt("ครั้ง","times")}</span><span>${rtt("อันดับ","Rank")} ${o.r}</span><span>${vgName(o.g)} · ${esc(vtName(o.t))}</span></p>
  ${full&&o.forms.length?`<p class="vfm m">${rtt("รูปที่ได้ยินบ่อย","Forms heard")}: <span lang="ar" dir="rtl">${o.forms.map(f=>`<bdi>${esc(f)}</bdi>`).join(" · ")}</span></p>`:""}
- <div class="vex"><div class="vexh"><b>${rtt("ตัวอย่างในอายะฮ์","In an ayah")}</b> <span class="m">${ref}</span>${VTM?`<button class="vpl" data-act="vplaya" data-r="${o.r}">▶ ${rtt("ทั้งอายะฮ์","Whole ayah")}</button>`:""}</div>
+ <div class="vex"><div class="vexh"><b>${rtt("ตัวอย่างในอายะฮ์","In an ayah")}</b> <span class="m">${ref}</span>${1?`<button class="vpl" data-act="vplaya" data-r="${o.r}">▶ ${rtt("ทั้งอายะฮ์","Whole ayah")}</button>`:""}</div>
  ${QT?vAyah(o):`<p class="m">${rtt("กำลังโหลดตัวบท…","Loading the text…")}</p>`}
  ${VTH?`<p class="vayt">“${esc(VTH[gOf(o.s,o.a)])}” <cite>${rtt("ความหมายอัลกุรอานภาษาไทย ศูนย์กษัตริย์ฟะฮัด","Thai meaning, King Fahd Complex")}</cite></p>`:""}</div>
  ${full&&c?`<p class="m">${rtt("ความจำตอนนี้","Memory now")} ${Math.round(vR(o,now)*100)}% · ${rtt("ทบทวนครั้งต่อไป","next review")} ${c[2]<=now?rtt("ถึงกำหนดแล้ว","due"):new Date(c[2]).toLocaleDateString(lang==="th"?"th-TH":"en-GB",{day:"numeric",month:"short"})} · ${rtt("ผิด","lapses")} ${c[4]}</p>`:""}
@@ -5624,10 +5681,12 @@ function vPage(h){
  if(h[1]==="l")return vList();
  if(h[1]==="w")return vWord(h[2]);
  if(h[1]==="o")return vOpts();
+ if(h[1]==="b")return vBig();
  return vHome();
 }
 /* clicks of this program (called from the main click handler); returns true when handled */
 function vAct(a,b){
+ if(a.slice(0,2)==="vb")return vbAct(a,b);
  if(a==="vstart"||a==="vextra"){vaStop();if(!vStart(a==="vextra")&&a==="vstart")vStart(true);
   const o=VS.q.length?VBY[VS.q[0]]:null;if(parse()[0]==="v"&&parse()[1]==="s")rer();else location.hash="#/v/s";
   if(o&&VS.hear)vaPlay(o);return true}
@@ -5639,7 +5698,7 @@ function vAct(a,b){
  if(a==="vscope"){VSET.scope=b.dataset.v;vSetSave();VS=null;rer();return true}
  if(a==="vmore"){vLim+=120;const e=document.getElementById("vlist");if(e)e.innerHTML=vListRows();return true}
  if(a==="vretry"){vErr="";rer();return true}
- if(a==="vreset"){if(confirm(rtt("ล้างความคืบหน้าคำศัพท์ทั้งหมด?","Reset all vocabulary progress?"))){VOC={c:{},h:[],nd:"",nn:0};vSave();VS=null;rer()}return true}
+ if(a==="vreset"){if(confirm(rtt("ล้างความคืบหน้าคำศัพท์ทั้งหมด?","Reset all vocabulary progress?"))){VOC={c:{},h:[],nd:"",nn:0,bt:{h:[],used:[]}};vSave();VS=null;VB=null;rer()}return true}
  return false;
 }
 document.addEventListener("input",e=>{if(e.target.id==="vq"){vQ=e.target.value;vLim=60;const l=document.getElementById("vlist");if(l)l.innerHTML=vListRows()}});
@@ -5657,6 +5716,384 @@ document.addEventListener("keydown",e=>{
  else if((e.key==="Enter"||e.key===" ")&&VS.done){vAct("vnext");e.preventDefault()}
 });
 
+/* ----- Big Test (#/v/b): hear an ayah, put its words in order, then write what each word means -----
+   Ayahs are chosen so that as many of their words as possible are words already learned, and no ayah comes
+   twice in one test (recent tests are also avoided). Which lemma each word belongs to comes from
+   data/ayah-lemma.json (tools/build_vocab.py: matched by spelling, about 86% of words; can be wrong). */
+let VAL=null,valBusy=false,VB=null;
+if(!VOC.bt)VOC.bt={h:[],used:[]};
+function valLoad(){if(VAL||valBusy)return;valBusy=true;fetch("data/ayah-lemma.json").then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a)&&a.length===6236)VAL=a}).catch(()=>{}).finally(()=>{valBusy=false;if(parse()[0]==="v")rer()})}
+const vbKnown=r=>{const c=VOC.c[r];return !!(c&&c[3]>0)};
+function vbTokens(g){
+ const W=QT[g].split("\n").pop().split(" "),L=VAL[g]||[],out=[];
+ W.forEach((w,i)=>{if(!vKey(w))return;out.push({w:w.replace(/[ۖ-ۜ۞۩]/g,""),r:L[i]>0&&VBY[L[i]]?L[i]:0})});
+ return out;
+}
+function vbPick(n){
+ const recent=new Set(VOC.bt.used||[]);let pool=[];
+ for(const avoid of [true,false]){
+  pool=[];
+  for(let g=0;g<6236;g++){
+   if(avoid&&recent.has(g))continue;
+   const T=vbTokens(g);if(T.length<3||T.length>14)continue;
+   const k=T.filter(t=>t.r&&vbKnown(t.r)).length;
+   pool.push([k/T.length+Math.random()*.08,g]);
+  }
+  if(pool.length>=n)break;
+ }
+ pool.sort((a,b)=>b[0]-a[0]);const top=vShuf(pool.slice(0,Math.max(n*12,60)));
+ return top.slice(0,n).map(x=>x[1]);          /* distinct ayahs: no repeat inside one test */
+}
+function vbStart(){
+ const n=VSET.bn||5;VB={list:vbPick(n),i:0,pts:0,perfect:0,mok:0,mn:0,res:[]};vbLoadQ();
+}
+function vbLoadQ(){
+ const g=VB.list[VB.i],T=vbTokens(g);
+ VB.g=g;VB.T=T;VB.ids=vShuf(T.map((_,i)=>i));VB.placed=[];VB.ph="order";VB.ans={};VB.mres=null;VB.ord=null;
+}
+function vbPlay(){const g=VB.g;vaPlay({s:sOf(g),a:aOf(g),w:1},true)}
+const thN=s=>String(s||"").toLowerCase().replace(/\(.*?\)/g,"").replace(/[\s.,"'“”…\-–!?]/g,"");
+function vbMatch(ans,o){
+ const a=thN(ans);if(a.length<2)return false;
+ const alts=((o.th||"")+"/"+(o.en||"")).split(/[\/;,]/).map(thN).filter(x=>x.length>=2);
+ return alts.some(x=>x.indexOf(a)>=0||a.indexOf(x)>=0);
+}
+function vbCheckOrder(){
+ const T=VB.T,ok=VB.placed.map((id,i)=>T[id].w===T[i].w),c=ok.filter(Boolean).length,full=c===T.length;
+ const p=full?10:Math.round(c/T.length*5);VB.ord={ok,c,full,p};VB.pts+=p;if(full)VB.perfect++;snd(full?"ok":"no");
+ VB.ph=VB.T.some(t=>t.r&&VBY[t.r].th)?"mean":"done";
+}
+function vbCheckMean(){
+ const res={};VB.T.forEach((t,i)=>{if(t.r&&VBY[t.r].th)res[i]=vbMatch(VB.ans[i],VBY[t.r])});VB.mres=res;VB.ph="mean2";
+}
+function vbFinishQ(){
+ let mok=0,mn=0;if(VB.mres)Object.keys(VB.mres).forEach(k=>{mn++;if(VB.mres[k])mok++});
+ VB.mok+=mok;VB.mn+=mn;VB.pts+=mok*2;VB.res.push({g:VB.g,o:VB.ord?VB.ord.p:0,full:VB.ord&&VB.ord.full,mok,mn});
+ VB.ph="done";
+}
+function vbNext(){
+ VB.i++;
+ if(VB.i>=VB.list.length){VB.end=true;VOC.bt.h.push({d:Date.now(),n:VB.list.length,pts:VB.pts,perfect:VB.perfect,mok:VB.mok,mn:VB.mn});
+  if(VOC.bt.h.length>100)VOC.bt.h=VOC.bt.h.slice(-100);VOC.bt.used=(VOC.bt.used||[]).concat(VB.list).slice(-600);vSave();snd("done");return}
+ vbLoadQ();
+}
+function vBig(){
+ const w=vWait();if(w)return w;valLoad();
+ if(!VAL)return `<p class="m vload">${rtt("กำลังโหลดข้อมูลคำในอายะฮ์…","Loading word data…")}</p>`;
+ const H=VOC.bt.h,best=H.reduce((m,x)=>Math.max(m,x.pts),0),max=n=>n*10+0;
+ if(!VB||(VB.end&&VB.shown)){
+  return vHero("Big Test",rtt("ฟังเชคยาซิรอ่านอายะฮ์ เรียงคำให้ครบตามที่ได้ยิน แล้วเขียนความหมายของแต่ละคำเพื่อรับแต้มพิเศษ","Hear an ayah, put its words in order, then write each word's meaning for bonus points"))
+  +`<section class="hzs"><ul class="vsrc"><li>${rtt("เลือกอายะฮ์ที่มีคำที่คุณจำได้แล้วมากที่สุด และไม่ซ้ำกันจนจบการสอบ","Ayahs with the most words you already know, none repeated in one test")}</li>
+  <li>${rtt("เรียงถูกทั้งอายะฮ์ได้ 10 แต้ม ถูกบางส่วนได้ไม่เกิน 5 แต้ม · ความหมายถูกได้แต้มพิเศษคำละ 2","Whole ayah in order: 10 points, partly: up to 5 · each right meaning: +2 bonus")}</li>
+  <li>${rtt("ระบบเทียบคำแปลที่พิมพ์กับความหมายในคลังแบบหลวม ๆ ถ้าคำแปลของคุณถูกแต่ระบบไม่นับ กด “นับว่าถูก” ได้","Your meaning is compared loosely; if it is right but not accepted, tap “count as right”")}</li>
+  <li>${rtt("คำในอายะฮ์ถูกจับคู่กับคำศัพท์อัตโนมัติจากตัวสะกด (ราว 86% ของคำ) อาจผิดได้บ้าง","Words are matched to the vocabulary by spelling (about 86%); a few may be wrong")}</li></ul>
+  <div class="vset"><label>${rtt("จำนวนอายะฮ์ต่อการสอบ","Ayahs per test")} <select data-vset="bn">${[5,10,15,20].map(n=>`<option value="${n}"${(VSET.bn||5)===n?" selected":""}>${n}</option>`).join("")}</select></label></div></section>
+  <p class="vgo"><button class="vstart" data-act="vbgo">${rtt("เริ่ม Big Test","Start the Big Test")}</button>${best?`<span class="m">${rtt("สถิติดีที่สุด","Best")} ${best} ${rtt("แต้ม","points")}</span>`:""}</p>
+  ${H.length?`<table class="hqt"><thead><tr><th>${rtt("เมื่อ","When")}</th><th>${rtt("แต้ม","Points")}</th><th>${rtt("เรียงถูกทั้งอายะฮ์","Perfect order")}</th><th>${rtt("ความหมายถูก","Meanings")}</th></tr></thead><tbody>${H.slice(-10).reverse().map(x=>`<tr><td>${agoTxt(x.d)}</td><td><b>${x.pts}</b></td><td>${x.perfect}/${x.n}</td><td>${x.mok}/${x.mn}</td></tr>`).join("")}</tbody></table>`:""}`;
+ }
+ if(VB.end){VB.shown=true;
+  return vHero(rtt("จบ Big Test","Big Test finished"),`${VB.pts} ${rtt("แต้ม","points")}`)
+  +`<section class="vstat"><div class="vready"><b>${VB.pts}</b><span>${rtt("แต้มรวม","Total points")}</span><i class="m">${rtt(`เรียง ${VB.pts-VB.mok*2} + ความหมาย ${VB.mok*2}`,`order ${VB.pts-VB.mok*2} + meanings ${VB.mok*2}`)}</i></div>
+  <div class="vnum"><span><b>${VB.perfect}/${VB.list.length}</b>${rtt("เรียงถูกทั้งอายะฮ์","perfect order")}</span><span><b>${VB.mok}/${VB.mn}</b>${rtt("ความหมายถูก","meanings right")}</span><span><b>${best}</b>${rtt("สถิติดีที่สุด","best")}</span></div></section>
+  <ul class="hqlog">${VB.res.map(r=>`<li class="r-${r.full?"ok":"sm"}"><span>${sNm(sOf(r.g))} ${sOf(r.g)}:${aOf(r.g)}</span><b>${r.o}+${r.mok*2}</b></li>`).join("")}</ul>
+  <p class="vgo"><button class="vstart" data-act="vbgo">${rtt("สอบอีกครั้ง","Test again")}</button><a class="lnk" href="#/v">${rtt("กลับหน้าคำศัพท์","Back")}</a></p>`;
+ }
+ vthLoad();
+ const g=VB.g,T=VB.T,pc=Math.round(VB.i/VB.list.length*100);
+ const head=`<div class="vtop"><span class="m">${VB.i+1}/${VB.list.length}</span><span class="pbar"><i style="width:${pc}%"></i></span><span class="hqsc">${VB.pts} ${rtt("แต้ม","pts")}</span><button data-act="vbstop">${rtt("หยุด","Stop")}</button></div>`;
+ const play=`<p><button class="vbig" data-act="vbplay">▶ ${rtt("ฟังอายะฮ์","Play the ayah")}</button> <span class="m">${sNm(sOf(g))} ${sOf(g)}:${aOf(g)} · ${T.length} ${rtt("คำ","words")}</span></p><p id="vamsg" class="m">${esc(vaMsg)}</p>`;
+ if(VB.ph==="order"){
+  const placed=VB.placed.map((id,i)=>`<button class="vbt" data-act="vbrm" data-k="${i}">${T[id].w}</button>`).join("");
+  const pool=VB.ids.filter(id=>VB.placed.indexOf(id)<0).map(id=>`<button class="vbt" data-act="vbadd" data-id="${id}">${T[id].w}</button>`).join("");
+  return head+`<section class="vq"><h2><span class="vstep">1</span>${rtt("เรียงคำตามที่ได้ยิน (เริ่มจากขวา)","Put the words in the order you hear (right to left)")}</h2>${play}
+  <div class="vbline" lang="ar" dir="rtl">${placed||`<span class="m">${rtt("แตะคำด้านล่างตามลำดับ","Tap the words below in order")}</span>`}</div>
+  <div class="vbpool" lang="ar" dir="rtl">${pool}</div>
+  <p class="vgo"><button class="vstart" data-act="vbchk"${VB.placed.length<T.length?" disabled":""}>${rtt("ตรวจลำดับ","Check the order")}</button><button data-act="vbclr">${rtt("ล้าง","Clear")}</button></p></section>`;
+ }
+ const ord=VB.ord,ordView=`<section class="vq"><h2><span class="vstep">1</span>${ord.full?rtt("เรียงถูกทั้งอายะฮ์ +10","Perfect order +10"):rtt(`ถูกตำแหน่ง ${ord.c}/${T.length} คำ +${ord.p}`,`${ord.c}/${T.length} in place +${ord.p}`)}</h2>${play}
+  <div class="vbline" lang="ar" dir="rtl">${VB.placed.map((id,i)=>`<span class="vbt ${ord.ok[i]?"ok":"bad"}">${T[id].w}</span>`).join("")}</div>
+  ${ord.full?"":`<p class="m">${rtt("ลำดับที่ถูก","Right order")}:</p><div class="vbline" lang="ar" dir="rtl">${T.map(t=>`<span class="vbt">${t.w}</span>`).join("")}</div>`}</section>`;
+ const mi=T.map((t,i)=>[t,i]).filter(([t])=>t.r&&VBY[t.r].th);
+ if(VB.ph==="mean")return head+ordView+`<section class="vq"><h2><span class="vstep">2</span>${rtt("แต่ละคำแปลว่าอะไร (แต้มพิเศษคำละ 2)","What does each word mean? (+2 each)")}</h2>
+  <div class="vbm">${mi.map(([t,i])=>`<label><span lang="ar" dir="rtl">${t.w}</span><input data-vbi="${i}" value="${esc(VB.ans[i]||"")}" autocomplete="off" placeholder="${rtt("คำแปล","meaning")}"></label>`).join("")}</div>
+  <p class="vgo"><button class="vstart" data-act="vbmean">${rtt("ตรวจความหมาย","Check meanings")}</button><button data-act="vbskip">${rtt("ข้ามคำแปล","Skip meanings")}</button></p></section>`;
+ const meanView=VB.mres?`<section class="vq"><h2><span class="vstep">2</span>${rtt("ความหมาย","Meanings")} · +${Object.values(VB.mres).filter(Boolean).length*2}</h2><div class="vbm res">${mi.map(([t,i])=>{const o=VBY[t.r],ok=VB.mres[i];
+  return `<div class="${ok?"ok":"bad"}"><span lang="ar" dir="rtl">${t.w}</span><span>${esc(VB.ans[i]||"—")}</span><span class="m">${esc(o.th)}</span>${VB.ph==="mean2"?`<button class="lnkb" data-act="vbtog" data-i="${i}">${ok?rtt("นับว่าผิด","count as wrong"):rtt("นับว่าถูก","count as right")}</button>`:""}</div>`}).join("")}</div>
+  ${VB.ph==="mean2"?`<p class="vgo"><button class="vstart" data-act="vbok">${rtt("ยืนยันแต้ม","Confirm")}</button></p>`:""}</section>`:"";
+ const tr=VB.ph==="done"?`<section class="vq vans">${QT?`<p class="qay vay" lang="ar" dir="rtl">${QT[g].split("\n").pop()}</p>`:""}${VTH?`<p class="vayt">“${esc(VTH[g])}” <cite>${rtt("ความหมายอัลกุรอานภาษาไทย ศูนย์กษัตริย์ฟะฮัด","Thai meaning, King Fahd Complex")}</cite></p>`:""}
+  <p class="vgo"><button class="vstart" data-act="vbnext">${VB.i+1<VB.list.length?rtt("อายะฮ์ถัดไป","Next ayah")+" →":rtt("ดูผลสอบ","See the result")}</button></p></section>`:"";
+ return head+ordView+meanView+tr;
+}
+function vbAct(a,b){
+ if(a==="vbgo"){if(!VAL||!QT)return true;vaStop();vbStart();rer();window.scrollTo(0,0);vbPlay();return true}
+ if(!VB)return false;
+ if(a==="vbplay"){vbPlay();return true}
+ if(a==="vbadd"){VB.placed.push(+b.dataset.id);snd("tick");rer();return true}
+ if(a==="vbrm"){VB.placed.splice(+b.dataset.k,1);rer();return true}
+ if(a==="vbclr"){VB.placed=[];rer();return true}
+ if(a==="vbchk"){if(VB.placed.length===VB.T.length){vbCheckOrder();if(VB.ph==="done")vbFinishQ();rer()}return true}
+ if(a==="vbmean"){vbCheckMean();rer();return true}
+ if(a==="vbskip"){VB.mres=null;vbFinishQ();rer();return true}
+ if(a==="vbtog"){const i=b.dataset.i;VB.mres[i]=!VB.mres[i];rer();return true}
+ if(a==="vbok"){vbFinishQ();snd("ok");rer();return true}
+ if(a==="vbnext"){vaStop();vbNext();rer();window.scrollTo(0,0);if(!VB.end)vbPlay();return true}
+ if(a==="vbstop"){if(confirm(rtt("หยุดการสอบนี้? แต้มรอบนี้จะไม่ถูกบันทึก","Stop this test? Its points are not saved")))VB=null,vaStop(),rer();return true}
+ return false;
+}
+document.addEventListener("input",e=>{const i=e.target.dataset&&e.target.dataset.vbi;if(i!=null&&VB)VB.ans[i]=e.target.value});
+
+/* ---------- ฮะละเกาะฮ์ (program "q": #/hq setup, #/hq/s session, #/hq/h results) ----------
+   The sheikh (Yasser Al-Dosari, ayah files on everyayah.com) reads a cue, a pop-up asks within a set time
+   whether we can go on; then we recite from memory, press "finished", look at the text and mark ourselves.
+   Three ways of testing, each with the source it comes from (shown on the setup page):
+   rand  random places, continue N ayahs  (IslamQA 544012: testing on separate passages is used in halaqahs and exams)
+   turn  sheikh N ayahs, we the next N, in turn  ("ayah with a student", mawdoo3 citing Shuraydeh p.34;
+         Jibril and the Prophet ﷺ going over the Quran together, al-Bukhari 6)
+   whole sheikh reads the first ayah, we go on to the end, confirming every N ayahs (IslamQA 544012:
+         reciting all that is memorised is the most complete)
+   Audio: one Audio element (HA) with plain https src, first play inside the tap. */
+const YURL="https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/";
+const yUrl=g=>YURL+String(sOf(g)).padStart(3,"0")+String(aOf(g)).padStart(3,"0")+".mp3";
+const juzA=j=>QD.ps[j===1?0:20*(j-1)+1],juzB=j=>j>=30?6235:juzA(j+1)-1;
+const pgA=p=>QD.ps[p-1],pgB=p=>p>=604?6235:QD.ps[p]-1;
+let HQS={mode:"rand",rt:"juz",r1:30,r2:30,n:5,q:10,t:8};
+try{Object.assign(HQS,JSON.parse(localStorage.getItem("mk-hq")||"{}"))}catch(e){}
+let HQH=[];try{HQH=JSON.parse(localStorage.getItem("mk-hqh")||"[]")}catch(e){}
+const hqSave=()=>{try{localStorage.setItem("mk-hq",JSON.stringify(HQS))}catch(e){}};
+const hqHSave=()=>{try{localStorage.setItem("mk-hqh",JSON.stringify(HQH.slice(-100)))}catch(e){}};
+const HQM={
+ rand:{th:"สุ่มต่ออายะฮ์",en:"Random places",
+  d:["เชคอ่าน 1 อายะฮ์ที่สุ่มจากช่วงที่เลือก เราท่องต่อจากนั้น แล้วย้ายไปจุดใหม่ ไม่ซ้ำที่เดิมในรอบเดียวกัน","The sheikh reads one random ayah; you continue, then move to a new place"],
+  src:["การสอบด้วยการสุ่มท่อนต่าง ๆ ของอัลกุรอานใช้กันในฮะละเกาะฮ์ โรงเรียน และการสอบอัลกุรอาน","Testing on separate passages is used in halaqahs, schools and Quran exams"],
+  ref:[["IslamQA ฟัตวา 544012","https://islamqa.info/ar/answers/544012"]]},
+ turn:{th:"สลับกับเชค",en:"Take turns with the sheikh",
+  d:["เชคอ่านไป N อายะฮ์ เราท่องต่ออีก N อายะฮ์ แล้วเชคอ่านต่อจากเรา สลับกันไปจนจบช่วง","The sheikh reads N ayahs, you the next N, then the sheikh again, to the end"],
+  src:["วิธี “อายะฮ์กับนักเรียน”: ครูอ่านอายะฮ์แรก แล้วให้นักเรียนท่องอายะฮ์ถัดไปทีละคน (อ้างจากหนังสือ ตักวีม ฏุรุก ตะอ์ลีม อัลกุรอาน ของ สะอีด ชุร็อยดะฮ์ หน้า 34) · และท่านญิบรีลพบท่านนบี ﷺ ทุกคืนในเราะมะฎอนเพื่อทบทวนอัลกุรอานกัน (เศาะฮีหฺอัลบุคอรี 6)","“An ayah with a student”: the teacher reads the first ayah, students continue in turn (Shuraydeh, p.34) · Jibril met the Prophet ﷺ every night of Ramadan to go over the Quran (al-Bukhari 6)"],
+  ref:[["mawdoo3: طرق إبداعية لتسميع القرآن","https://mawdoo3.com/طرق_إبداعية_لتسميع_القرآن"]]},
+ whole:{th:"ทวนทั้งช่วงจนจบ",en:"Whole passage",
+  d:["เชคอ่านอายะฮ์แรกของแต่ละซูเราะฮ์ เราท่องต่อจนจบ กดยืนยันทุก N อายะฮ์ ถ้าติดกด “ติด” เชคจะอ่านให้ฟังจากจุดนั้น","The sheikh reads the first ayah of each surah; you go on to the end, confirming every N ayahs"],
+  src:["การท่องทวนทุกส่วนที่จำไว้ เป็นวิธีที่สมบูรณ์และเป็นประโยชน์ต่อผู้เรียนที่สุดเมื่อมีเวลาพอ","Reciting all that you have memorised is the most complete and useful way, when there is time"],
+  ref:[["IslamQA ฟัตวา 544012","https://islamqa.info/ar/answers/544012"]]}};
+function hqSegs(){
+ const lo=Math.min(HQS.r1,HQS.r2),hi=Math.max(HQS.r1,HQS.r2);
+ if(HQS.rt==="juz")return [[juzA(Math.max(1,lo)),juzB(Math.min(30,hi))]];
+ if(HQS.rt==="page")return [[pgA(Math.max(1,lo)),pgB(Math.min(604,hi))]];
+ if(HQS.rt==="surah")return [[QS[Math.max(1,lo)-1],sEnd(Math.min(114,hi))]];
+ const cs=HZ.chunks.map(c=>[c.a,c.b]).sort((x,y)=>x[0]-y[0]),out=[];
+ cs.forEach(c=>{const l=out[out.length-1];if(l&&c[0]<=l[1]+1)l[1]=Math.max(l[1],c[1]);else out.push(c.slice())});
+ return out;
+}
+const hqSegTxt=segs=>segs.length?segs.slice(0,3).map(s=>rangeHtml(s[0],s[1])).join(" · ")+(segs.length>3?` · ${rtt("และอีก","and")} ${segs.length-3}`:""):rtt("ยังไม่มีก้อนท่องจำในโปรแกรมทวนในละหมาด","No memorised chunks yet");
+const hqAyTxt=(a,b)=>a===b?`${sOf(a)}:${aOf(a)}`:sOf(a)===sOf(b)?`${sOf(a)}:${aOf(a)}–${aOf(b)}`:`${sOf(a)}:${aOf(a)} – ${sOf(b)}:${aOf(b)}`;
+const hqAyN=g=>String(aOf(g)).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+function hqText(a,b,mark){
+ let h="",s0=0;
+ for(let g=a;g<=b;g++){const s=sOf(g);if(s!==s0){if(s0)h+="</p>";h+=`<p class="qay hqay" lang="ar" dir="rtl">`;s0=s}
+  h+=`<span class="${g===mark?"hqcur":""}">${QT[g].split("\n").pop()} <span class="qan">﴿${hqAyN(g)}﴾</span></span> `}
+ return h+(s0?"</p>":"");
+}
+
+/* ----- sound ----- */
+const HA=new Audio();HA.preload="auto";
+let haQ=[],haOn=false,haCb=null,haCur=-1,haMsg="",haTok=0;
+function haPlay(list,cb){
+ try{VA.pause()}catch(e){}try{if(typeof PL!=="undefined"&&!PL.paused)PL.pause()}catch(e){}
+ haTok++;haQ=list.slice();haCb=cb||null;haOn=true;haMsg="";haNext(haTok);
+}
+function haDone(tok){if(tok!==haTok)return;haOn=false;haCur=-1;const f=haCb;haCb=null;if(f)f();else if(parse()[0]==="hq")rer()}
+function haNext(tok){
+ if(tok!==haTok||!haOn)return;
+ if(!haQ.length){haDone(tok);return}
+ const x=haQ.shift();haCur=x;HA.src=x===-2?YURL+"001001.mp3":yUrl(x);
+ const p=HA.play();if(p&&p.catch)p.catch(()=>{if(tok!==haTok)return;haMsg=rtt("เล่นเสียงเชคไม่ได้ (ต้องต่ออินเทอร์เน็ต) ข้ามไปขั้นถัดไปแล้ว","Could not play the sheikh (needs the internet); moved on");haQ=[];haDone(tok)});
+ if(parse()[0]==="hq")rer();
+}
+HA.addEventListener("ended",()=>haNext(haTok));
+HA.addEventListener("error",()=>{if(!haOn)return;haMsg=rtt("เล่นเสียงเชคไม่ได้ (ต้องต่ออินเทอร์เน็ต)","Could not play the sheikh (needs the internet)");haQ=[];haDone(haTok)});
+function haStop(){haTok++;haOn=false;haQ=[];haCb=null;haCur=-1;try{HA.pause()}catch(e){}}
+const hqWithBas=(a,b)=>{const L=[];for(let g=a;g<=b;g++){const s=sOf(g);if(aOf(g)===1&&s!==1&&s!==9)L.push(-2);L.push(g)}return L};
+
+/* ----- session ----- */
+let HQ=null,hqTm=0;
+function hqNextTurn(){        /* returns {p:[a,b]|null, u:[a,b]|null} or null when the round is over */
+ const n=HQS.n,segs=HQ.segs;
+ if(HQ.mode==="rand"){
+  if(HQ.done>=HQS.q)return null;
+  const tot=segs.reduce((x,s)=>x+s[1]-s[0]+1,0);
+  for(let k=0;k<400;k++){
+   let r=Math.floor(Math.random()*tot),seg=segs[0];for(const s of segs){if(r<=s[1]-s[0]){seg=s;break}r-=s[1]-s[0]+1}
+   const g=seg[0]+r,se=Math.min(sEnd(sOf(g)),seg[1]);if(g>=se)continue;
+   const u=[g+1,Math.min(g+n,se)];
+   if(HQ.used.some(x=>!(u[1]<x[0]||g>x[1]))&&k<300)continue;
+   HQ.used.push([g,u[1]]);return {p:[g,g],u};
+  }
+  return null;
+ }
+ if(HQ.mode==="turn"){
+  while(HQ.seg<segs.length){
+   const seg=segs[HQ.seg];if(HQ.pos==null||HQ.pos<seg[0])HQ.pos=seg[0];
+   if(HQ.pos>seg[1]){HQ.seg++;HQ.pos=null;continue}
+   const a=HQ.pos,pe=Math.min(a+n-1,sEnd(sOf(a)),seg[1]);
+   let u=null;if(pe<seg[1]){const ua=pe+1;u=[ua,Math.min(ua+n-1,sEnd(sOf(ua)),seg[1])]}
+   HQ.pos=(u?u[1]:pe)+1;return {p:[a,pe],u};
+  }
+  return null;
+ }
+ while(HQ.seg<segs.length){              /* whole: one turn per surah inside the range */
+  const seg=segs[HQ.seg];if(HQ.pos==null||HQ.pos<seg[0])HQ.pos=seg[0];
+  if(HQ.pos>seg[1]){HQ.seg++;HQ.pos=null;continue}
+  const a=HQ.pos,e=Math.min(sEnd(sOf(a)),seg[1]);HQ.pos=e+1;
+  return {p:[a,a],u:a<e?[a+1,e]:null};
+ }
+ return null;
+}
+function hqStart(){
+ const segs=hqSegs();if(!segs.length)return false;
+ HQ={mode:HQS.mode,segs,used:[],seg:0,pos:null,done:0,i:0,sc:{ok:0,sm:0,bad:0,miss:0,hint:0,pts:0},log:[],t0:Date.now(),
+  range:HQS.rt==="chunk"?rtt("ก้อนที่ท่องจำ","Memorised chunks"):hqSegs().map(s=>hqAyTxt(s[0],s[1])).join(", ")};
+ return hqTurn();
+}
+function hqTurn(){          /* start the next turn: the sheikh reads the cue */
+ hqClose();const t=hqNextTurn();
+ if(!t){hqEnd();return false}
+ HQ.t=t;HQ.hint=0;HQ.at=t.u?t.u[0]:0;HQ.stuck=null;HQ.ph="listen";HQ.done++;
+ haPlay(hqWithBas(t.p[0],t.p[1]),()=>{if(!HQ||HQ.t!==t)return;if(t.u)hqAsk();else{HQ.ph="sheikh-end";rer()}});
+ return true;
+}
+function hqAsk(){
+ HQ.ph="ask";HQ.left=HQS.t;rer();hqClose();
+ const el=document.createElement("div");el.id="hqask";el.className="modal hqm";
+ const u=HQ.t.u;
+ el.innerHTML=`<div class="mbox hqbox"><div class="hqring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="hqarc" cx="22" cy="22" r="19" pathLength="100"/></svg><b id="hqleft">${HQS.t}</b></div>
+ <h2>${rtt("จำได้ไหม?","Do you know it?")}</h2><p>${rtt("ท่องต่อจาก","Continue with")} <b>${hqAyTxt(u[0],u[1])}</b> ${sNm(sOf(u[0]))}</p>
+ <div class="hqbtn"><button class="vstart" data-act="hqyes">${rtt("จำได้ เริ่มท่อง","Yes, start")}</button><button data-act="hqno">${rtt("ข้าม (จำไม่ได้)","Skip (I don't know)")}</button></div>
+ <p><button class="lnkb" data-act="hqagain">${rtt("ฟังเชคอีกครั้ง","Hear the sheikh again")}</button></p></div>`;
+ document.body.appendChild(el);
+ const arc=el.querySelector(".hqarc");arc.style.animationDuration=HQS.t+"s";
+ hqTm=setInterval(()=>{if(!HQ||HQ.ph!=="ask"){hqClose();return}HQ.left--;const b=document.getElementById("hqleft");if(b)b.textContent=Math.max(0,HQ.left);
+  if(HQ.left<=0){hqMiss(true)}},1000);
+}
+function hqClose(){clearInterval(hqTm);hqTm=0;const e=document.getElementById("hqask");if(e)e.remove()}
+function hqMiss(timeout){        /* could not continue: a miss; show the passage and let the sheikh read it */
+ hqClose();if(!HQ||!HQ.t.u)return;
+ HQ.sc.miss++;HQ.log.push({p:HQ.t.p,u:HQ.t.u,r:"miss",to:!!timeout});HQ.ph="missed";snd("no");rer();
+}
+function hqStuck(g){              /* got stuck at ayah g while reciting */
+ HQ.sc.miss++;HQ.stuck=g;const end=HQ.mode==="whole"?Math.min(HQ.at+HQS.n-1,HQ.t.u[1]):HQ.t.u[1];
+ HQ.log.push({p:HQ.t.p,u:HQ.t.u,r:"stuck",at:g});HQ.ph="help";HQ.helpEnd=end;snd("no");
+ haPlay(hqWithBas(g,end),()=>{if(HQ&&HQ.ph==="help")rer()});
+}
+function hqGrade(k){
+ const pts=[10,5,1][k];HQ.sc[["ok","sm","bad"][k]]++;HQ.sc.pts+=Math.max(0,pts-HQ.hint);HQ.sc.hint+=HQ.hint;
+ HQ.log.push({p:HQ.t.p,u:HQ.t.u,r:["ok","sm","bad"][k],h:HQ.hint});snd(k===0?"ok":"tick");
+}
+function hqEnd(){
+ hqClose();haStop();if(!HQ)return;HQ.ph="end";
+ const n=HQ.sc.ok+HQ.sc.sm+HQ.sc.bad+HQ.sc.miss;
+ if(n){HQH.push({d:Date.now(),m:HQ.mode,r:HQ.range,n,ok:HQ.sc.ok,sm:HQ.sc.sm,bad:HQ.sc.bad,miss:HQ.sc.miss,hint:HQ.sc.hint,pts:HQ.sc.pts});hqHSave();snd("done")}
+}
+
+/* ----- pages ----- */
+const HQICON=`<svg viewBox="0 0 64 64" class="hzsvg pi hqsvg"><path class="p6" d="M9 33a23 23 0 0 1 46 0" pathLength="100"/><path class="p1" d="M32 31c-5-3.4-11-4.4-17-3.4v17c6-1 12 0 17 3.4z" pathLength="100"/><path class="p5" d="M32 31c5-3.4 11-4.4 17-3.4v17c-6-1-12 0-17 3.4z" pathLength="100"/><path class="p3" d="M21 51l22 9M43 51l-22 9" pathLength="100"/><circle class="p4" cx="9" cy="33" r="2.8"/><circle class="p4" cx="18" cy="15.5" r="2.8"/><circle class="p4" cx="32" cy="9.5" r="2.8"/><circle class="p4" cx="46" cy="15.5" r="2.8"/><circle class="p4" cx="55" cy="33" r="2.8"/></svg>`;
+function hqHero(h,sub){return `<div class="hzhero"><span class="hzic" aria-hidden="true">${HQICON}</span><div><h1>${h}</h1>${sub?`<p class="m">${sub}</p>`:""}</div></div>`}
+function hqHome(){
+ qtLoad();
+ const sel=(k,vals)=>`<select data-hq="${k}">${vals.map(v=>`<option value="${v[0]}"${String(HQS[k])===String(v[0])?" selected":""}>${v[1]}</option>`).join("")}</select>`;
+ const nums=(a,b,f)=>{const o=[];for(let i=a;i<=b;i++)o.push([i,f?f(i):String(i)]);return o};
+ const from=HQS.rt==="juz"?nums(1,30,i=>rtt("ญุซอ์ ","Juz ")+i):HQS.rt==="page"?nums(1,604,i=>rtt("หน้า ","Page ")+i):HQS.rt==="surah"?nums(1,114,i=>`${i}. ${plainAr(QD.n[i-1])}`):[];
+ const segs=hqSegs(),tot=segs.reduce((x,s)=>x+s[1]-s[0]+1,0);
+ const modes=Object.keys(HQM).map(k=>{const m=HQM[k];return `<button class="hqmode" data-act="hqmode" data-v="${k}" aria-pressed="${HQS.mode===k}"><b>${rtt(m.th,m.en)}</b><span>${rtt(m.d[0].replace(/N/g,HQS.n),m.d[1].replace(/N/g,HQS.n))}</span></button>`}).join("");
+ const m=HQM[HQS.mode],last=HQH[HQH.length-1];
+ return hqHero(rtt("ฮะละเกาะฮ์ ทดสอบการท่องจำ","Halaqah: memorisation test"),rtt("ฟังเสียงเชคยาซิร อัดเดาซะรีย์ แล้วท่องต่อจากความจำ จบแล้วเปิดตัวบทตรวจเอง","Hear Sheikh Yasser Al-Dosari, continue from memory, then check yourself against the text"))
+ +`<h2>${rtt("1. รูปแบบการทดสอบ","1. Way of testing")}</h2><div class="hqmodes">${modes}</div>
+ <p class="hqsrc">${rtt(m.src[0],m.src[1])} ${m.ref.map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(" · ")}</p>
+ <h2>${rtt("2. ช่วงที่จะสุ่ม","2. Range")}</h2>
+ <div class="hqr">${sel("rt",[["juz",rtt("ตามญุซอ์","By juz")],["surah",rtt("ตามซูเราะฮ์","By surah")],["page",rtt("ตามหน้า (มุศหัฟมะดีนะฮ์)","By page (Madinah mushaf)")],["chunk",rtt("ก้อนที่ท่องจำ (จากทวนในละหมาด)","My memorised chunks")]])}
+ ${from.length?`<label>${rtt("จาก","From")} ${sel("r1",from)}</label><label>${rtt("ถึง","to")} ${sel("r2",from)}</label>`:""}</div>
+ <p class="m">${hqSegTxt(segs)} · ${tot.toLocaleString()} ${rtt("อายะฮ์","ayahs")}</p>
+ <h2>${rtt("3. ตั้งค่า","3. Settings")}</h2><div class="vset">
+ <label>${HQS.mode==="whole"?rtt("ยืนยันทุกกี่อายะฮ์","Confirm every"):HQS.mode==="turn"?rtt("ผลัดกันครั้งละกี่อายะฮ์","Ayahs per turn"):rtt("ท่องต่อกี่อายะฮ์","Ayahs to continue")} ${sel("n",[[1,"1"],[3,"3"],[5,"5"],[7,"7"],[10,"10"]])}</label>
+ ${HQS.mode==="rand"?`<label>${rtt("จำนวนจุดต่อรอบ","Places per round")} ${sel("q",[[5,"5"],[10,"10"],[15,"15"],[20,"20"]])}</label>`:""}
+ <label>${rtt("เวลาตัดสินใจว่าจำได้ไหม","Time to answer “do you know it?”")} ${sel("t",[[3,rtt("3 วินาที","3 s")],[5,rtt("5 วินาที","5 s")],[8,rtt("8 วินาที","8 s")],[10,rtt("10 วินาที","10 s")],[15,rtt("15 วินาที","15 s")]])}</label></div>
+ <p class="vgo"><button class="vstart" data-act="hqgo"${segs.length&&QT?"":" disabled"}>${QT?rtt("เริ่มฮะละเกาะฮ์","Start"):rtt("กำลังโหลดตัวบท…","Loading the text…")}</button><span class="m">${rtt("ต้องต่ออินเทอร์เน็ตเพื่อฟังเสียงเชค","The sheikh's voice needs the internet")}</span></p>
+ ${last?`<p class="m">${rtt("รอบล่าสุด","Last round")}: ${agoTxt(last.d)} · ${rtt(HQM[last.m].th,HQM[last.m].en)} · ${last.pts} ${rtt("แต้ม","points")} · ${rtt("พลาด","missed")} ${last.miss} · <a class="lnk" href="#/hq/h">${rtt("ดูทั้งหมด","All results")}</a></p>`:""}`;
+}
+function hqSession(){
+ if(!QT){qtLoad();return qtErr?`<p class="miss">${esc(qtErr)}</p>`:`<p class="m vload">${rtt("กำลังโหลดตัวบท…","Loading the text…")}</p>`}
+ if(!HQ)return hqHero(rtt("ยังไม่ได้เริ่มรอบ","No round running"))+`<p class="vgo"><a class="vstart" href="#/hq">${rtt("เลือกช่วงและเริ่ม","Choose a range and start")}</a></p>`;
+ const sc=HQ.sc,done=sc.ok+sc.sm+sc.bad+sc.miss;
+ if(HQ.ph==="end"){const pc=done?Math.round(sc.pts/(done*10)*100):0;
+  return hqHero(rtt("จบรอบฮะละเกาะฮ์","Round finished"),`${rtt(HQM[HQ.mode].th,HQM[HQ.mode].en)} · ${esc(HQ.range)}`)
+  +`<section class="vstat"><div class="vready"><b>${sc.pts}</b><span>${rtt("แต้ม","points")} (${pc}%)</span></div><div class="vnum hq4"><span><b>${sc.ok}</b>${rtt("ถูกหมด","all right")}</span><span><b>${sc.sm}</b>${rtt("ผิดเล็กน้อย","small slips")}</span><span><b>${sc.bad}</b>${rtt("ผิดหลายจุด","many slips")}</span><span class="bad"><b>${sc.miss}</b>${rtt("แต้มพลาด","missed")}</span></div></section>
+  ${HQ.log.length?`<ul class="hqlog">${HQ.log.map(l=>`<li class="r-${l.r}"><span>${l.u?hqAyTxt(l.u[0],l.u[1]):""} ${l.u?sNm(sOf(l.u[0])):""}</span><b>${{ok:rtt("ถูกหมด","all right"),sm:rtt("ผิดเล็กน้อย","small slips"),bad:rtt("ผิดหลายจุด","many slips"),miss:l.to?rtt("หมดเวลา","time out"):rtt("ข้าม","skipped"),stuck:rtt("ติดที่","stuck at")+" "+(l.at!=null?sOf(l.at)+":"+aOf(l.at):"")}[l.r]}</b></li>`).join("")}</ul>`:""}
+  <p class="vgo"><button class="vstart" data-act="hqgo">${rtt("เริ่มรอบใหม่","New round")}</button><a class="lnk" href="#/hq">${rtt("เปลี่ยนช่วง/รูปแบบ","Change range or way")}</a></p>`}
+ const t=HQ.t,u=t.u,head=`<div class="vtop"><span class="m">${HQ.mode==="rand"?`${HQ.done}/${HQS.q}`:hqAyTxt(t.p[0],u?u[1]:t.p[1])}</span><span class="hqsc">${sc.pts} ${rtt("แต้ม","pts")} · ${rtt("พลาด","missed")} ${sc.miss}</span><button data-act="hqstop">${rtt("จบรอบ","End")}</button></div>${haMsg?`<p class="vnote">${esc(haMsg)}</p>`:""}`;
+ const sheikh=(a,b)=>`<section class="vq hqsh"><h2><span class="hqdot${haOn?" on":""}"></span>${haOn?rtt("เชคกำลังอ่าน","The sheikh is reading"):rtt("เชคอ่าน","The sheikh read")} <span class="m">${hqAyTxt(a,b)} ${sNm(sOf(a))}</span></h2>${hqText(a,b,haOn?haCur:-1)}
+  ${haOn?`<p><button data-act="hqskipa">${rtt("ข้ามเสียง","Skip the audio")}</button></p>`:HQ.ph==="listen"&&t.u?`<p class="vgo"><button data-act="hqagain">▶ ${rtt("ฟังเชคอีกครั้ง","Hear again")}</button><button class="vstart" data-act="hqask2">${rtt("พร้อมแล้ว","Ready")}</button></p>`:""}</section>`;
+ if(HQ.ph==="listen"||HQ.ph==="ask")return head+sheikh(t.p[0],t.p[1])+(HQ.ph==="ask"?`<p class="m">${rtt("ตอบในหน้าต่างที่ขึ้นมา","Answer in the pop-up")}</p>`:"");
+ if(HQ.ph==="sheikh-end")return head+sheikh(t.p[0],t.p[1])+`<p class="vgo"><button class="vstart" data-act="hqnext">${rtt("ต่อไป","Next")} →</button></p>`;
+ if(HQ.ph==="recite"){
+  const whole=HQ.mode==="whole",a=whole?HQ.at:u[0],b=whole?Math.min(HQ.at+HQS.n-1,u[1]):u[1];
+  const hint=HQ.hint?`<p class="hqhint" lang="ar" dir="rtl">${QT[HQ.hintG].split("\n").pop().split(" ").slice(0,3).join(" ")} …</p>`:"";
+  const pick=[];for(let g=a;g<=b;g++)pick.push(`<button data-act="hqstuck" data-g="${g}">${aOf(g)}</button>`);
+  return head+`<section class="vq hqrec"><h2><span class="vstep">◉</span>${rtt("ท่องจากความจำ","Recite from memory")}</h2>
+  <p class="hqbig">${hqAyTxt(a,b)} ${sNm(sOf(a))}</p>${whole?`<p class="m">${rtt(`ทั้งซูเราะฮ์ถึงอายะฮ์ ${aOf(u[1])} · ยืนยันทีละ ${HQS.n} อายะฮ์`,`To ayah ${aOf(u[1])}, ${HQS.n} at a time`)}</p>`:""}
+  ${hint}
+  <p class="vgo"><button class="vstart" data-act="hqfin">${whole&&b<u[1]?rtt("ผ่านช่วงนี้ ✓","Passed ✓"):rtt("ท่องจบแล้ว ✓","Finished ✓")}</button><button data-act="hqhint">${rtt("ใบ้คำแรก","First words")}</button></p>
+  <details class="hqstk"><summary>${rtt("ติด / ลืม ที่อายะฮ์…","Stuck at ayah…")}</summary><p class="m">${rtt("เลือกอายะฮ์ที่ติด เชคจะอ่านให้ฟังจากตรงนั้น (นับเป็นแต้มพลาด)","Pick where you stopped; the sheikh reads from there (counts as a miss)")}</p><div class="hqpick">${pick.join("")}</div></details></section>`;
+ }
+ if(HQ.ph==="check"){const a=HQ.chkA,b=HQ.chkB;
+  return head+`<section class="vq"><h2>${rtt("ตรวจกับตัวบท","Check against the text")} <span class="m">${hqAyTxt(a,b)}</span></h2>${hqText(a,b,haOn?haCur:-1)}
+  <p><button class="vpl" data-act="hqhear" data-a="${a}" data-b="${b}">▶ ${rtt("ฟังเชคอ่านส่วนนี้","Hear the sheikh read it")}</button></p>
+  <h2>${rtt("ท่องได้แค่ไหน?","How did it go?")}</h2><div class="hqgr"><button class="g0" data-act="hqgrade" data-k="0">${rtt("ถูกทั้งหมด","All right")}<span>+10</span></button><button class="g1" data-act="hqgrade" data-k="1">${rtt("ผิดเล็กน้อย 1–2 จุด","1–2 slips")}<span>+5</span></button><button class="g2" data-act="hqgrade" data-k="2">${rtt("ผิดหลายจุด","Many slips")}<span>+1</span></button></div>
+  ${HQ.hint?`<p class="m">${rtt("ใช้คำใบ้","Hints used")} ${HQ.hint} ${rtt("ครั้ง (หัก 1 แต้มต่อครั้ง)","(−1 point each)")}</p>`:""}</section>`;
+ }
+ if(HQ.ph==="missed"||HQ.ph==="help"){const a=HQ.ph==="help"?HQ.stuck:u[0],b=HQ.ph==="help"?HQ.helpEnd:u[1];
+  return head+`<section class="vq hqmiss"><h2>${HQ.ph==="help"?rtt("เชคอ่านต่อจากจุดที่ติด","The sheikh reads from where you stopped"):rtt("แต้มพลาด · นี่คือส่วนที่ต้องท่อง","Missed · this is the passage")}</h2>${hqText(a,b,haOn?haCur:-1)}
+  <p class="vgo">${haOn?"":`<button class="vpl" data-act="hqhear" data-a="${a}" data-b="${b}">▶ ${rtt("ฟังเชค","Hear the sheikh")}</button>`}<button class="vstart" data-act="hqafter">${HQ.mode==="whole"&&HQ.ph==="help"&&b<u[1]?rtt("ท่องต่อ","Go on"):rtt("ต่อไป","Next")} →</button></p></section>`;
+ }
+ return head;
+}
+function hqHist(){
+ if(!HQH.length)return hqHero(rtt("ผลย้อนหลัง","Results"),rtt("ยังไม่มีผล","Nothing yet"))+`<p><a class="lnk" href="#/hq">${rtt("เริ่มฮะละเกาะฮ์","Start")}</a></p>`;
+ return hqHero(rtt("ผลย้อนหลัง","Results"))+`<table class="hqt"><thead><tr><th>${rtt("เมื่อ","When")}</th><th>${rtt("รูปแบบ / ช่วง","Way / range")}</th><th>${rtt("แต้ม","Pts")}</th><th>${rtt("ถูกหมด","Right")}</th><th>${rtt("ผิด","Slips")}</th><th>${rtt("พลาด","Missed")}</th></tr></thead><tbody>
+ ${HQH.slice().reverse().map(h=>`<tr><td>${new Date(h.d).toLocaleDateString(lang==="th"?"th-TH":"en-GB",{day:"numeric",month:"short"})}</td><td>${rtt(HQM[h.m].th,HQM[h.m].en)}<br><span class="m">${esc(h.r)}</span></td><td><b>${h.pts}</b>/${h.n*10}</td><td>${h.ok}</td><td>${h.sm+h.bad}</td><td>${h.miss}</td></tr>`).join("")}</tbody></table>
+ <p><button data-act="hqclr">${rtt("ล้างผลย้อนหลัง","Clear results")}</button></p>`;
+}
+function hqPage(h){if(h[1]==="s")return hqSession();if(h[1]==="h")return hqHist();return hqHome()}
+function hqAfterTurn(){            /* after a passage is graded or missed */
+ if(HQ.mode==="whole"&&HQ.t.u&&HQ.ph==="help"&&HQ.helpEnd<HQ.t.u[1]){HQ.at=HQ.helpEnd+1;HQ.hint=0;HQ.ph="recite";haStop();rer();return}
+ haStop();hqTurn();rer();window.scrollTo(0,0);
+}
+function hqAct(a,b){
+ if(a==="hqmode"){HQS.mode=b.dataset.v;hqSave();rer();return true}
+ if(a==="hqgo"){if(!QT){qtLoad();return true}hqStart();if(parse()[1]==="s")rer();else location.hash="#/hq/s";return true}
+ if(!HQ&&a!=="hqclr")return false;
+ if(a==="hqyes"){hqClose();HQ.ph="recite";snd("ok");rer();return true}
+ if(a==="hqno"){hqMiss(false);return true}
+ if(a==="hqagain"){hqClose();HQ.ph="listen";const t=HQ.t;haPlay(hqWithBas(t.p[0],t.p[1]),()=>{if(HQ&&HQ.t===t)hqAsk()});return true}
+ if(a==="hqskipa"){const cb=haCb;haStop();if(cb)cb();else rer();return true}
+ if(a==="hqhint"){const u=HQ.t.u,g=HQ.mode==="whole"?HQ.at:u[0];HQ.hint++;HQ.hintG=g;rer();return true}
+ if(a==="hqfin"){const u=HQ.t.u;HQ.chkA=HQ.mode==="whole"?HQ.at:u[0];HQ.chkB=HQ.mode==="whole"?Math.min(HQ.at+HQS.n-1,u[1]):u[1];HQ.ph="check";rer();return true}
+ if(a==="hqgrade"){hqGrade(+b.dataset.k);hqAfterTurnFromGrade();return true}
+ if(a==="hqask2"){hqAsk();return true}
+ if(a==="hqstuck"){hqStuck(+b.dataset.g);rer();return true}
+ if(a==="hqhear"){haPlay(hqWithBas(+b.dataset.a,+b.dataset.b),()=>rer());rer();return true}
+ if(a==="hqafter"){hqAfterTurn();return true}
+ if(a==="hqnext"){haStop();hqTurn();rer();return true}
+ if(a==="hqstop"){hqEnd();rer();return true}
+ if(a==="hqclr"){if(confirm(rtt("ล้างผลย้อนหลังทั้งหมด?","Clear all results?"))){HQH=[];hqHSave();rer()}return true}
+ return false;
+}
+function hqAfterTurnFromGrade(){
+ if(HQ.mode==="whole"&&HQ.t.u&&HQ.chkB<HQ.t.u[1]){HQ.at=HQ.chkB+1;HQ.hint=0;HQ.ph="recite";haStop();rer();return}
+ haStop();hqTurn();rer();window.scrollTo(0,0);
+}
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.hq;if(!k)return;
+ const v=e.target.value;HQS[k]=k==="rt"||k==="mode"?v:+v;
+ if(k==="rt"){const d={juz:[30,30],surah:[78,114],page:[582,604],chunk:[0,0]}[v];HQS.r1=d[0];HQS.r2=d[1]}
+ hqSave();rer()});
+
 /* ---------- router / render ---------- */
 function parse(){return location.hash.replace(/^#\/?/,"").split("/").map(x=>{try{return decodeURIComponent(x)}catch(e){return x}})}
 function render(scroll){
@@ -5664,17 +6101,18 @@ function render(scroll){
  document.documentElement.lang=lang;
  document.documentElement.dataset.theme=theme;
  document.title=x.title+" · Makharij";
- document.getElementById("t-title").textContent=r==="v"?rtt("คำศัพท์อัลกุรอาน","Quran vocabulary"):r==="hz"?rtt("ทวนอัลกุรอานในละหมาด","Quran revision in prayer"):r==="fx"?rtt("เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"):x.title;
+ document.getElementById("t-title").textContent=r==="hq"?rtt("ฮะละเกาะฮ์","Halaqah"):r==="v"?rtt("คำศัพท์อัลกุรอาน","Quran vocabulary"):r==="hz"?rtt("ทวนอัลกุรอานในละหมาด","Quran revision in prayer"):r==="fx"?rtt("เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"):x.title;
  document.getElementById("b-th").setAttribute("aria-pressed",lang==="th");
  document.getElementById("b-en").setAttribute("aria-pressed",lang==="en");
  document.getElementById("b-theme").textContent=theme==="dark"?x.light:x.dark;
  document.getElementById("b-print").textContent=x.print;
- const prog=r==="rank"?(lastProg||"t"):r==="hz"?"h":r==="fx"?"f":r==="v"?"v":"t";
+ const prog=r==="rank"?(lastProg||"t"):r==="hz"?"h":r==="fx"?"f":r==="v"?"v":r==="hq"?"q":"t";
  if(r!=="v")vaStop();
+ if(r!=="hq"){haStop();hqClose();if(HQ&&HQ.ph==="ask")HQ.ph="listen"}
  document.querySelectorAll("#appsw a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===prog));
  if(lastProg&&prog!==lastProg)progSwitchFx(prog);lastProg=prog;
- const cur=r==="v"?(h[1]==="l"||h[1]==="w"?"vl":h[1]==="o"?"vo":h[1]==="s"?"vs":"v"):r==="fx"?(h[1]==="h"?"fxh":h[1]==="m"?"fxm":"fx"):r==="hz"?(h[1]==="c"?"hzc":h[1]==="s"?"hzs":"hz"):r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":/^(audio|how|mistakes|jabir|media)$/.test(r)?"media":r;
- document.getElementById("nav").innerHTML=(r==="v"?[["v","#/v",rtt("หน้าหลักคำศัพท์","Overview")],["vs","#/v/s",rtt("ทบทวน","Review")],["vl","#/v/l",rtt("คลังคำศัพท์","Word list")],["vo","#/v/o",rtt("ตั้งค่า","Settings")]]:r==="fx"?[["fx","#/fx",rtt("ตรวจครั้งใหม่","New check")],["fxm","#/fx/m",rtt("ประวัติอ่านผิด","Mistake history")],["fxh","#/fx/h",rtt("ผลแต่ละครั้งและจุดอ่อน","Sessions")]]:r==="hz"?[["hz","#/hz",rtt("ตารางวันนี้","Today")],["hzc","#/hz/c",rtt("ก้อนท่องจำ","Chunks")],["hzs","#/hz/s",rtt("ตั้งค่าการทวน","Settings")]]:[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["media","#/media",rtt("คลังสื่อ","Media")],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["progress","#/progress",rtt("ความก้าวหน้า","My progress")+dueBadge()],["rank","#/rank",rtt("อันดับ","Leaderboard")],["sources","#/sources",x.nav.srcs]]).map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
+ const cur=r==="hq"?(h[1]==="s"?"hqs":h[1]==="h"?"hqh":"hq"):r==="v"?(h[1]==="l"||h[1]==="w"?"vl":h[1]==="o"?"vo":h[1]==="s"?"vs":h[1]==="b"?"vb":"v"):r==="fx"?(h[1]==="h"?"fxh":h[1]==="m"?"fxm":"fx"):r==="hz"?(h[1]==="c"?"hzc":h[1]==="s"?"hzs":"hz"):r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":/^(audio|how|mistakes|jabir|media)$/.test(r)?"media":r;
+ document.getElementById("nav").innerHTML=(r==="hq"?[["hq","#/hq",rtt("ตั้งค่ารอบ","Set up")],["hqs","#/hq/s",rtt("ท่อง","Recite")],["hqh","#/hq/h",rtt("ผลย้อนหลัง","Results")]]:r==="v"?[["v","#/v",rtt("หน้าหลักคำศัพท์","Overview")],["vs","#/v/s",rtt("ทบทวน","Review")],["vb","#/v/b","Big Test"],["vl","#/v/l",rtt("คลังคำศัพท์","Word list")],["vo","#/v/o",rtt("ตั้งค่า","Settings")]]:r==="fx"?[["fx","#/fx",rtt("ตรวจครั้งใหม่","New check")],["fxm","#/fx/m",rtt("ประวัติอ่านผิด","Mistake history")],["fxh","#/fx/h",rtt("ผลแต่ละครั้งและจุดอ่อน","Sessions")]]:r==="hz"?[["hz","#/hz",rtt("ตารางวันนี้","Today")],["hzc","#/hz/c",rtt("ก้อนท่องจำ","Chunks")],["hzs","#/hz/s",rtt("ตั้งค่าการทวน","Settings")]]:[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["media","#/media",rtt("คลังสื่อ","Media")],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["progress","#/progress",rtt("ความก้าวหน้า","My progress")+dueBadge()],["rank","#/rank",rtt("อันดับ","Leaderboard")],["sources","#/sources",x.nav.srcs]]).map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
  let html;
  if(r==="l"&&BY[h[1]])html=letterPage(BY[h[1]]);
  else if(r==="compare")html=comparePage(h[1],h[2]);
@@ -5684,6 +6122,7 @@ function render(scroll){
  else if(r==="media"&&BY[h[2]])html=letterMedia(BY[h[2]]);
  else if(r==="rank")html=rankPage();
  else if(r==="v")html=vPage(h);
+ else if(r==="hq")html=hqPage(h);
  else if(r==="fx")html=h[1]==="h"?fxHist(h[2]):h[1]==="m"?fxMistakes():fxNew();
  else if(r==="hz")html=h[1]==="c"?hzChunks():h[1]==="s"?hzSet():hzToday();
  else if(r==="sources")html=sourcesPage();
@@ -5717,6 +6156,7 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||!b.dataset.act)return;
  const a=b.dataset.act;
  if(a.charAt(0)==="v"&&vAct(a,b))return;
+ if(a.slice(0,2)==="hq"&&hqAct(a,b))return;
  if(a==="th"||a==="en"){lang=a;sfLang=null;try{localStorage.setItem("mk-lang",lang)}catch(x){}render(false)}
  else if(a==="theme"){theme=theme==="dark"?"light":"dark";try{localStorage.setItem("mk-theme",theme)}catch(x){}render(false)}
  else if(a==="print"){window.print()}
