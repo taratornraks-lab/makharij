@@ -936,6 +936,18 @@ button.pri{background:var(--accent);color:var(--on);border-color:var(--accent);f
 .fxhow summary{cursor:pointer;color:var(--accent);margin:.3rem 0}.fxhow ol{line-height:1.8;padding-left:1.2rem}
 .fxpre{white-space:pre-wrap;font-size:.75rem;max-height:18rem;overflow:auto;background:var(--bg);border-radius:10px;padding:.6rem;border:1px solid var(--line)}
 .fxsum{padding:.7rem .9rem;border-radius:12px;background:var(--hl)}
+.fxbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(.5rem + env(safe-area-inset-bottom));z-index:26;width:min(44rem,calc(100% - 1rem));display:flex;align-items:center;gap:.45rem;padding:.55rem .7rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(40,10,60,.22);animation:fadein .25s}
+.fxbar .sm{padding:.25rem .45rem;min-width:2.2rem;font-size:.8rem}
+.fxpp{width:2.6rem;height:2.6rem;border-radius:50%;flex:none;padding:0;font-size:1rem;background:var(--accent);color:var(--on);border:0}
+.fxtr{position:relative;flex:1;min-width:6rem;padding-bottom:.55rem}
+#fxseek{width:100%;margin:0;accent-color:var(--accent);height:1.6rem;touch-action:none}
+.fxmks{position:absolute;left:.5rem;right:.5rem;bottom:0;height:.5rem}
+.fxmk{position:absolute;top:0;width:.5rem;height:.5rem;margin-left:-.25rem;padding:0;border:0;border-radius:2px;background:var(--accent);min-width:0;cursor:pointer}
+.fxmk::before{content:"";position:absolute;inset:-.45rem -.3rem}
+.fxmk.k-w{background:#c0392b}.fxmk.k-t{background:#7b3fa0}.fxmk.k-s{background:#d9822b}
+.fxtm{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+body.hasfxbar{padding-bottom:5.5rem}body.hasfxbar #dlp{bottom:6.2rem}
+@media (max-width:520px){.fxbar{flex-wrap:wrap}.fxtr{order:5;flex-basis:100%}.fxtm{margin-left:auto}body.hasfxbar{padding-bottom:8rem}body.hasfxbar #dlp{bottom:8.6rem}}
 .fxaud{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0;background:none;border:0}.fxaud::after{display:none}
 .fxk{display:flex;gap:.35rem;overflow-x:auto;margin:.6rem 0;padding-bottom:.2rem}
 .fxk button{flex:none;border-radius:12px;padding:.4rem .7rem;font-size:.85rem}.fxk button b{font-size:1.05rem;margin-right:.2rem}
@@ -4215,7 +4227,7 @@ function forgetSvg(){
 }
 
 /* ---------- backup ---------- */
-const APP_VER="2026-12-09 v16";
+const APP_VER="2026-12-09 v17";
 const BK_KEYS=["mk-fx","mk-hz","mk-me","mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
 function bkData(){const o={app:"makharij-tajweed",v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.data[k]=v}catch(e){}});return o}
 function bkRestore(o){
@@ -5013,8 +5025,37 @@ const fxSec=t=>{const m=/(\d+):(\d{1,2})(?::(\d{1,2}))?/.exec(t||"");if(!m)retur
 function fxPlay(t){
  if(!fxAudio){alert(rtt("เลือกไฟล์เสียงของคุณก่อน (ปุ่ม “เลือกไฟล์เสียง”) ไฟล์ไม่ถูกส่งไปไหน เล่นในเครื่องนี้เท่านั้น","Choose your recording first."));return}
  const s=fxSec(t);if(s==null)return;try{PL.pause()}catch(e){}
- fxAudio.currentTime=Math.max(0,s-2);fxAudio.play().catch(()=>{});
+ fxAudio.currentTime=Math.max(0,s-2);fxAudio.play().catch(()=>{});fxBarTick();
 }
+/* own-recording player bar (fixed at the bottom, lives outside #app so re-renders never touch it) */
+let fxDrag=false,fxRate=1,fxBarKey="";
+const fxFmt=x=>{x=Math.max(0,Math.floor(x||0));const h=x/3600|0,m=(x%3600)/60|0,s=x%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+function fxBindAudio(){if(fxAudio._b)return;fxAudio._b=1;
+ fxAudio.addEventListener("timeupdate",fxBarTick);fxAudio.addEventListener("play",fxBarTick);fxAudio.addEventListener("pause",fxBarTick);
+ fxAudio.addEventListener("loadedmetadata",()=>{fxBarKey="";fxBarSync()});fxAudio.addEventListener("ended",fxBarTick)}
+function fxBarSess(){const h=parse();if(h[0]!=="fx")return null;if(!h[1]&&fxCur)return fxCur;if(h[1]==="h"&&h[2])return FX.sess.find(x=>x.id===h[2])||null;return null}
+function fxBarSync(){
+ const S=fxAudio&&fxFile?fxBarSess():null;let bar=document.getElementById("fxbar");
+ if(!S){if(bar){bar.remove();document.body.classList.remove("hasfxbar");fxBarKey=""}if(fxAudio&&!fxAudio.paused&&parse()[0]!=="fx")fxAudio.pause();return}
+ const d=isFinite(fxAudio.duration)?fxAudio.duration:0,key=S.id+"|"+fxFile+"|"+d+"|"+lang+"|"+S.E.map(e=>e.ok).join("");
+ if(bar&&key===fxBarKey){fxBarTick();return}
+ fxBarKey=key;
+ const mk=d?S.E.filter(e=>e.ok>=0).map(e=>{const t=fxSec(e.t);if(t==null||t>d)return"";return `<button class="fxmk k-${FXCAT[e.c][2]}" style="left:${(t/d*100).toFixed(2)}%" data-act="fxplay" data-t="${esc(e.t)}" title="${esc(e.t)} ${esc(e.w||"")}" aria-label="${rtt("ไปที่","Go to")} ${esc(e.t)}"></button>`}).join(""):"";
+ if(!bar){bar=document.createElement("div");bar.id="fxbar";bar.className="fxbar";bar.setAttribute("role","region");document.body.appendChild(bar);document.body.classList.add("hasfxbar")}
+ bar.setAttribute("aria-label",rtt("เครื่องเล่นไฟล์เสียงของคุณ","Your recording"));
+ bar.innerHTML=`<button class="fxpp" data-act="fxpp" aria-label="${rtt("เล่น/หยุด","Play/pause")}"></button>
+ <button class="sm" data-act="fxsk" data-v="-5" aria-label="${rtt("ย้อน 5 วินาที","Back 5 s")}">−5</button>
+ <div class="fxtr"><input type="range" id="fxseek" min="0" max="${d||1}" step="0.1" value="0" aria-label="${rtt("ตำแหน่งในไฟล์เสียง","Position")}"><div class="fxmks">${mk}</div></div>
+ <button class="sm" data-act="fxsk" data-v="5" aria-label="${rtt("ไปข้างหน้า 5 วินาที","Forward 5 s")}">+5</button>
+ <span class="fxtm" id="fxtm"></span>
+ <button class="sm fxrt" data-act="fxrt" aria-label="${rtt("ความเร็ว","Speed")}">${fxRate}×</button>`;
+ fxBarTick();
+}
+function fxBarTick(){const bar=document.getElementById("fxbar");if(!bar||!fxAudio)return;
+ const d=isFinite(fxAudio.duration)?fxAudio.duration:0,t=fxAudio.currentTime||0,r=bar.querySelector("#fxseek");
+ if(r&&!fxDrag){r.value=t;r.style.setProperty("--p",(d?t/d*100:0)+"%")}
+ const tm=bar.querySelector("#fxtm");if(tm)tm.textContent=fxFmt(t)+" / "+(d?fxFmt(d):"–:––");
+ const pp=bar.querySelector(".fxpp");if(pp){pp.textContent=fxAudio.paused?"▶":"❚❚";pp.classList.toggle("on",!fxAudio.paused)}}
 function fxStats(sessions){
  const by={},cat={};let n=0;
  sessions.forEach((S,si)=>{const wgt=Math.pow(.8,sessions.length-1-si);S.E.forEach(e=>{if(e.ok<0||e.c==="fluency")return;n++;cat[FXCAT[e.c][2]]=(cat[FXCAT[e.c][2]]||0)+1;
@@ -5071,7 +5112,7 @@ function fxResult(S,fresh){
  <p class="m">${new Date(S.d).toLocaleString(lang==="th"?"th-TH":"en-GB",{dateStyle:"medium",timeStyle:"short"})} · ${r.s1?rangeHtml(gOf(r.s1,r.a1),gOf(r.s2,r.a2)):""}${m.duration?` · ${rtt("ความยาว","length")} ${esc(m.duration)}`:""}${m.audio_quality?` · ${rtt("คุณภาพเสียง","audio")} ${esc(m.audio_quality)}`:""}</p>
  ${S.sum?`<p class="fxsum">${esc(S.sum)}</p>`:""}
  ${S.str.length?`<p class="m">${rtt("จุดที่ทำได้ดี:","Strengths:")} ${S.str.map(esc).join(" · ")}</p>`:""}
- <section class="fxaud"><label class="lnk"><input type="file" accept="audio/*,.m4a,.mp3,.wav,.aac" id="fxfile" hidden>${fxFile?rtt("เปลี่ยนไฟล์เสียง","Change file"):rtt("เลือกไฟล์เสียงของคุณ เพื่อกด ▶ ฟังตรงจุดที่ผิด","Choose your recording to play each mistake")}</label> <span class="m">${fxFile?esc(fxFile):rtt("ไฟล์เล่นในเครื่องนี้เท่านั้น ไม่ถูกส่งไปไหน · เล่นก่อนจุดผิด 2 วินาที","stays on this device · starts 2 s early")}</span></section>
+ <section class="fxaud"><label class="lnk"><input type="file" accept="audio/*,.m4a,.mp3,.wav,.aac" id="fxfile" hidden>${fxFile?rtt("เปลี่ยนไฟล์เสียง","Change file"):rtt("เลือกไฟล์เสียงของคุณ เพื่อกด ▶ ฟังตรงจุดที่ผิด","Choose your recording to play each mistake")}</label> <span class="m">${fxFile?esc(fxFile)+" · "+rtt("ใช้แถบเล่นด้านล่างเลื่อนฟังได้ทั้งไฟล์ ขีดสีบนแถบคือจุดที่ผิด","use the bar at the bottom to scrub; coloured ticks are mistakes"):rtt("ไฟล์เล่นในเครื่องนี้เท่านั้น ไม่ถูกส่งไปไหน · เล่นก่อนจุดผิด 2 วินาที","stays on this device · starts 2 s early")}</span></section>
  <div class="fxk">${`<button data-act="fxf" data-v="all" aria-pressed="${fxFilt==="all"}"><b>${S.E.filter(e=>e.ok>=0).length}</b> ${rtt("ทั้งหมด","All")}</button>`+kinds}</div>
  ${rows?`<ol class="fxl0">${rows}</ol>`:`<p class="muted">${S.E.length?rtt("ไม่มีในหมวดนี้","None in this group"):rtt("ไม่พบข้อผิดพลาด มาชาอัลลอฮ์","No mistakes found, mā shā' Allāh")}</p>`}
  <section><h2>${rtt("ต้องไปเรียนเรื่องไหน","What to study")}</h2>${fxStudy(st,10)}</section>
@@ -5310,7 +5351,7 @@ function render(scroll){
  if(r==="hz"&&hzEdit)hzFormSync();
  if(r==="rank"&&lastR!=="rank"&&!document.getElementById("splash"))rankEnter();lastR=r;
  const rb=document.getElementById("b-rank");if(rb){if(!rb.firstChild)rb.innerHTML=TROPHY;rb.classList.toggle("on",r==="rank")}
- plRefresh();
+ plRefresh();fxBarSync();
  if(r==="settings"&&CAN_CACHE)audioStore().then(x=>{const e=document.getElementById("astore");if(e&&x)e.innerHTML=`🎧 เสียงอาจารย์ที่เก็บไว้ในเครื่อง: <b>${x.n}</b> คลิป · ${mb(x.sz)} MB ${x.n?'<button data-act="aclear">ล้างไฟล์เสียงที่เก็บไว้</button>':""}`});
  if(scroll)window.scrollTo(0,0);
 }
@@ -5371,6 +5412,9 @@ document.addEventListener("click",e=>{
  else if(a==="fxf"){fxFilt=b.dataset.v;rer()}
  else if(a==="fxmf"){fxmFilt=b.dataset.v;rer()}
  else if(a==="fxplay")fxPlay(b.dataset.t);
+ else if(a==="fxpp"&&fxAudio){if(fxAudio.paused){try{PL.pause()}catch(x){}fxAudio.play().catch(()=>{})}else fxAudio.pause()}
+ else if(a==="fxsk"&&fxAudio){const d=isFinite(fxAudio.duration)?fxAudio.duration:1e9;fxAudio.currentTime=Math.min(d,Math.max(0,fxAudio.currentTime+ +b.dataset.v));fxBarTick()}
+ else if(a==="fxrt"&&fxAudio){const R=[1,.75,.5,1.25];fxRate=R[(R.indexOf(fxRate)+1)%R.length];fxAudio.playbackRate=fxRate;b.textContent=fxRate+"×"}
  else if(a==="fxok"){const S=fxCur||FX.sess.find(x=>x.id===(parse()[2]||""));if(S){const E=S.E.find(z=>z.i===+b.dataset.i),v=+b.dataset.v;E.ok=E.ok===v?0:v;if(!fxCur)saveFX();rer()}}
  else if(a==="hzview"){HZ.view=b.dataset.v;saveHZ();rer()}
  else if(a==="hzfi"){hzFi+=+b.dataset.v;rer()}
@@ -5444,9 +5488,10 @@ document.addEventListener("click",e=>{
  else if(a==="sfx"){sfAnd.clear();rer()}
  else if(a==="cswap"){location.hash=`#/compare/${document.getElementById("cb").value}/${document.getElementById("ca").value}`}
 });
-document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("cps")){const id=e.target.dataset.id,v=+e.target.value;if(id===plId){try{PL.currentTime=v}catch(x){}ui()}return}if(e.target.id==="spass"){document.getElementById("spv").textContent=e.target.value+"%";return}if(e.target.id==="auq"){auQ=e.target.value;document.getElementById("aulist").innerHTML=auList(parse()[1]);return}if(e.target.id==="tempo"){tempo=+e.target.value;document.getElementById("tempo-v").textContent=(tempo/1000).toFixed(2);return}if(e.target.id==="q"){q=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}});
+document.addEventListener("input",e=>{if(e.target.id==="fxseek"&&fxAudio){fxDrag=true;const v=+e.target.value;try{fxAudio.currentTime=v}catch(x){}const d=+e.target.max||1;e.target.style.setProperty("--p",v/d*100+"%");const tm=document.getElementById("fxtm");if(tm)tm.textContent=fxFmt(v)+" / "+fxFmt(isFinite(fxAudio.duration)?fxAudio.duration:0);return}if(e.target.classList&&e.target.classList.contains("cps")){const id=e.target.dataset.id,v=+e.target.value;if(id===plId){try{PL.currentTime=v}catch(x){}ui()}return}if(e.target.id==="spass"){document.getElementById("spv").textContent=e.target.value+"%";return}if(e.target.id==="auq"){auQ=e.target.value;document.getElementById("aulist").innerHTML=auList(parse()[1]);return}if(e.target.id==="tempo"){tempo=+e.target.value;document.getElementById("tempo-v").textContent=(tempo/1000).toFixed(2);return}if(e.target.id==="q"){q=e.target.value;document.getElementById("grid").innerHTML=gridHtml()}});
 document.addEventListener("change",e=>{
- if(e.target.id==="fxfile"&&e.target.files&&e.target.files[0]){const f=e.target.files[0];if(fxUrl)URL.revokeObjectURL(fxUrl);fxUrl=URL.createObjectURL(f);fxAudio=fxAudio||new Audio();fxAudio.src=fxUrl;fxFile=f.name;rer();return}
+ if(e.target.id==="fxseek"){fxDrag=false;fxBarTick();return}
+ if(e.target.id==="fxfile"&&e.target.files&&e.target.files[0]){const f=e.target.files[0];if(fxUrl)URL.revokeObjectURL(fxUrl);fxUrl=URL.createObjectURL(f);fxAudio=fxAudio||new Audio();fxBindAudio();fxAudio.playbackRate=fxRate;fxAudio.src=fxUrl;fxFile=f.name;fxBarKey="";rer();return}
  if(/^f[sa][12]$/.test(e.target.id)||e.target.id==="fwho"){const g=id=>document.getElementById(id);const s1=+g("fs1").value;if(e.target.id==="fs1"){g("fa1").innerHTML=ayOpts(s1,1);if(+g("fs2").value<s1){g("fs2").value=s1}}
   const s2=+g("fs2").value;if(e.target.id==="fs2"||e.target.id==="fs1")g("fa2").innerHTML=ayOpts(s2,QD.c[s2-1]);
   FX.draft={s1,a1:+g("fa1").value,s2,a2:+g("fa2").value,who:g("fwho").value.trim()};saveFX();const pre=g("fxpre");if(pre)pre.textContent=fxPrompt();return}
