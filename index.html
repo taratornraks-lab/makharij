@@ -952,11 +952,51 @@ button.pri{background:var(--accent);color:var(--on);border-color:var(--accent);f
 .fxv{display:flex;gap:.3rem;margin-top:.3rem}.fxv button.on{background:var(--ink);color:var(--bg)}
 .fxst{line-height:1.6;padding-left:1.2rem}.fxst li{margin:.35rem 0}.fxst .qcta{margin-left:.3rem;font-size:.8rem}
 .fxhl{list-style:none;padding:0;display:grid;gap:.4rem}.fxhl li{padding:.55rem .8rem;border:1px solid var(--line);border-radius:12px;display:grid;gap:.1rem}
+/* leaderboard button, top right */
+header.bar{position:sticky}
+.rkbtn{position:absolute;top:.45rem;right:.6rem;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;color:#2a0e3a;background:radial-gradient(circle at 35% 30%,#fff3cf,#f5d68c 45%,#c99a3c);box-shadow:0 0 0 2px rgba(255,248,232,.35),0 4px 14px rgba(0,0,0,.3),0 0 18px rgba(245,214,140,.45);z-index:3;animation:rkpulse 3.2s ease-in-out infinite}
+.rkbtn svg{width:1.7rem;height:1.7rem}.rkbtn .pi path{stroke-width:3.2}.rkbtn .pi .p6,.rkbtn .pi .p5{opacity:.85}.rkbtn .pi .p4{fill:#2a0e3a}
+.rkbtn.on{box-shadow:0 0 0 3px #fff8e8,0 0 22px rgba(245,214,140,.8)}
+@keyframes rkpulse{50%{box-shadow:0 0 0 2px rgba(255,248,232,.35),0 4px 14px rgba(0,0,0,.3),0 0 28px rgba(245,214,140,.8)}}
+header.bar .brand{padding-right:3rem}
+@media (prefers-reduced-motion:reduce){.rkbtn{animation:none}}
+.tjsvg .tjl{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:21px;fill:#f5d68c;stroke:none;opacity:0}
+#pgsw.run .tjl{animation:spfade .8s 1.1s forwards}
+.trsvg .p4{fill:#deb862}
+.rkhero{display:flex;gap:1rem;align-items:center}.rkhero h1::after{display:none}.rkic{flex:none;width:64px;height:64px;color:var(--accent)}
+.lbtop{position:relative;overflow:hidden;border-radius:22px;padding:1.1rem 1.1rem 1rem;margin:1rem 0;color:#fff8e8;background:radial-gradient(circle at 85% 10%,rgba(245,214,140,.35),transparent 45%),linear-gradient(150deg,#5e2a73,#2a0e3a);box-shadow:0 10px 30px rgba(42,14,58,.35)}
+.lbtop::after{content:"";position:absolute;right:-40px;bottom:-40px;width:170px;height:170px;background:#f5d68c;opacity:.08;-webkit-mask:url(img/o-mandala.png) center/contain no-repeat;mask:url(img/o-mandala.png) center/contain no-repeat}
+.lbtoph{display:flex;gap:.9rem;align-items:center}.lbtoph h2{margin:.1rem 0;color:#fff;font-size:1.35rem}.lbtoph small{color:#f5d68c;letter-spacing:.03em}.lbtoph .m{color:#e9d7f0}
+.lbcrown{flex:none;width:58px;height:58px;color:#f5d68c;filter:drop-shadow(0 0 10px rgba(245,214,140,.6))}
+.lbtq{margin:.8rem 0 .3rem;font-size:.85rem;color:#f5d68c}
+.lbtop .pgb{background:rgba(255,255,255,.15)}.lbtop .pgb i{background:linear-gradient(90deg,#c99a3c,#f5d68c)}.lbtop .pgn{color:#fff8e8}.lbtop .pglast{color:#fff8e8}.lbtop .pglast .m{color:#d9c3e3}
+.pgx{display:grid;gap:.35rem;margin:.5rem 0}.pgx.big{gap:.5rem}
+.pg1{display:grid;grid-template-columns:8.5rem 1fr;gap:.6rem;align-items:center;font-size:.85rem}
+.pgb{height:.45rem;border-radius:999px;background:var(--line);overflow:hidden}.pgb i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.pglast{margin:.4rem 0 0;font-size:.9rem}
+.lbpp{display:block;color:var(--muted);font-weight:400;font-size:.72rem}
+.lbav{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--hl);color:var(--accent);font-weight:700}
+.lbmen>div{display:grid}.lbmen>div .m{font-size:.8rem}
+.lbjoin .sw2{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0}.lbjoin input#lbn{font:inherit;padding:.35rem .55rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pi rect{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round}
+.qay{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.45rem;line-height:2.3;margin:.4rem 0;text-align:right}
+.qay mark{background:color-mix(in srgb,var(--bad) 22%,transparent);color:inherit;border-radius:6px;padding:0 .15rem;box-shadow:inset 0 -2px 0 var(--bad)}
+.qay mark.k-t{background:color-mix(in srgb,var(--accent) 20%,transparent);box-shadow:inset 0 -2px 0 var(--accent)}
+.qay mark.k-s{background:color-mix(in srgb,#c9842b 22%,transparent);box-shadow:inset 0 -2px 0 #c9842b}
+.qay sup{font-family:inherit;font-size:.55em;color:var(--bad);margin-left:.1rem}
+.qan{color:var(--accent);font-size:.9em}
+.fxms{margin:1.2rem 0 .4rem;color:var(--accent);font-size:1.15rem}.fxms .ar{font-size:1.3rem}
+.fxma{border:1px solid var(--line);border-radius:14px;padding:.6rem .8rem;margin:.5rem 0;background:var(--panel)}
+.fxmh{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.fxmu{margin:.2rem 0 0;padding-left:1rem;font-size:.88rem;line-height:1.7}.fxmu .ar{font-size:1.1rem}
+.fxtag.k-w{background:color-mix(in srgb,var(--bad) 15%,var(--panel))}.fxtag.k-t{background:var(--hl)}.fxtag.k-s{background:color-mix(in srgb,#c9842b 18%,var(--panel))}
+.fxtw{line-height:2;padding-left:1.3rem}.fxtw .ar{font-size:1.25rem}
 </style>
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="#/" id="t-title"></a>
+  <a class="rkbtn" id="b-rank" href="#/rank" title="อันดับผู้ทบทวน / Leaderboard" aria-label="อันดับผู้ทบทวน"></a>
   <div class="appsw" id="appsw" role="group" aria-label="program"><a href="#/" data-p="t">ตัจญ์วีด</a><a href="#/hz" data-p="h">ทวนในละหมาด</a><a href="#/fx" data-p="f">เรียนแก้</a></div>
   <nav id="nav" aria-label="main"></nav>
   <div class="ctl">
@@ -3911,7 +3951,7 @@ function finishTQ(){
  TQS[tq.t]=TQS[tq.t]||{};
  if(pct>(TQS[tq.t][tq.lv]||0))TQS[tq.t][tq.lv]=pct;
  saveTQ();TQH.push({t:tq.t,lv:tq.lv,p:pct,d:Date.now()});saveTQH();syncProgress();setTimeout(()=>snd(pct>=SET.pass?"done":"no"),150);
- if(FB_ON&&ME.name&&LVI(tq.lv)>=LVI(LB_LV))setTimeout(()=>lbPush().catch(()=>{}),0);
+ if(FB_ON&&ME.joined&&LVI(tq.lv)>=LVI(LB_LV))setTimeout(()=>lbPush().catch(()=>{}),0);
 }
 
 /* quiz call-to-action used on lesson pages */
@@ -4175,7 +4215,7 @@ function forgetSvg(){
 }
 
 /* ---------- backup ---------- */
-const APP_VER="2026-12-09 v15b";
+const APP_VER="2026-12-09 v16";
 const BK_KEYS=["mk-fx","mk-hz","mk-me","mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
 function bkData(){const o={app:"makharij-tajweed",v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.data[k]=v}catch(e){}});return o}
 function bkRestore(o){
@@ -4328,7 +4368,7 @@ async function audioStore(){
 /* ---------- keep everything on this device ---------- */
 const SWCACHE="tajweed-v5";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./audio/manifest.js","./icons/icon-192.png","./icons/icon-512.png","./icons/apple-touch-icon.png","./icons/madrasah-logo.png",
- "./img/bg.jpg","./img/bg-g.jpg","./img/o-arch.png","./img/o-corner.png","./img/o-star8.png","./img/o-moon.png","./img/o-book.png","./img/o-fleur.png","./img/o-mandala.png","./img/o-swirl.png","./img/o-cal1.png","./img/o-plaque.png"];
+ "./img/bg.jpg","./img/bg-g.jpg","./img/o-arch.png","./img/o-corner.png","./img/o-star8.png","./img/o-moon.png","./img/o-book.png","./img/o-fleur.png","./img/o-mandala.png","./img/o-swirl.png","./img/o-cal1.png","./img/o-plaque.png","./data/quran-uthmani.json"];
 let BULK=false,bulkScanned=false,bulkWasDone=null;
 function bulkStat(){
  let ok=0,act=0,got=0,tot=0;
@@ -4381,6 +4421,7 @@ const FB_ON=!!(FB.apiKey&&FB.projectId);
 const LB_PASS=70,LB_LV="m";              /* the leaderboard rule: medium or hard, 70% or more */
 let ME={name:"",uid:"",tok:"",rt:"",exp:0};
 try{Object.assign(ME,JSON.parse(localStorage.getItem("mk-me")||"{}"))}catch(e){}
+if(ME.name&&ME.joined===undefined){ME.joined=true;ME.anon=false}
 const saveME=()=>{try{localStorage.setItem("mk-me",JSON.stringify(ME))}catch(e){}};
 const lbEligible=()=>SET.pass>=LB_PASS;
 function lbItems(){   /* [weight, last pass (minutes since 1970), memory strength in days] per topic */
@@ -4404,22 +4445,15 @@ async function fbAuth(){
  ME.tok=j.idToken;ME.rt=j.refreshToken;ME.uid=j.localId;ME.exp=Date.now()+(+j.expiresIn)*1000;saveME();return ME.tok;
 }
 const FSURL=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/lb`;
-async function lbPush(){
- if(!FB_ON||!ME.name)return;
- const tok=await fbAuth();
- const body={fields:{name:{stringValue:ME.name.slice(0,30)},ok:{booleanValue:lbEligible()},items:{stringValue:JSON.stringify(lbItems().slice(0,300))},upd:{integerValue:String(Date.now())}}};
- const r=await fetch(`${FSURL()}/${ME.uid}?key=${FB.apiKey}`,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify(body)});
- if(!r.ok)throw new Error("save "+r.status);
-}
 let LBD=null,LBE="",lbBusy=false,lbT=0;
 async function lbLoad(){
  if(!FB_ON||lbBusy)return;lbBusy=true;LBE="";
  try{
-  if(ME.name)await lbPush().catch(e=>{LBE=rtt("ส่งคะแนนไม่สำเร็จ: ","Could not send your score: ")+e.message});
+  if(ME.joined)await lbPush().catch(e=>{LBE=rtt("ส่งคะแนนไม่สำเร็จ: ","Could not send your score: ")+e.message});
   const out=[];let pt="";
   do{const r=await fetch(`${FSURL()}?key=${FB.apiKey}&pageSize=300${pt?"&pageToken="+encodeURIComponent(pt):""}`);if(!r.ok)throw new Error("read "+r.status);
-   const j=await r.json();(j.documents||[]).forEach(d=>{const f=d.fields||{};let it=[];try{it=JSON.parse((f.items||{}).stringValue||"[]")}catch(e){}
-    out.push({uid:d.name.split("/").pop(),name:(f.name||{}).stringValue||"?",ok:!!(f.ok||{}).booleanValue,items:it,upd:+((f.upd||{}).integerValue||0)})});
+   const j=await r.json();(j.documents||[]).forEach(d=>{const f=d.fields||{},it=lbParseItems((f.items||{}).stringValue);
+    out.push({uid:d.name.split("/").pop(),name:(f.name||{}).stringValue||"?",ok:!!(f.ok||{}).booleanValue,items:it.i,p:it.p,upd:+((f.upd||{}).integerValue||0)})});
    pt=j.nextPageToken||""}while(pt&&out.length<3000);
   LBD=out;lbT=Date.now();
  }catch(e){LBE=rtt("โหลดอันดับไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่ ","Could not load the leaderboard. ")+"("+e.message+")"}
@@ -4433,18 +4467,54 @@ function lbRules(short){
  <li>${rtt("แต่ละหัวข้อได้ 20 คะแนน (กลาง) หรือ 30 คะแนน (ยาก) คูณด้วยความจำที่เหลืออยู่ตามกราฟความลืม คะแนนจึง<b>ค่อย ๆ ลดลงเองถ้าไม่กลับมาทวน</b> ทวนผ่านอีกครั้งในวันใหม่ ความจำจะทนนานขึ้นเท่าตัว","Each topic gives 20 (medium) or 30 (hard) points times the memory left on the forgetting curve, so points fade unless you review. Passing again on a new day doubles how long memory lasts.")}</li>
  <li>${rtt("ชื่อผูกกับเครื่องนี้ ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง จะเป็นรายชื่อใหม่ (ย้ายความก้าวหน้าได้ด้วยรหัสสำรองในหน้าความก้าวหน้า)","Your name belongs to this device.")}</li></ol></section>`;
 }
+/* what someone has studied (sent with the score): topics passed at leaderboard level, by kind, and the latest one */
+function lbProg(){
+ const seen=new Set();let last=null;
+ TQH.forEach(h=>{if(h.p<LB_PASS||LVI(h.lv)<LVI(LB_LV))return;seen.add(h.t);if(!last||h.d>=last.d)last=h});
+ const c=k=>[...seen].filter(t=>t.indexOf(k+":")===0).length;
+ return {s:c("sifa"),r:c("rule"),l:c("letter"),t:last?tname(last.t):"",d:last?Math.round(last.d/6e4):0};
+}
+const LBTOT=()=>({s:SIF.length,r:RULES.length,l:LET.length});
+const anonName=uid=>rtt("นิรนาม ","Anonymous ")+String(uid||"").replace(/[^A-Za-z0-9]/g,"").slice(-4).toUpperCase();
+const myLbName=()=>ME.anon!==false?anonName(ME.uid||"x"):(ME.name||anonName(ME.uid));
+async function lbPush(){
+ if(!FB_ON||!ME.joined)return;
+ const tok=await fbAuth();
+ const body={fields:{name:{stringValue:myLbName().slice(0,30)},ok:{booleanValue:lbEligible()},items:{stringValue:JSON.stringify({i:lbItems().slice(0,300),p:lbProg()})},upd:{integerValue:String(Date.now())}}};
+ const r=await fetch(`${FSURL()}/${ME.uid}?key=${FB.apiKey}`,{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error("save "+r.status);
+}
+function lbParseItems(str){let v=[];try{v=JSON.parse(str||"[]")}catch(e){}return Array.isArray(v)?{i:v,p:null}:{i:v.i||[],p:v.p||null}}
+function progLine(p,big){
+ if(!p)return big?`<p class="m">${rtt("ยังไม่มีข้อมูลความคืบหน้า","No progress details yet")}</p>`:"";
+ const T=LBTOT(),bar=(n,t,lab)=>`<span class="pg1"><span class="pgn">${lab} <b>${n}</b>/${t}</span><span class="pgb"><i style="width:${Math.round(n/t*100)}%"></i></span></span>`;
+ return `<div class="pgx${big?" big":""}">${bar(p.s,T.s,rtt("ซีฟาต","Sifat"))}${bar(p.r,T.r,rtt("หลักตัจญ์วีด","Rules"))}${bar(p.l,T.l,rtt("อักษร","Letters"))}</div>${p.t?`<p class="pglast">${rtt("ล่าสุดเรียน:","Latest:")} <b>${esc(p.t)}</b>${p.d?` <span class="m">· ${agoTxt(p.d*6e4)}</span>`:""}</p>`:""}`;
+}
+function agoTxt(t){const m=Math.max(0,(Date.now()-t)/6e4);if(m<60)return rtt(`${Math.round(m)} นาทีที่แล้ว`,`${Math.round(m)} min ago`);const h=m/60;if(h<24)return rtt(`${Math.round(h)} ชั่วโมงที่แล้ว`,`${Math.round(h)} h ago`);return rtt(`${Math.round(h/24)} วันที่แล้ว`,`${Math.round(h/24)} days ago`)}
+const TROPHY=`<svg viewBox="0 0 64 64" class="hzsvg pi trsvg"><path class="p1" d="M20 8h24v14c0 9-5 16-12 17c-7-1-12-8-12-17z" pathLength="100"/><path class="p5" d="M20 13H11c0 9 4 14 10 15M44 13h9c0 9-4 14-10 15" pathLength="100"/><path class="p3" d="M32 39v8M24 55h16M26 47h12l2 8H24z" pathLength="100"/><path class="p6" d="M15 42c-4-3-6-8-5-13M49 42c4-3 6-8 5-13M12 35c-2 0-4-1-5-3M52 35c2 0 4-1 5-3" pathLength="100"/><path class="p4" d="M32 14l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z"/></svg>`;
 function rankPage(){
- const mine=lbScore(lbItems()),ok=lbEligible();
- const head=`<h1>${rtt("อันดับผู้ทบทวน","Leaderboard")}</h1><p class="muted">${rtt("แข่งกันในความดี ไม่ใช่เพื่อเหนือกว่าใคร","Compete in good deeds, not to rise above anyone.")} <button class="lnk sm" data-act="niy">${rtt("อ่านเตือนใจอีกครั้ง","Read the reminder again")}</button></p>`;
- const meBox=`<section class="lbme"><div class="lbmen">${ME.name?`<b>${esc(ME.name)}</b> <button class="lnk sm" data-act="lbedit">${rtt("เปลี่ยนชื่อ","Rename")}</button>`:`<label>${rtt("ตั้งชื่อที่จะแสดงในอันดับ","Your display name")} <input id="lbn" maxlength="30" placeholder="${rtt("เช่น อับดุลลอฮ์ ม.3","e.g. Abdullah")}" value=""></label> <button data-act="lbname">${rtt("บันทึก","Save")}</button>`}</div>
- <div class="kpis"><div class="kpi"><b>${mine.pts}</b><span>${rtt("คะแนนตอนนี้","points now")}</span></div><div class="kpi"><b>${mine.n}</b><span>${rtt("หัวข้อที่นับ","topics counted")}</span></div><div class="kpi"><b>${mine.mem}%</b><span>${rtt("ความจำเฉลี่ย","avg memory")}</span></div></div>
- ${ok?"":`<p class="lbwarn">${rtt(`ตอนนี้ตั้งเกณฑ์ผ่านไว้ ${SET.pass}% ซึ่งต่ำกว่ากติกา (${LB_PASS}%) ชื่อจึงไม่ขึ้นอันดับ`,`Your pass mark (${SET.pass}%) is below ${LB_PASS}%, so you are hidden.`)} <button data-act="lbfix">${rtt(`ปรับเป็น ${LB_PASS}%`,`Set to ${LB_PASS}%`)}</button></p>`}</section>`;
- if(!FB_ON)return head+meBox+`<section class="lbnone"><h2>${rtt("ยังไม่ได้เชื่อมอันดับรวม","Not connected yet")}</h2><p>${rtt("ผู้ดูแลเว็บต้องเชื่อม Firebase (ฟรี) ก่อน อันดับของทุกคนจึงจะมารวมกันได้ ดูวิธีในไฟล์ FIREBASE_SETUP.md ระหว่างนี้คะแนนของคุณด้านบนยังคำนวณให้ดูได้","The site owner needs to connect Firebase (free) first; see FIREBASE_SETUP.md. Your own points above still work.")}</p></section>`+lbRules();
- if(!LBD&&!LBE){if(!lbBusy)setTimeout(lbLoad,0);return head+meBox+`<p class="muted lbload">${rtt("กำลังโหลดอันดับ…","Loading…")}</p>`+lbRules()}
+ const mine=lbScore(lbItems()),ok=lbEligible(),pm=lbProg();
+ const head=`<div class="rkhero"><span class="rkic" aria-hidden="true">${TROPHY}</span><div><h1>${rtt("อันดับผู้ทบทวน","Leaderboard")}</h1><p class="muted">${rtt("แข่งกันในความดี ไม่ใช่เพื่อเหนือกว่าใคร","Compete in good, not to rise above anyone.")} <button class="lnk sm" data-act="niy">${rtt("อ่านเตือนใจอีกครั้ง","Read the reminder")}</button></p></div></div>`;
+ const anon=ME.anon!==false;
+ const join=ME.joined?`<div class="lbmen"><span class="lbav">${anon?"?":esc((ME.name||"?").slice(0,1))}</span><div><b>${esc(myLbName())}</b><span class="m">${anon?rtt("แสดงแบบนิรนาม · คนอื่นเห็นแค่ความคืบหน้า ไม่เห็นชื่อ","Shown anonymously"):rtt("แสดงชื่อจริง","Shown by name")}</span></div>
+  <button class="lnk sm" data-act="lbanon">${anon?rtt("แสดงชื่อแทน","Show my name"):rtt("ซ่อนชื่อ (แนะนำ)","Hide my name (recommended)")}</button>${anon?"":`<button class="lnk sm" data-act="lbedit">${rtt("เปลี่ยนชื่อ","Rename")}</button>`}</div>`
+  :`<div class="lbjoin"><p>${rtt("เข้าร่วมอันดับ เลือกได้ว่าจะแสดงชื่อหรือไม่","Join the board")}</p>
+  <label class="sw2"><input type="radio" name="lbm" value="anon" checked> <b>${rtt("นิรนาม (แนะนำ)","Anonymous (recommended)")}</b> <span class="m">${rtt("คนอื่นเห็นความคืบหน้า แต่ไม่เห็นชื่อ ช่วยรักษาเจตนาไม่ให้โอ้อวด","others see progress, not your name")}</span></label>
+  <label class="sw2"><input type="radio" name="lbm" value="name"> ${rtt("แสดงชื่อ","Show a name")} <input id="lbn" maxlength="30" placeholder="${rtt("ชื่อที่จะแสดง","display name")}"></label>
+  <p><button class="pri" data-act="lbjoin">${rtt("เข้าร่วม","Join")}</button></p></div>`;
+ const meBox=`<section class="lbme">${join}
+ <div class="kpis"><div class="kpi"><b>${mine.pts}</b><span>${rtt("คะแนนตอนนี้","points now")}</span></div><div class="kpi"><b>${mine.n}</b><span>${rtt("หัวข้อที่นับ","topics")}</span></div><div class="kpi"><b>${mine.mem}%</b><span>${rtt("ความจำเฉลี่ย","avg memory")}</span></div></div>
+ ${progLine(pm,false)}
+ ${ok?"":`<p class="lbwarn">${rtt(`ตอนนี้ตั้งเกณฑ์ผ่านไว้ ${SET.pass}% ซึ่งต่ำกว่ากติกา (${LB_PASS}%) จึงไม่ขึ้นอันดับ`,`Pass mark below ${LB_PASS}%: hidden.`)} <button data-act="lbfix">${rtt(`ปรับเป็น ${LB_PASS}%`,`Set ${LB_PASS}%`)}</button></p>`}</section>`;
+ if(!FB_ON)return head+meBox+`<section class="lbnone"><h2>${rtt("ยังไม่ได้เชื่อมอันดับรวม","Not connected")}</h2></section>`+lbRules();
+ if(!LBD&&!LBE){if(!lbBusy)setTimeout(lbLoad,0);return head+`<p class="muted lbload">${rtt("กำลังโหลดอันดับ…","Loading…")}</p>`+meBox+lbRules()}
  if(!lbBusy&&Date.now()-lbT>60000)setTimeout(lbLoad,0);
- const rows=(LBD||[]).filter(u=>u.ok).map(u=>Object.assign({me:u.uid===ME.uid},lbScore(u.items),{name:u.name})).filter(u=>u.n>0||u.me).sort((a,b)=>b.pts-a.pts||b.mem-a.mem);
- const list=rows.length?`<ol class="lbl">${rows.slice(0,100).map((u,i)=>`<li class="${u.me?"me":""}${i<3?" top t"+(i+1):""}"><span class="lbi">${i+1}</span><span class="lbn">${esc(u.name)}${u.me?` <small>(${rtt("คุณ","you")})</small>`:""}</span><span class="lbbar"><i style="width:${Math.max(2,Math.round(u.pts/(rows[0].pts||1)*100))}%"></i></span><span class="lbp"><b>${u.pts}</b><small>${u.n} ${rtt("หัวข้อ","topics")} · ${rtt("จำ","mem")} ${u.mem}%</small></span></li>`).join("")}</ol>`:`<p class="muted">${rtt("ยังไม่มีใครในอันดับ เริ่มจากทำแบบทดสอบระดับกลางให้ผ่าน","No one yet.")}</p>`;
- return head+meBox+(LBE?`<p class="lbwarn">${esc(LBE)}</p>`:"")+`<section><div class="lbhd"><h2>${rtt("อันดับตอนนี้","Standings")}</h2><button class="lnk sm" data-act="lbreload"${lbBusy?" disabled":""}>${lbBusy?rtt("กำลังโหลด…","Loading…"):rtt("โหลดใหม่","Reload")}</button></div>${list}</section>`+lbRules();
+ const rows=(LBD||[]).filter(u=>u.ok).map(u=>Object.assign({me:u.uid===ME.uid,p:u.p},lbScore(u.items),{name:u.name})).filter(u=>u.n>0||u.me).sort((a,b)=>b.pts-a.pts||b.mem-a.mem);
+ const top=rows[0];
+ const crown=top?`<section class="lbtop"><div class="lbtoph"><span class="lbcrown">${TROPHY}</span><div><small>${rtt("อันดับ 1 ตอนนี้","Number 1 right now")}</small><h2>${esc(top.name)}${top.me?` <small>(${rtt("คุณ","you")})</small>`:""}</h2><span class="m">${top.pts} ${rtt("คะแนน","pts")} · ${top.n} ${rtt("หัวข้อ","topics")} · ${rtt("ความจำเฉลี่ย","memory")} ${top.mem}%</span></div></div>
+  <p class="lbtq">${rtt("เขาเรียนไปถึงไหนแล้ว","How far they have come")}</p>${progLine(top.p,true)}</section>`:"";
+ const list=rows.length?`<ol class="lbl">${rows.slice(0,100).map((u,i)=>`<li class="${u.me?"me":""}${i<3?" top t"+(i+1):""}"><span class="lbi">${i+1}</span><span class="lbn">${esc(u.name)}${u.me?` <small>(${rtt("คุณ","you")})</small>`:""}${u.p?`<small class="lbpp">${rtt("ซีฟาต","S")} ${u.p.s} · ${rtt("หลัก","R")} ${u.p.r} · ${rtt("อักษร","L")} ${u.p.l}</small>`:""}</span><span class="lbbar"><i style="width:${Math.max(2,Math.round(u.pts/(rows[0].pts||1)*100))}%"></i></span><span class="lbp"><b>${u.pts}</b><small>${rtt("จำ","mem")} ${u.mem}%</small></span></li>`).join("")}</ol>`:`<p class="muted">${rtt("ยังไม่มีใครในอันดับ เริ่มจากทำแบบทดสอบระดับกลางให้ผ่าน","No one yet.")}</p>`;
+ return head+crown+(LBE?`<p class="lbwarn">${esc(LBE)}</p>`:"")+`<section><div class="lbhd"><h2>${rtt("อันดับทั้งหมด","Standings")}</h2><button class="lnk sm" data-act="lbreload"${lbBusy?" disabled":""}>${lbBusy?rtt("กำลังโหลด…","Loading…"):rtt("โหลดใหม่","Reload")}</button></div>${list}</section>`+meBox+lbRules();
 }
 
 /* intention reminder before the leaderboard (animated, like the welcome screen) */
@@ -4783,9 +4853,10 @@ const FXICON=`<svg viewBox="0 0 64 64" class="hzsvg pi fxsvg">
  <path class="p3" d="M41 41l16 16" pathLength="100"/>
  <g class="fxw2"><path d="M14 27v0"/><path d="M18 23v8"/><path d="M22 19v16"/><path d="M26 22v10"/><path class="bad" d="M30 16v22"/><path d="M34 21v12"/><path d="M38 25v4"/></g>
  <path class="p4c" d="M44 10l4 4 8-9" pathLength="100"/></svg>`;
-const PROGS={t:{name:"ตัจญ์วีด",en:"Tajweed",href:"#/"},h:{name:"ทวนในละหมาด",en:"Revise in prayer",href:"#/hz",icon:()=>HZICON,title:["ทวนอัลกุรอานในละหมาด","Revision in prayer"]},f:{name:"เรียนแก้",en:"Fix mistakes",href:"#/fx",icon:()=>FXICON,title:["เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"]}};
+const TJICON=`<svg viewBox="0 0 64 64" class="hzsvg pi tjsvg"><rect class="p1" x="16" y="16" width="32" height="32" pathLength="100"/><rect class="p5" x="16" y="16" width="32" height="32" transform="rotate(45 32 32)" pathLength="100"/><circle class="p3" cx="32" cy="32" r="13.5" pathLength="100"/><text class="tjl" x="32" y="40" text-anchor="middle">ض</text></svg>`;
+const PROGS={t:{name:"ตัจญ์วีด",en:"Tajweed",href:"#/",icon:()=>TJICON,title:["ตัจญ์วีด · มัครอจญ์และซีฟาต","Tajweed · makharij and sifat"]},r:{icon:()=>TROPHY,title:["อันดับผู้ทบทวน","Leaderboard"]},h:{name:"ทวนในละหมาด",en:"Revise in prayer",href:"#/hz",icon:()=>HZICON,title:["ทวนอัลกุรอานในละหมาด","Revision in prayer"]},f:{name:"เรียนแก้",en:"Fix mistakes",href:"#/fx",icon:()=>FXICON,title:["เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"]}};
 function progSwitchFx(pg){
- const P=PROGS[pg];if(RMOTION||!P||!P.icon)return;
+ const P=PROGS[pg];if(!P||!P.icon)return;snd("open");if(RMOTION)return;
  const old=document.getElementById("pgsw");if(old)old.remove();
  const el=document.createElement("div");el.id="pgsw";el.className="pg-"+pg;
  el.innerHTML=`<div class="pgswin"><span class="pgsi">${P.icon()}</span><b>${rtt(P.title[0],P.title[1])}</b><i class="pgline"></i></div>`;
@@ -4794,6 +4865,58 @@ function progSwitchFx(pg){
 }
 function hzHad(){const h=HADITH.filter(x=>/ละหมาด|ทบทวน|ท่องจำ/.test(x.t));const x=h[new Date().getDate()%h.length];
  return `<blockquote class="hzq"><p class="ar" lang="ar" dir="rtl">${x.ar}</p><p>“${esc(x.th)}”</p><cite>${rtt("บันทึกโดย","")} ${esc(x.src)}</cite></blockquote>`}
+
+/* ---------- full Quran text (Uthmani, Madani mushaf, from the dataset the user supplied) ----------
+   kept in data/quran-uthmani.json (≈1.3 MB, ≈270 KB when the server compresses it); loaded only by เรียนแก้ */
+let QT=null,qtBusy=false,qtErr="";
+function qtLoad(){
+ if(QT||qtBusy)return;qtBusy=true;qtErr="";
+ fetch("data/quran-uthmani.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>{if(Array.isArray(a)&&a.length===6236)QT=a;else throw new Error("bad file")})
+  .catch(e=>{qtErr=rtt("โหลดตัวบทอัลกุรอานไม่สำเร็จ (ไฟล์ data/quran-uthmani.json) ","Could not load the Quran text ")+e.message}).finally(()=>{qtBusy=false;if(parse()[0]==="fx")rer()});
+}
+const arNorm=w=>String(w||"").replace(/[ً-ٰٟۖ-ۭـࣰ-ࣿ]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ؤ]/g,"و").replace(/[ئ]/g,"ي").replace(/[^ء-ي]/g,"");
+function qtWords(s,a){if(!QT||!s||!a||a>QD.c[s-1])return null;return QT[gOf(s,a)].split(" ")}
+/* which word (0-based) a mistake points at: Gemini's word_index first, otherwise by comparing letters */
+function fxWordIdx(e){
+ const W=qtWords(e.s,e.a);if(!W)return -1;
+ if(e.wi&&e.wi>=1&&e.wi<=W.length){const n=arNorm(W[e.wi-1]),m=arNorm(e.w);if(!m||n===m||n.indexOf(m)>=0||m.indexOf(n)>=0)return e.wi-1}
+ const m=arNorm(e.w);if(!m)return -1;let k=W.findIndex(w=>arNorm(w)===m);if(k<0)k=W.findIndex(w=>{const n=arNorm(w);return n.indexOf(m)>=0||m.indexOf(n)>=0&&n.length>2});return k;
+}
+function ayahHtml(s,a,marks){
+ const W=qtWords(s,a);if(!W)return "";
+ return `<p class="qay" lang="ar" dir="rtl">${W.map((w,i)=>{const mk=marks&&marks[i];return mk?`<mark class="qm k-${mk.k}" title="${esc(mk.t||"")}">${w}${mk.n>1?`<sup>${mk.n}</sup>`:""}</mark>`:w}).join(" ")} <span class="qan">﴿${String(a).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}﴾</span></p>`;
+}
+function rangeText(s1,a1,s2,a2,max){
+ if(!QT)return "";let out=[],len=0;
+ for(let g=gOf(s1,a1);g<=gOf(s2,a2);g++){const line=`[${sOf(g)}:${aOf(g)}] ${QT[g]}`;len+=line.length;if(max&&len>max){out.push("…");break}out.push(line)}
+ return out.join("\n");
+}
+/* every mistake ever recorded, grouped by surah and āyah */
+let fxmFilt="all";
+function fxMistakes(){
+ if(!QT&&!qtErr)qtLoad();
+ const all=[];FX.sess.forEach(S=>S.E.forEach(e=>{if(e.ok>=0&&e.c!=="fluency"&&e.s&&e.a)all.push(Object.assign({sid:S.id,sd:S.d},e))}));
+ const shown=all.filter(e=>fxmFilt==="all"||FXCAT[e.c][2]===fxmFilt);
+ const by={};shown.forEach(e=>{const k=e.s*1000+e.a;(by[k]=by[k]||[]).push(e)});
+ const keys=Object.keys(by).map(Number).sort((x,y)=>x-y);
+ const wc={};shown.forEach(e=>{const k=arNorm(e.w);if(!k)return;(wc[k]=wc[k]||{w:e.w,n:0,s:e.s,a:e.a}).n++});
+ const topW=Object.values(wc).sort((x,y)=>y.n-x.n).slice(0,10);
+ let lastS=0;
+ const cards=keys.map(k=>{const s=Math.floor(k/1000),a=k%1000,E=by[k],marks={};
+  if(QT)E.forEach(e=>{const i=fxWordIdx(e);if(i>=0){const m=marks[i]||(marks[i]={n:0,k:FXCAT[e.c][2],t:""});m.n++;m.t+=(m.t?" · ":"")+rtt(FXCAT[e.c][0],FXCAT[e.c][1])}});
+  const hd=s!==lastS?`<h3 class="fxms">${s}. ${sNm(s)}</h3>`:"";lastS=s;
+  return `${hd}<article class="fxma"><div class="fxmh"><b>${rtt("อายะฮ์","Āyah")} ${a}</b><span class="m">${rtt("หน้า","p.")} ${pgOf(gOf(s,a))} · ${E.length} ${rtt("ครั้ง","×")}</span></div>
+  ${QT?ayahHtml(s,a,marks):`<p class="ar" lang="ar">${E.map(e=>esc(e.w)).join(" · ")}</p>`}
+  <ul class="fxmu">${E.map(e=>{const L=fxLink(e.code);return `<li><span class="fxtag k-${FXCAT[e.c][2]}">${esc(rtt(FXCAT[e.c][0],FXCAT[e.c][1]))}</span> <span class="ar" lang="ar">${esc(e.w)}</span> ${esc(e.d||e.x||"")}${L?` · <a href="${L.href}">${esc(L.name)}</a>`:""} <a class="m" href="#/fx/h/${e.sid}">${new Date(e.sd).toLocaleDateString(lang==="th"?"th-TH":"en-GB",{day:"numeric",month:"short"})} ${esc(e.t)}</a></li>`}).join("")}</ul></article>`}).join("");
+ const ays=keys.length,cnt=k=>all.filter(e=>FXCAT[e.c][2]===k).length;
+ return `<div class="fxhero"><span class="fxic" aria-hidden="true">${FXICON}</span><div><h1>${rtt("ประวัติอ่านผิด","Mistake history")}</h1><p class="m">${rtt("ทุกจุดที่เคยอ่านผิดจากการสอบกับอาจารย์ เรียงตามมุศฮัฟ คำที่ผิดถูกไฮไลต์ในตัวบทจริง (ไม่นับจุดที่กดว่า AI พลาด)","Every mistake from your sessions, in mushaf order, highlighted in the real text.")}</p></div></div>
+ ${qtErr?`<p class="lbwarn">${esc(qtErr)}</p>`:!QT?`<p class="muted">${rtt("กำลังโหลดตัวบทอัลกุรอาน…","Loading the Quran text…")}</p>`:""}
+ ${all.length?`<div class="kpis"><div class="kpi"><b>${all.length}</b><span>${rtt("จุดที่ผิดทั้งหมด","mistakes")}</span></div><div class="kpi"><b>${new Set(all.map(e=>e.s*1000+e.a)).size}</b><span>${rtt("อายะฮ์ที่เกี่ยวข้อง","āyāt")}</span></div><div class="kpi"><b>${cnt("w")}</b><span>${rtt("ผิดคำ/ตัวบท","word errors")}</span></div><div class="kpi"><b>${cnt("t")}</b><span>${rtt("ผิดตัจญ์วีด","tajweed")}</span></div></div>
+ <div class="fxk">${[["all",rtt("ทั้งหมด","All")]].concat(Object.keys(FXK).filter(k=>k!=="f").map(k=>[k,rtt(FXK[k][0],FXK[k][1])])).map(([k,n])=>`<button data-act="fxmf" data-v="${k}" aria-pressed="${fxmFilt===k}">${esc(n)}</button>`).join("")}</div>
+ ${topW.length?`<section><h2>${rtt("คำที่อ่านผิดบ่อย","Most-missed words")}</h2><ol class="fxtw">${topW.map(w=>`<li><span class="ar" lang="ar">${esc(w.w)}</span> <span class="m">${w.n} ${rtt("ครั้ง","×")} · ${w.s}:${w.a}</span></li>`).join("")}</ol></section>`:""}
+ <section><h2>${rtt("ตามลำดับมุศฮัฟ","In mushaf order")}</h2>${cards||`<p class="muted">${rtt("ไม่มีในหมวดนี้","None here")}</p>`}</section>`
+ :`<p class="muted">${rtt("ยังไม่มีข้อมูล ตรวจและบันทึกผลอย่างน้อย 1 ครั้งก่อน","Nothing yet: check and save a session first.")} <a href="#/fx">${rtt("เริ่มตรวจ","Start")}</a></p>`}`;
+}
 
 /* ===================== Program 3: เรียนแก้ (fix mistakes after reciting to the teacher) =====================
    1) record the session  2) copy the prompt into Gemini with the recording  3) paste Gemini's JSON back
@@ -4842,11 +4965,16 @@ function fxPrompt(){
 8. คำอธิบาย (detail_th) เขียนเป็นภาษาไทยสั้น ๆ ว่าผิดอย่างไร และควรแก้อย่างไร
 9. ถ้าอ่านไม่ตรงช่วงที่บอกไว้ ให้รายงานช่วงที่ได้ยินจริงใน meta
 
+10. ใส่ word_index = ลำดับของคำในอายะฮ์นั้นตามตัวบทด้านล่าง (นับคำที่คั่นด้วยช่องว่าง เริ่มที่ 1 จากคำแรกของอายะฮ์)
+
+ตัวบทของช่วงนี้ (มุศฮัฟมะดีนะฮ์ อักษรอุษมานี) ใช้เทียบทีละคำ รูปแบบ [ซูเราะฮ์:อายะฮ์] ข้อความ
+${rangeText(d.s1,d.a1,d.s2,d.a2,60000)||"(ไม่มีตัวบทแนบ ใช้มุศฮัฟมะดีนะฮ์มาตรฐาน)"}
+
 ตอบเป็น JSON อย่างเดียว ในบล็อก \`\`\`json ไม่ต้องมีข้อความอื่น ตามโครงนี้
 {
  "meta": {"surah_from": 1, "ayah_from": 1, "surah_to": 1, "ayah_to": 7, "duration": "05:32", "audio_quality": "good|fair|poor", "teacher_heard": true},
  "errors": [
-  {"t": "01:23", "surah": 2, "ayah": 255, "word": "الْقَيُّومُ", "heard": "อ่านว่า …", "expected": "ที่ถูกคือ …",
+  {"t": "01:23", "surah": 2, "ayah": 255, "word_index": 6, "word": "ٱلۡقَيُّومُۚ", "heard": "อ่านว่า …", "expected": "ที่ถูกคือ …",
    "cat": "harakah", "code": "rule:shadda", "detail_th": "…", "severity": "major|minor", "teacher_corrected": false, "confidence": 0.8}
  ],
  "strengths_th": ["…"],
@@ -4868,7 +4996,7 @@ function fxParse(txt){
  const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0)throw new Error(rtt("ไม่พบ JSON ในข้อความ ตรวจว่าคัดลอกคำตอบของ Gemini มาครบ","No JSON found"));
  if(b<a||(t.match(/{/g)||[]).length>(t.match(/}/g)||[]).length)throw new Error(rtt("คำตอบถูกตัดกลางคัน พิมพ์ใน Gemini ว่า “ส่ง JSON ต่อจากเดิมให้ครบ” แล้ววางทั้งหมดอีกครั้ง","The answer was cut off; ask Gemini to continue."));
  let j;try{j=JSON.parse(t.slice(a,b+1))}catch(e){try{j=JSON.parse(t.slice(a,b+1).replace(/,\s*([}\]])/g,"$1"))}catch(e2){throw new Error(rtt("JSON ไม่สมบูรณ์ (อาจถูกตัด) ","Broken JSON ")+e.message)}}
- const E=(Array.isArray(j.errors)?j.errors:[]).map((e,i)=>({i,t:String(e.t||e.time||""),s:+e.surah||null,a:e.ayah==null?null:+e.ayah,w:String(e.word||""),h:String(e.heard||""),x:String(e.expected||""),
+ const E=(Array.isArray(j.errors)?j.errors:[]).map((e,i)=>({i,t:String(e.t||e.time||""),s:+e.surah||null,a:e.ayah==null?null:+e.ayah,wi:+e.word_index||0,w:String(e.word||""),h:String(e.heard||""),x:String(e.expected||""),
   c:FXCAT[e.cat]?e.cat:"tajweed",code:String(e.code||e.rule||""),d:String(e.detail_th||e.detail||""),sv:e.severity==="minor"?"minor":"major",tc:!!e.teacher_corrected,cf:Math.max(0,Math.min(1,e.confidence==null?.7:+e.confidence)),ok:0}));
  E.sort((p,q)=>(tMin(p.t)??1e9)-(tMin(q.t)??1e9)||((p.s||0)*1000+(p.a||0))-((q.s||0)*1000+(q.a||0)));
  return {id:"s"+Date.now().toString(36),d:Date.now(),r:Object.assign({},FX.draft),meta:j.meta||{},E,sum:String(j.summary_th||""),str:Array.isArray(j.strengths_th)?j.strengths_th.map(String):[]};
@@ -4880,6 +5008,7 @@ function fxLink(code){
  if(k==="makhraj"&&BY[v])return {href:"#/l/"+v,name:rtt("ฐานเสียงอักษร ","Makhraj of ")+BY[v].ar,q:"letter:"+v};
  return null;
 }
+const fxSecDummy=0;
 const fxSec=t=>{const m=/(\d+):(\d{1,2})(?::(\d{1,2}))?/.exec(t||"");if(!m)return null;return m[3]!=null?+m[1]*3600+ +m[2]*60+ +m[3]:+m[1]*60+ +m[2]};
 function fxPlay(t){
  if(!fxAudio){alert(rtt("เลือกไฟล์เสียงของคุณก่อน (ปุ่ม “เลือกไฟล์เสียง”) ไฟล์ไม่ถูกส่งไปไหน เล่นในเครื่องนี้เท่านั้น","Choose your recording first."));return}
@@ -4897,7 +5026,7 @@ function fxStudy(st,max){
  return `<ol class="fxst">${st.top.slice(0,max||8).map(o=>`<li><a href="${o.href}"><b>${esc(o.name)}</b></a> <span class="m">${o.n} ${rtt("ครั้ง","×")}</span> ${quizCTA(o.q,true)}</li>`).join("")}</ol>`;
 }
 function fxNew(){
- const d=FX.draft;
+ const d=FX.draft;if(!QT&&!qtErr)qtLoad();
  if(fxCur)return fxResult(fxCur,true);
  return `<div class="fxhero"><span class="fxic" aria-hidden="true">${FXICON}</span><div><h1>${rtt("เรียนแก้","Fix my mistakes")}</h1><p class="m">${rtt("หลังอ่านให้อาจารย์ฟัง ให้ Gemini ฟังเสียงซ้ำ หาว่าผิดตรงไหน แล้วโยงไปบทเรียนที่ต้องทบทวน","After reciting to your teacher, let Gemini re-listen, find each mistake and link it to the lesson to review.")}</p></div></div>
  <ol class="fxsteps">
@@ -4907,7 +5036,7 @@ function fxNew(){
   <div class="pk"><span>${rtt("ถึง","To")}</span><select id="fs2">${surOpts(d.s2)}</select><select id="fa2">${ayOpts(d.s2,d.a2)}</select></div>
   <label class="pk"><span>${rtt("อาจารย์","Teacher")}</span><input id="fwho" maxlength="40" value="${esc(d.who||"")}" placeholder="${rtt("ไม่ใส่ก็ได้","optional")}"></label></li>
  <li><b>${rtt("คัดลอกคำสั่งไปใส่ใน Gemini พร้อมแนบไฟล์เสียง","Copy the prompt into Gemini with the audio")}</b>
-  <p class="row"><button class="pri" data-act="fxcopy">${rtt("คัดลอกคำสั่ง (prompt)","Copy prompt")}</button><a class="lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">${rtt("เปิด Gemini","Open Gemini")} ↗</a></p>
+  <p class="m">${QT?rtt("คำสั่งแนบตัวบทอัลกุรอานของช่วงนี้ไปด้วย ให้ Gemini เทียบทีละคำได้แม่นขึ้น","The prompt includes the exact text of this range."):""}</p><p class="row"><button class="pri" data-act="fxcopy"${!QT&&!qtErr?" disabled":""}>${!QT&&!qtErr?rtt("กำลังโหลดตัวบท…","Loading text…"):rtt("คัดลอกคำสั่ง (prompt)","Copy prompt")}</button><a class="lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">${rtt("เปิด Gemini","Open Gemini")} ↗</a></p>
   <details class="fxhow"><summary>${rtt("วิธีทำใน Gemini ทีละขั้น","Step by step in Gemini")}</summary><ol>
    <li>${rtt("เปิด gemini.google.com หรือแอป Gemini แล้วเลือกรุ่นที่ดีที่สุดที่มี (เช่น รุ่น Pro) เพราะต้องฟังเสียงยาวและละเอียด","Open Gemini and pick the strongest model (e.g. Pro).")}</li>
    <li>${rtt("กด + (แนบไฟล์) แล้วเลือกไฟล์เสียงที่อัดไว้ (mp3, m4a, wav ได้หมด)","Tap + and attach the recording.")}</li>
@@ -4931,6 +5060,7 @@ function fxResult(S,fresh){
   <button class="fxt" data-act="fxplay" data-t="${esc(e.t)}" aria-label="${rtt("ฟังตรงนี้","Play here")}">▶ ${esc(e.t||"–")}</button>
   <div class="fxb"><div class="fxw"><span class="ar" lang="ar">${esc(e.w)}</span> <span class="m">${e.s?`${e.s}. ${sNm(e.s)} ${rtt("อายะฮ์","āyah")} ${e.a??"?"}`:rtt("ไม่ทราบตำแหน่ง","position unknown")}</span></div>
   <div class="fxc"><span class="fxtag">${esc(rtt(cat[0],cat[1]))}</span>${e.sv==="minor"?`<span class="fxtag mi">${rtt("เล็กน้อย","minor")}</span>`:""}${e.tc?`<span class="fxtag tc">${rtt("อาจารย์ทัก","teacher corrected")}</span>`:""}${e.cf<.6?`<span class="fxtag lo">${rtt("AI ไม่แน่ใจ","AI unsure")} ${Math.round(e.cf*100)}%</span>`:""}</div>
+  ${QT&&e.s&&e.a?(()=>{const i=fxWordIdx(e),mk={};if(i>=0)mk[i]={n:1,k:FXCAT[e.c][2]};return ayahHtml(e.s,e.a,mk)})():""}
   ${e.h||e.x?`<p class="fxhx">${e.h?`<span>${esc(e.h)}</span>`:""}${e.x?`<span class="ok">${esc(e.x)}</span>`:""}</p>`:""}
   ${e.d?`<p>${esc(e.d)}</p>`:""}
   ${L?`<p class="fxl"><a href="${L.href}">${rtt("ทบทวน:","Review:")} ${esc(L.name)}</a></p>`:""}
@@ -4959,7 +5089,7 @@ function fxHist(id){
  <section><h2>${rtt("ควรทบทวนเรื่องไหน","What to study")}</h2><p class="m">${rtt("เรียงจากเรื่องที่ผิดบ่อยที่สุด ครั้งหลัง ๆ มีน้ำหนักมากกว่า","Most frequent first; recent sessions weigh more.")}</p>${fxStudy(st,12)}</section>
  <section><h2>${rtt("ทุกครั้งที่ตรวจ","All sessions")}</h2><ul class="fxhl">${list}</ul></section>`:`<p class="muted">${rtt("ยังไม่มีผลที่บันทึกไว้","Nothing saved yet.")} <a href="#/fx">${rtt("เริ่มตรวจครั้งแรก","Start")}</a></p>`}`;
 }
-const FXDEMO='```json\n{"meta":{"surah_from":1,"ayah_from":1,"surah_to":1,"ayah_to":7,"duration":"01:05","audio_quality":"good","teacher_heard":true},"errors":[{"t":"00:09","surah":1,"ayah":2,"word":"ٱلْحَمْدُ","heard":"อ่าน ح เป็นเสียง ه","expected":"ح จากกลางลำคอ","cat":"letter","code":"makhraj:ha","detail_th":"เสียงหลุดไปเป็น ه ให้ออกเสียงจากกลางลำคอ มีลมแหบ","severity":"major","teacher_corrected":true,"confidence":0.9},{"t":"00:21","surah":1,"ayah":4,"word":"مَٰلِكِ","heard":"มีมไม่ยืด","expected":"ยืด 2 ฮะเราะกะฮ์","cat":"tajweed","code":"rule:md_asli","detail_th":"มัดฏ็อบอีอีต้องยืด 2 ฮะเราะกะฮ์","severity":"minor","teacher_corrected":false,"confidence":0.7},{"t":"00:40","surah":1,"ayah":6,"word":"ٱلصِّرَٰطَ","heard":"ص บางเหมือน س","expected":"ص หนาและอ้วน","cat":"sifa","code":"sifa:itbaq","detail_th":"ต้องยกโคนลิ้นและแนบข้างลิ้นกับเพดานให้เสียงอ้วน","severity":"major","teacher_corrected":true,"confidence":0.85}],"strengths_th":["มัดท้ายอายะฮ์สม่ำเสมอ"],"summary_th":"ตัวอย่างสาธิตเท่านั้น ไม่ใช่ผลจริง"}\n```';
+const FXDEMO='```json\n{"meta":{"surah_from":1,"ayah_from":1,"surah_to":1,"ayah_to":7,"duration":"01:05","audio_quality":"good","teacher_heard":true},"errors":[{"t":"00:09","surah":1,"ayah":2,"word_index":1,"word":"ٱلْحَمْدُ","heard":"อ่าน ح เป็นเสียง ه","expected":"ح จากกลางลำคอ","cat":"letter","code":"makhraj:ha","detail_th":"เสียงหลุดไปเป็น ه ให้ออกเสียงจากกลางลำคอ มีลมแหบ","severity":"major","teacher_corrected":true,"confidence":0.9},{"t":"00:21","surah":1,"ayah":4,"word_index":1,"word":"مَٰلِكِ","heard":"มีมไม่ยืด","expected":"ยืด 2 ฮะเราะกะฮ์","cat":"tajweed","code":"rule:md_asli","detail_th":"มัดฏ็อบอีอีต้องยืด 2 ฮะเราะกะฮ์","severity":"minor","teacher_corrected":false,"confidence":0.7},{"t":"00:40","surah":1,"ayah":6,"word_index":2,"word":"ٱلصِّرَٰطَ","heard":"ص บางเหมือน س","expected":"ص หนาและอ้วน","cat":"sifa","code":"sifa:itbaq","detail_th":"ต้องยกโคนลิ้นและแนบข้างลิ้นกับเพดานให้เสียงอ้วน","severity":"major","teacher_corrected":true,"confidence":0.85}],"strengths_th":["มัดท้ายอายะฮ์สม่ำเสมอ"],"summary_th":"ตัวอย่างสาธิตเท่านั้น ไม่ใช่ผลจริง"}\n```';
 
 /* ---------- soft interface sounds: water drops, a light breeze, a soft breath ----------
    Made in code (no files, no instruments, no drums). Quiet by design; turn off in Settings. */
@@ -5074,7 +5204,8 @@ function showSplash(force){
  document.body.appendChild(el);document.documentElement.classList.add("spon");
  requestAnimationFrame(()=>el.classList.add("run"));embCenter(el);
 }
-function closeSplash(){const el=document.getElementById("splash");if(!el)return;el.classList.add("out");document.documentElement.classList.remove("spon");setTimeout(()=>{el.remove();ui();if(parse()[0]==="rank")showNiy()},600)}
+function closeSplash(){const el=document.getElementById("splash");if(!el)return;el.classList.add("out");document.documentElement.classList.remove("spon");setTimeout(()=>{el.remove();ui();if(parse()[0]==="rank")rankEnter()},600)}
+function rankEnter(){progSwitchFx("r");setTimeout(()=>{if(parse()[0]==="rank")showNiy()},RMOTION?0:2300)}
 /* welcome screen as a loading screen: download every clip while the hadith is read */
 function spGate(){
  const el=document.getElementById("splash");if(!el)return;
@@ -5150,11 +5281,11 @@ function render(scroll){
  document.getElementById("b-en").setAttribute("aria-pressed",lang==="en");
  document.getElementById("b-theme").textContent=theme==="dark"?x.light:x.dark;
  document.getElementById("b-print").textContent=x.print;
- const prog=r==="hz"?"h":r==="fx"?"f":"t";
+ const prog=r==="rank"?(lastProg||"t"):r==="hz"?"h":r==="fx"?"f":"t";
  document.querySelectorAll("#appsw a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===prog));
  if(lastProg&&prog!==lastProg)progSwitchFx(prog);lastProg=prog;
- const cur=r==="fx"?(h[1]==="h"?"fxh":"fx"):r==="hz"?(h[1]==="c"?"hzc":h[1]==="s"?"hzs":"hz"):r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":/^(audio|how|mistakes|jabir|media)$/.test(r)?"media":r;
- document.getElementById("nav").innerHTML=(r==="fx"?[["fx","#/fx",rtt("ตรวจครั้งใหม่","New check")],["fxh","#/fx/h",rtt("ประวัติและจุดอ่อน","History")]]:r==="hz"?[["hz","#/hz",rtt("ตารางวันนี้","Today")],["hzc","#/hz/c",rtt("ก้อนท่องจำ","Chunks")],["hzs","#/hz/s",rtt("ตั้งค่าการทวน","Settings")]]:[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["media","#/media",rtt("คลังสื่อ","Media")],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["progress","#/progress",rtt("ความก้าวหน้า","My progress")+dueBadge()],["rank","#/rank",rtt("อันดับ","Leaderboard")],["sources","#/sources",x.nav.srcs]]).map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
+ const cur=r==="fx"?(h[1]==="h"?"fxh":h[1]==="m"?"fxm":"fx"):r==="hz"?(h[1]==="c"?"hzc":h[1]==="s"?"hzs":"hz"):r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":/^(audio|how|mistakes|jabir|media)$/.test(r)?"media":r;
+ document.getElementById("nav").innerHTML=(r==="fx"?[["fx","#/fx",rtt("ตรวจครั้งใหม่","New check")],["fxm","#/fx/m",rtt("ประวัติอ่านผิด","Mistake history")],["fxh","#/fx/h",rtt("ผลแต่ละครั้งและจุดอ่อน","Sessions")]]:r==="hz"?[["hz","#/hz",rtt("ตารางวันนี้","Today")],["hzc","#/hz/c",rtt("ก้อนท่องจำ","Chunks")],["hzs","#/hz/s",rtt("ตั้งค่าการทวน","Settings")]]:[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["media","#/media",rtt("คลังสื่อ","Media")],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["progress","#/progress",rtt("ความก้าวหน้า","My progress")+dueBadge()],["rank","#/rank",rtt("อันดับ","Leaderboard")],["sources","#/sources",x.nav.srcs]]).map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
  let html;
  if(r==="l"&&BY[h[1]])html=letterPage(BY[h[1]]);
  else if(r==="compare")html=comparePage(h[1],h[2]);
@@ -5163,7 +5294,7 @@ function render(scroll){
  else if(r==="audio"||(r==="media"&&h[1]!=="l"))html=mediaTabs("audio")+audioPage(r==="audio"?h[1]:"");
  else if(r==="media"&&BY[h[2]])html=letterMedia(BY[h[2]]);
  else if(r==="rank")html=rankPage();
- else if(r==="fx")html=h[1]==="h"?fxHist(h[2]):fxNew();
+ else if(r==="fx")html=h[1]==="h"?fxHist(h[2]):h[1]==="m"?fxMistakes():fxNew();
  else if(r==="hz")html=h[1]==="c"?hzChunks():h[1]==="s"?hzSet():hzToday();
  else if(r==="sources")html=sourcesPage();
  else if(r==="rules")html=rulesPage(h[1]);
@@ -5177,7 +5308,8 @@ function render(scroll){
  else html=homePage();
  document.getElementById("app").innerHTML=html;
  if(r==="hz"&&hzEdit)hzFormSync();
- if(r==="rank"&&lastR!=="rank"&&!document.getElementById("splash"))showNiy();lastR=r;
+ if(r==="rank"&&lastR!=="rank"&&!document.getElementById("splash"))rankEnter();lastR=r;
+ const rb=document.getElementById("b-rank");if(rb){if(!rb.firstChild)rb.innerHTML=TROPHY;rb.classList.toggle("on",r==="rank")}
  plRefresh();
  if(r==="settings"&&CAN_CACHE)audioStore().then(x=>{const e=document.getElementById("astore");if(e&&x)e.innerHTML=`🎧 เสียงอาจารย์ที่เก็บไว้ในเครื่อง: <b>${x.n}</b> คลิป · ${mb(x.sz)} MB ${x.n?'<button data-act="aclear">ล้างไฟล์เสียงที่เก็บไว้</button>':""}`});
  if(scroll)window.scrollTo(0,0);
@@ -5237,6 +5369,7 @@ document.addEventListener("click",e=>{
  else if(a==="fxsave"){FX.sess.push(fxCur);if(FX.sess.length>60)FX.sess.shift();saveFX();const id=fxCur.id;fxCur=null;location.hash="#/fx/h/"+id}
  else if(a==="fxdel"){if(confirm(rtt("ลบผลนี้?","Delete?"))){FX.sess=FX.sess.filter(x=>x.id!==b.dataset.id);saveFX();location.hash="#/fx/h"}}
  else if(a==="fxf"){fxFilt=b.dataset.v;rer()}
+ else if(a==="fxmf"){fxmFilt=b.dataset.v;rer()}
  else if(a==="fxplay")fxPlay(b.dataset.t);
  else if(a==="fxok"){const S=fxCur||FX.sess.find(x=>x.id===(parse()[2]||""));if(S){const E=S.E.find(z=>z.i===+b.dataset.i),v=+b.dataset.v;E.ok=E.ok===v?0:v;if(!fxCur)saveFX();rer()}}
  else if(a==="hzview"){HZ.view=b.dataset.v;saveHZ();rer()}
@@ -5264,7 +5397,9 @@ document.addEventListener("click",e=>{
  else if(a==="hztmr"){if(!hzTimer){hzTimer=Date.now();b.textContent=rtt("หยุด (อ่านจบ 1 หน้าแล้ว)","Stop");const t=()=>{const v=document.getElementById("tmrv");if(!hzTimer||!v)return;v.textContent=mmss((Date.now()-hzTimer)/1000);setTimeout(t,500)};t()}
   else{const m=(Date.now()-hzTimer)/60000;hzTimer=0;if(m>.2){HZ.mpp=Math.round(Math.min(10,Math.max(.5,m))*10)/10;saveHZ();hzBuild()}rer()}}
  else if(a==="niyok")closeNiy();
- else if(a==="lbname"){const v=(document.getElementById("lbn").value||"").trim().replace(/\s+/g," ").slice(0,30);if(v){ME.name=v;saveME();LBD=null;rer()}}
+ else if(a==="lbjoin"){const m=(document.querySelector('input[name=lbm]:checked')||{}).value||"anon",v=(document.getElementById("lbn").value||"").trim().replace(/\s+/g," ").slice(0,30);
+  if(m==="name"&&!v){document.getElementById("lbn").focus();return}ME.joined=true;ME.anon=m!=="name";if(v)ME.name=v;saveME();snd("ok");LBD=null;rer()}
+ else if(a==="lbanon"){if(ME.anon!==false){const v=ME.name||prompt(rtt("ชื่อที่จะแสดง","Display name"),"");if(!v||!v.trim())return;ME.name=v.trim().slice(0,30);ME.anon=false}else ME.anon=true;saveME();LBD=null;rer()}
  else if(a==="lbedit"){const v=prompt(rtt("ชื่อที่จะแสดงในอันดับ","Display name"),ME.name);if(v&&v.trim()){ME.name=v.trim().slice(0,30);saveME();LBD=null;rer()}}
  else if(a==="lbfix"){SET.pass=LB_PASS;saveSET();syncProgress();LBD=null;rer()}
  else if(a==="lbreload"){lbT=0;lbLoad();rer()}
