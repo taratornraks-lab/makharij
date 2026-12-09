@@ -1003,13 +1003,88 @@ header.bar .brand{padding-right:3rem}
 .fxmu{margin:.2rem 0 0;padding-left:1rem;font-size:.88rem;line-height:1.7}.fxmu .ar{font-size:1.1rem}
 .fxtag.k-w{background:color-mix(in srgb,var(--bad) 15%,var(--panel))}.fxtag.k-t{background:var(--hl)}.fxtag.k-s{background:color-mix(in srgb,#c9842b 18%,var(--panel))}
 .fxtw{line-height:2;padding-left:1.3rem}.fxtw .ar{font-size:1.25rem}
+/* ===== Quran vocabulary program (#/v) ===== */
+.vcsvg .vcl{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:19px;fill:currentColor;stroke:none}
+.vcsvg .p4{fill:#deb862;stroke:none}
+.vcsvg .p3,.vcsvg .p6{stroke:#c9a24d}
+#pgsw .vcsvg .vcl{fill:#f5d68c;opacity:0}#pgsw.run .vcl{animation:spfade .8s 1.1s forwards}
+.vload{padding:1.5rem 0}
+.vstat{display:grid;grid-template-columns:minmax(12rem,1fr) 2fr;gap:.8rem;margin:.8rem 0;align-items:stretch}
+.vready{border-radius:16px;padding:.9rem 1rem;color:#fff8e8;background:radial-gradient(circle at 20% 0%,#6b2f86,#2a0e3a 75%);border:1px solid rgba(245,214,140,.45);display:grid;gap:.15rem}
+.vready b{font-size:2.3rem;line-height:1.1;color:#f5d68c;font-variant-numeric:tabular-nums}
+.vready span{font-weight:600}.vready i{font-style:normal;font-size:.8rem;color:#e9d7f0}
+.vnum{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.vnum span{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:.6rem .7rem;display:grid;font-size:.85rem;color:var(--muted)}
+.vnum b{font-size:1.5rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.vgo{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:1rem 0}
+.vstart{font-size:1.08rem;font-weight:700;padding:.7rem 1.6rem;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a0e3a;border:1px solid #c9a24d;box-shadow:0 3px 12px rgba(120,80,0,.18)}
+.lnkb{background:none;border:none;padding:0;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer}
+.vnote{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--panel));padding:.55rem .8rem;border-radius:8px;font-size:.9rem}
+.vgl{list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.45rem}
+.vgb{width:100%;display:grid;grid-template-columns:1fr minmax(8rem,14rem);gap:.4rem 1rem;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:.6rem .9rem;color:var(--ink);font:inherit}
+.vgb[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent)}
+.vgn{display:grid}.vgn .m{font-size:.82rem}.vgc{display:grid;gap:.25rem;text-align:right}.vgc .pbar{max-width:none}
+.vthm{margin:.8rem 0}.vthm summary{cursor:pointer;font-weight:600}
+.vtb{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.vtb button{border-radius:999px;padding:.35rem .8rem}.vtb button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vtop{display:flex;gap:.8rem;align-items:center;margin:.2rem 0 .6rem}.vtop .pbar{max-width:none}
+.vnew{display:inline-block;margin:0 0 .3rem;padding:.1rem .7rem;border-radius:999px;background:color-mix(in srgb,var(--gold) 30%,transparent);font-size:.85rem;font-weight:600}
+.vq{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:.8rem 1rem;margin:.7rem 0}
+.vq h2{font-size:1.05rem;margin:.1rem 0 .5rem;display:flex;gap:.5rem;align-items:center}
+.vstep{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:var(--on);font-size:.9rem}
+.vbig{font-size:1.05rem;padding:.55rem 1.2rem;border-radius:999px}
+.vopt{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.vopt button{position:relative;min-height:3.2rem;padding:.55rem .8rem .55rem 2rem;border-radius:12px;text-align:left;font:inherit;font-size:1rem;line-height:1.35;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.vopt.ar4 button{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.7rem;text-align:center;padding:.3rem 1.8rem;line-height:1.9}
+.vopt button .kn{position:absolute;left:.55rem;top:.45rem;font:600 .72rem system-ui,sans-serif;color:var(--muted)}
+.vopt button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel));box-shadow:inset 0 0 0 1px var(--ok)}
+.vopt button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--panel))}
+.vopt button:disabled{opacity:1;cursor:default}.vopt button:disabled:not(.ok):not(.bad){opacity:.55}
+.vshow{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:2.2rem;text-align:center;margin:.2rem 0 .6rem}
+.vans{border-color:color-mix(in srgb,var(--gold) 70%,var(--line))}
+.kbd{font-size:.72rem;border:1px solid var(--line);border-radius:4px;padding:0 .3rem}
+@media (hover:none){.kbd{display:none}}
+.vdh{display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:baseline}
+.vlem{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:2.3rem;line-height:1.5}
+.vtr{color:var(--muted);font-style:italic}
+.vpl{border-radius:999px;padding:.25rem .8rem;font-size:.9rem}.vpl.sm{padding:.15rem .55rem;font-size:.8rem}
+.vmean{font-size:1.2rem;font-weight:600;margin:.2rem 0}
+.vtag{display:inline-block;vertical-align:middle;font-size:.72rem;font-weight:500;padding:.05rem .5rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--pend) 50%,transparent);color:var(--pend);margin-left:.3rem}
+.vtag.ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent);color:var(--ok)}
+.vmeta{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0;font-size:.85rem}
+.vmeta span{background:var(--hl);border-radius:999px;padding:.1rem .6rem}
+.vex{border-top:1px dashed var(--line);margin-top:.6rem;padding-top:.5rem}
+.vexh{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+.qay mark.k-v{background:color-mix(in srgb,var(--gold) 35%,transparent);box-shadow:inset 0 -2px 0 #c9a24d}
+.vayt{font-size:.95rem;line-height:1.7}.vayt cite{display:block;font-size:.78rem;color:var(--muted);font-style:normal}
+.vres{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.35rem}
+.vres li a{display:flex;gap:.6rem;align-items:baseline;padding:.3rem .6rem;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.vres li [lang=ar]{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.3rem}
+.vres li.g0 a{border-color:var(--bad)}.vres li.g1 a{border-color:var(--pend)}.vres li.g3 a{border-color:var(--ok)}
+.vfl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.vfl select,.vfl input,.vset select{font:inherit;padding:.4rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.vfl input{flex:1 1 14rem}
+.vlist{list-style:none;padding:0;margin:0}
+.vlist li{display:flex;align-items:center;gap:.4rem;border-bottom:1px solid var(--line)}
+.vlist li a{flex:1;display:grid;grid-template-columns:3rem minmax(6rem,9rem) 1fr .8rem;gap:.6rem;align-items:center;padding:.35rem .2rem;text-decoration:none;color:var(--ink)}
+.vla{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.45rem;text-align:right}
+.vrk{font-size:.78rem;font-variant-numeric:tabular-nums}
+.vdot{width:.65rem;height:.65rem;border-radius:50%;border:1px solid var(--line)}
+.vdot.hi{background:var(--ok);border-color:var(--ok)}.vdot.mid{background:var(--pend);border-color:var(--pend)}.vdot.lo{background:var(--bad);border-color:var(--bad)}
+.vnav{display:flex;justify-content:space-between;gap:.5rem;font-family:inherit}
+.vnav a{font-size:.95rem}
+.vset{display:grid;gap:.6rem}.vset label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;align-items:center}
+.vsrc li{margin:.3rem 0}
+@media (max-width:600px){.vstat{grid-template-columns:1fr}.vnum{grid-template-columns:repeat(3,1fr)}.vgb{grid-template-columns:1fr}.vgc{text-align:left}
+ .vopt{grid-template-columns:1fr}.vopt.ar4{grid-template-columns:1fr 1fr}.vlist li a{grid-template-columns:2.2rem minmax(5rem,7rem) 1fr .7rem}}
+@media (max-width:430px){.appsw a{padding:.2rem .5rem;font-size:.78rem}}
 </style>
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="#/" id="t-title"></a>
   <a class="rkbtn" id="b-rank" href="#/rank" title="อันดับผู้ทบทวน / Leaderboard" aria-label="อันดับผู้ทบทวน"></a>
-  <div class="appsw" id="appsw" role="group" aria-label="program"><a href="#/" data-p="t">ตัจญ์วีด</a><a href="#/hz" data-p="h">ทวนในละหมาด</a><a href="#/fx" data-p="f">เรียนแก้</a></div>
+  <div class="appsw" id="appsw" role="group" aria-label="program"><a href="#/" data-p="t">ตัจญ์วีด</a><a href="#/hz" data-p="h">ทวนในละหมาด</a><a href="#/fx" data-p="f">เรียนแก้</a><a href="#/v" data-p="v">คำศัพท์</a></div>
   <nav id="nav" aria-label="main"></nav>
   <div class="ctl">
     <button id="b-th" data-act="th" aria-pressed="true">ไทย</button>
@@ -4227,8 +4302,8 @@ function forgetSvg(){
 }
 
 /* ---------- backup ---------- */
-const APP_VER="2026-12-09 v17";
-const BK_KEYS=["mk-fx","mk-hz","mk-me","mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
+const APP_VER="2026-12-09 v18";
+const BK_KEYS=["mk-voc","mk-vset","mk-fx","mk-hz","mk-me","mk-tq","mk-tqh","mk-set","mk-jab","mk-theme","mk-qbest","mk-drbest","mk-cg"];
 function bkData(){const o={app:"makharij-tajweed",v:1,at:new Date().toISOString(),data:{}};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)o.data[k]=v}catch(e){}});return o}
 function bkRestore(o){
  if(!o||o.app!=="makharij-tajweed"||!o.data)throw new Error("bad");
@@ -4866,7 +4941,7 @@ const FXICON=`<svg viewBox="0 0 64 64" class="hzsvg pi fxsvg">
  <g class="fxw2"><path d="M14 27v0"/><path d="M18 23v8"/><path d="M22 19v16"/><path d="M26 22v10"/><path class="bad" d="M30 16v22"/><path d="M34 21v12"/><path d="M38 25v4"/></g>
  <path class="p4c" d="M44 10l4 4 8-9" pathLength="100"/></svg>`;
 const TJICON=`<svg viewBox="0 0 64 64" class="hzsvg pi tjsvg"><rect class="p1" x="16" y="16" width="32" height="32" pathLength="100"/><rect class="p5" x="16" y="16" width="32" height="32" transform="rotate(45 32 32)" pathLength="100"/><circle class="p3" cx="32" cy="32" r="13.5" pathLength="100"/><text class="tjl" x="32" y="40" text-anchor="middle">ض</text></svg>`;
-const PROGS={t:{name:"ตัจญ์วีด",en:"Tajweed",href:"#/",icon:()=>TJICON,title:["ตัจญ์วีด · มัครอจญ์และซีฟาต","Tajweed · makharij and sifat"]},r:{icon:()=>TROPHY,title:["อันดับผู้ทบทวน","Leaderboard"]},h:{name:"ทวนในละหมาด",en:"Revise in prayer",href:"#/hz",icon:()=>HZICON,title:["ทวนอัลกุรอานในละหมาด","Revision in prayer"]},f:{name:"เรียนแก้",en:"Fix mistakes",href:"#/fx",icon:()=>FXICON,title:["เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"]}};
+const PROGS={t:{name:"ตัจญ์วีด",en:"Tajweed",href:"#/",icon:()=>TJICON,title:["ตัจญ์วีด · มัครอจญ์และซีฟาต","Tajweed · makharij and sifat"]},r:{icon:()=>TROPHY,title:["อันดับผู้ทบทวน","Leaderboard"]},h:{name:"ทวนในละหมาด",en:"Revise in prayer",href:"#/hz",icon:()=>HZICON,title:["ทวนอัลกุรอานในละหมาด","Revision in prayer"]},f:{name:"เรียนแก้",en:"Fix mistakes",href:"#/fx",icon:()=>FXICON,title:["เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"]},v:{name:"คำศัพท์",en:"Vocabulary",href:"#/v",icon:()=>VCICON,title:["คำศัพท์อัลกุรอาน","Quran vocabulary"]}};
 function progSwitchFx(pg){
  const P=PROGS[pg];if(!P||!P.icon)return;snd("open");if(RMOTION)return;
  const old=document.getElementById("pgsw");if(old)old.remove();
@@ -4884,10 +4959,10 @@ let QT=null,qtBusy=false,qtErr="";
 function qtLoad(){
  if(QT||qtBusy)return;qtBusy=true;qtErr="";
  fetch("data/quran-uthmani.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(a=>{if(Array.isArray(a)&&a.length===6236)QT=a;else throw new Error("bad file")})
-  .catch(e=>{qtErr=rtt("โหลดตัวบทอัลกุรอานไม่สำเร็จ (ไฟล์ data/quran-uthmani.json) ","Could not load the Quran text ")+e.message}).finally(()=>{qtBusy=false;if(parse()[0]==="fx")rer()});
+  .catch(e=>{qtErr=rtt("โหลดตัวบทอัลกุรอานไม่สำเร็จ (ไฟล์ data/quran-uthmani.json) ","Could not load the Quran text ")+e.message}).finally(()=>{qtBusy=false;if(parse()[0]==="fx"||parse()[0]==="v")rer()});
 }
 const arNorm=w=>String(w||"").replace(/[ً-ٰٟۖ-ۭـࣰ-ࣿ]/g,"").replace(/[ٱأإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ؤ]/g,"و").replace(/[ئ]/g,"ي").replace(/[^ء-ي]/g,"");
-function qtWords(s,a){if(!QT||!s||!a||a>QD.c[s-1])return null;return QT[gOf(s,a)].split(" ")}
+function qtWords(s,a){if(!QT||!s||!a||a>QD.c[s-1])return null;return QT[gOf(s,a)].split("\n").pop().split(" ")}
 /* which word (0-based) a mistake points at: Gemini's word_index first, otherwise by comparing letters */
 function fxWordIdx(e){
  const W=qtWords(e.s,e.a);if(!W)return -1;
@@ -5158,7 +5233,7 @@ function snd(k){
  else if(k==="open")air(t,500,1300,.035,.6);
  }catch(e){}
 }
-const SNDQ=new Set(["tqans","hztick","hzrate","fxgo","fxcopy","tqnext"]);
+const SNDQ=new Set(["vans1","vans2","tqans","hztick","hzrate","fxgo","fxcopy","tqnext"]);
 document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("button,summary,label,.ck");if(!el||el.closest("a"))return;const a=el.dataset&&el.dataset.act;if(a&&SNDQ.has(a))return;snd("tap")},true);
 
 /* ---------- welcome screen: madrasah logo → app emblem → a short hadith ---------- */
@@ -5310,6 +5385,278 @@ function installPage(){
  ${order.join("")}`;
 }
 
+/* ---------- คำศัพท์อัลกุรอาน (program "v": #/v, #/v/s, #/v/l, #/v/w/<rank>, #/v/o) ----------
+   Words: data/vocab.json, built by tools/build_vocab.py from the user's quran_words_classified.csv
+   (Quranic Arabic Corpus 0.4, GPL). Thai meanings are translated from the English gloss and stay marked
+   "not checked" until a teacher's name is put in tools/vocab_th.csv.
+   Sound: data/vocab-audio.json (made by tools/make_audio_timing.py): where each word starts and ends in
+   Sheikh Yasser Al-Dosari's recitation (timing: quranlab/quran-audio, CC-BY-4.0). The ayah mp3 is streamed
+   from everyayah.com, so nothing large sits in the GitHub repository.
+   Ayah meaning: data/quran-th.json, Thai translation of the meanings by the King Fahd Complex (via Tanzil).
+   Memory: SM-2 like the desktop app (quran_core.schedule); R = e^(−t/S), S = interval / −ln 0.9.
+   Sound player: one Audio element (VA) with a normal https src and play() inside the tap (the iPhone rule). */
+const VG_TH=["โครงเสียง","แกนหลัก","พบบ่อย","มีประโยชน์","ขยายวง","พบน้อย"],VG_EN=["Sound skeleton","Core","Common","Useful","Extended","Rare"];
+const VG_D=[["คำเชื่อม คำบุพบท สรรพนาม ที่ได้ยินบ่อยที่สุด","Particles and pronouns heard most"],["รวมหมวดก่อนหน้า ครอบคลุมคำที่ได้ยินในอัลกุรอานราว 65%","With the group before: about 65% of the words you hear"],["รวมแล้วราว 78%","Together about 78%"],["รวมแล้วราว 88%","Together about 88%"],["รวมแล้วราว 94%","Together about 94%"],["ที่เหลือจนครบทุกคำ","Everything else"]];
+const VT_TH={"Afterlife & judgment":"ปรโลกและการตัดสิน","Body & heart":"ร่างกายและหัวใจ","Creation & nature":"การสร้างและธรรมชาติ","Everyday actions":"การกระทำทั่วไป","Faith & disbelief":"ศรัทธาและการปฏิเสธ","God & His attributes":"อัลลอฮฺและพระคุณลักษณะ","Good & evil deeds":"ความดีและความชั่ว","Mind & knowledge":"สติปัญญาและความรู้","Names of people & places":"ชื่อบุคคลและสถานที่","Other vocabulary":"คำศัพท์อื่น ๆ","People & family":"ผู้คนและครอบครัว","Quantity & relation":"จำนวนและความสัมพันธ์","Revelation & messengers":"วะฮีย์และบรรดารอซูล","Sound skeleton (function words)":"คำไวยากรณ์ (คำเชื่อม/สรรพนาม)","Speech & calling":"การพูดและการเรียก","Wealth & provision":"ทรัพย์สินและปัจจัยยังชีพ","Worship & law":"อิบาดะฮฺและบทบัญญัติ"};
+const VP_TH=["คำนาม","คำกริยา","คำคุณศัพท์","คำไวยากรณ์","ชื่อเฉพาะ"];
+const vgName=g=>rtt(VG_TH[g],VG_EN[g]),vtName=t=>{const n=VD?VD.themes[t]:"";return rtt(VT_TH[n]||n,n)};
+let VD=null,VW=[],VBY={},VFT=1,VTM=null,VTH=null,vErr="",vBusy=false,vthBusy=false;
+let VOC={c:{},h:[],nd:"",nn:0};     /* c: rank → [interval days, ease, due, reps, lapses, last review, first seen] */
+try{Object.assign(VOC,JSON.parse(localStorage.getItem("mk-voc")||"{}"))}catch(e){}
+let VSET={n:20,nw:10,scope:"all",fast:4};
+try{Object.assign(VSET,JSON.parse(localStorage.getItem("mk-vset")||"{}"))}catch(e){}
+const vSave=()=>{try{localStorage.setItem("mk-voc",JSON.stringify(VOC))}catch(e){}};
+const vSetSave=()=>{try{localStorage.setItem("mk-vset",JSON.stringify(VSET))}catch(e){}};
+function vLoad(){
+ qtLoad();if(VD||vBusy)return;vBusy=true;vErr="";
+ Promise.all([fetch("data/vocab.json").then(r=>{if(!r.ok)throw new Error("vocab.json "+r.status);return r.json()}),
+  fetch("data/vocab-audio.json").then(r=>r.ok?r.json():null).catch(()=>null)])
+ .then(([d,t])=>{const c={};d.cols.forEach((k,i)=>c[k]=i);
+  VW=d.w.map(x=>({r:x[c.rank],g:x[c.group],t:x[c.theme],ar:x[c.ar],tr:x[c.tr],en:x[c.en],th:x[c.th],ck:x[c.checked_by]||"",cu:x[c.curated],pos:x[c.pos],root:x[c.root],f:x[c.freq],cum:x[c.cum],s:x[c.s],a:x[c.a],w:x[c.w],mk:x[c.meccan],forms:x[c.forms]||[]})).sort((a,b)=>a.r-b.r);
+  VBY={};VW.forEach(o=>VBY[o.r]=o);VFT=VW.reduce((a,o)=>a+o.f,0)||1;VD=d;
+  VTM=t&&t.url&&t.t&&Object.keys(t.t).length?t:null})
+ .catch(e=>{vErr=rtt("โหลดคลังคำศัพท์ไม่สำเร็จ ","Could not load the vocabulary ")+"("+e.message+")"})
+ .finally(()=>{vBusy=false;if(parse()[0]==="v")rer()});
+}
+function vthLoad(){if(VTH||vthBusy)return;vthBusy=true;fetch("data/quran-th.json").then(r=>r.ok?r.json():null).then(a=>{if(Array.isArray(a)&&a.length===6236)VTH=a}).catch(()=>{}).finally(()=>{vthBusy=false;if(parse()[0]==="v")rer()})}
+
+/* the word as it is heard in the example ayah (Uthmani spelling), and a letters-only key to keep choices distinct */
+const vForm=o=>{const W=qtWords(o.s,o.a);return W&&W[o.w-1]?W[o.w-1]:o.ar};
+const vKey=w=>arNorm(w).replace(/ء/g,"");
+const vCanHear=o=>!!(VTM&&VTM.t[o.s+":"+o.a+":"+o.w]);
+const vAskable=o=>vCanHear(o)||!!o.th;
+
+/* ----- memory ----- */
+const LN09=-Math.log(.9);
+function vR(o,now){const c=VOC.c[o.r];if(!c||!c[5])return 0;return Math.exp(-Math.max(0,(now-c[5])/DAY)/(Math.max(c[0],.05)/LN09))}
+function vGrade(r,g){              /* 0 again · 1 hard · 2 good · 3 easy  (same rules as quran_core.schedule) */
+ const now=Date.now();let [ivl,ease,due,reps,lapses,last,intro]=VOC.c[r]||[0,2.5,0,0,0,0,0];
+ if(g===0){if(reps>0)lapses++;reps=0;ivl=0;ease=Math.max(1.3,ease-.2);due=now+6e5}
+ else{if(g===1){ivl=reps===0?.5:Math.max(1,ivl*1.2);ease-=.15}else if(g===2){ivl=reps===0?1:reps===1?3:ivl*ease}else{ivl=reps===0?3:reps===1?6:ivl*ease*1.3;ease+=.15}
+  if(ivl>=7)ivl*=.95+Math.random()*.1;ivl=Math.round(ivl*100)/100;ease=Math.min(3,Math.max(1.3,ease));reps++;due=now+ivl*DAY}
+ VOC.c[r]=[ivl,Math.round(ease*100)/100,due,reps,lapses,now,intro||now];vSave();
+}
+function vStats(scope){
+ const now=Date.now();let learn=0,known=0,due=0,heard=0,tot=0;
+ VW.forEach(o=>{if(scope&&!scope(o))return;tot++;const c=VOC.c[o.r];if(!c)return;learn++;if(c[3]>0&&c[0]>=1)known++;if(c[2]<=now)due++;heard+=o.f*vR(o,now)});
+ return {tot,learn,known,due,ready:heard/VFT*100};
+}
+const vInScope=o=>VSET.scope==="all"||VSET.scope==="g"+o.g||VSET.scope==="t"+o.t;
+const vScopeName=()=>VSET.scope==="all"?rtt("ทุกหมวด","All groups"):VSET.scope[0]==="g"?vgName(+VSET.scope.slice(1)):vtName(+VSET.scope.slice(1));
+function vNewLeft(){const d=dkey(Date.now());if(VOC.nd!==d){VOC.nd=d;VOC.nn=0}return Math.max(0,VSET.nw-VOC.nn)}
+
+/* ----- one study round: due words first (weakest memory first), then new words in order of frequency ----- */
+let VS=null;
+function vBuild(extra){
+ const now=Date.now(),q=VW.filter(o=>VOC.c[o.r]&&VOC.c[o.r][2]<=now&&vInScope(o)&&vAskable(o)).sort((a,b)=>vR(a,now)-vR(b,now)).slice(0,VSET.n).map(o=>o.r);
+ let room=Math.min(VSET.n-q.length,extra?VSET.n:vNewLeft());
+ for(const o of VW){if(room<=0)break;if(!VOC.c[o.r]&&vInScope(o)&&vAskable(o)){q.push(o.r);room--}}
+ if(extra&&!q.length)VW.filter(o=>VOC.c[o.r]&&vInScope(o)&&vAskable(o)).sort((a,b)=>vR(a,now)-vR(b,now)).slice(0,VSET.n).forEach(o=>q.push(o.r));
+ return q;
+}
+const vShuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function vPick(o,ok,key){          /* three wrong choices: same part of speech, close in frequency, nothing that looks the same */
+ const seen=new Set([key(o)]),out=[],i0=VW.indexOf(o);
+ const tryAdd=x=>{if(out.length>=3||x===o||!ok(x))return;const k=key(x);if(!k||seen.has(k))return;seen.add(k);out.push(x)};
+ vShuf(VW.slice(Math.max(0,i0-150),i0+150).filter(x=>x.pos===o.pos)).forEach(tryAdd);
+ if(out.length<3)vShuf(VW.slice()).forEach(tryAdd);
+ return vShuf([o,...out]).map(x=>x.r);
+}
+function vCard(){
+ const o=VBY[VS.q[VS.i]];VS.p1=VS.p2=null;VS.done=false;VS.t0=Date.now();
+ VS.hear=vCanHear(o)&&!!QT;VS.step=VS.hear?1:2;
+ VS.o1=VS.hear?vPick(o,x=>true,x=>vKey(vForm(x))):[];
+ VS.o2=o.th?vPick(o,x=>!!x.th,x=>x.th.split(/[ /(]/)[0]):[];
+}
+function vStart(extra){
+ const q=vBuild(extra);if(!q.length){VS={q:[],i:0,empty:true};return false}
+ VS={q,i:0,ok:0,n:0,again:{},res:[]};vCard();return true;
+}
+function vAnswer(step,k){
+ const o=VBY[VS.q[VS.i]];if(!o||VS.done)return;
+ if(step===1&&VS.step===1&&VS.p1===null){VS.p1=k;const ok=VS.o1[k]===o.r;snd(ok?"ok":"no");VS.step=2;if(!o.th)vFinish(o)}
+ else if(step===2&&VS.step===2&&VS.p2===null){VS.p2=k;snd(VS.o2[k]===o.r?"ok":"no");vFinish(o)}
+}
+function vFinish(o){
+ const ok1=!VS.hear||VS.o1[VS.p1]===o.r,ok2=!o.th||VS.o2[VS.p2]===o.r,secs=(Date.now()-VS.t0)/1000,steps=(VS.hear?1:0)+(o.th?1:0);
+ const g=!ok2?0:!ok1?1:secs<=VSET.fast*steps?3:2;
+ if(!VOC.c[o.r]){const d=dkey(Date.now());if(VOC.nd!==d){VOC.nd=d;VOC.nn=0}VOC.nn++}
+ vGrade(o.r,g);VS.done=true;VS.n++;if(g>=2)VS.ok++;VS.res.push([o.r,g]);
+ if(g===0&&(VS.again[o.r]||0)<2){VS.again[o.r]=(VS.again[o.r]||0)+1;VS.q.splice(Math.min(VS.q.length,VS.i+4),0,o.r)}   /* comes back 3 cards later */
+}
+function vNext(){
+ VS.i++;if(VS.i>=VS.q.length){VS.end=true;VOC.h.push({d:Date.now(),n:VS.n,ok:VS.ok});if(VOC.h.length>200)VOC.h=VOC.h.slice(-200);vSave();snd("done");return}
+ vCard();
+}
+
+/* ----- sound: play only the word, cut from the ayah recording ----- */
+const VA=new Audio();VA.preload="auto";
+let vaEnd=0,vaSt=0,vaOn=false,vaMsg="";
+const vaUrl=(s,a)=>VTM.url.replace("SSSAAA",String(s).padStart(3,"0")+String(a).padStart(3,"0"));
+function vaPrep(o){if(!VTM||!o)return;const u=vaUrl(o.s,o.a);if(VA.dataset.u!==u){VA.src=u;VA.dataset.u=u}}
+function vaPlay(o,whole){
+ if(!VTM||!o)return;const t=VTM.t[o.s+":"+o.a+":"+o.w];if(!t&&!whole)return;
+ try{if(typeof PL!=="undefined"&&!PL.paused)PL.pause()}catch(e){}
+ const u=vaUrl(o.s,o.a);vaSt=whole?0:Math.max(0,t[0]-60)/1000;vaEnd=whole?0:(t[1]+150)/1000;vaMsg="";
+ if(VA.dataset.u!==u){VA.src=u;VA.dataset.u=u}
+ VA.muted=vaSt>.05;                     /* silent until it has jumped to the word, so the ayah start is not heard */
+ const seek=()=>{try{VA.currentTime=vaSt}catch(e){}};
+ if(VA.readyState>=1)seek();else VA.addEventListener("loadedmetadata",seek,{once:true});
+ const p=VA.play();if(p&&p.catch)p.catch(e=>{vaOn=false;VA.muted=false;vaMsg=rtt("เล่นเสียงไม่ได้ ตรวจอินเทอร์เน็ตแล้วกด ▶ อีกครั้ง","Could not play the sound. Check the internet and tap ▶ again.");const m=document.getElementById("vamsg");if(m)m.textContent=vaMsg});
+ vaOn=true;vaLoop();
+}
+function vaLoop(){
+ if(!vaOn)return;const c=VA.currentTime;
+ if(VA.muted&&c>=vaSt-.03&&c<vaSt+.6)VA.muted=false;
+ if(vaEnd&&c>=vaEnd&&!VA.paused){VA.pause();vaOn=false;VA.muted=false;return}
+ requestAnimationFrame(vaLoop);
+}
+VA.addEventListener("ended",()=>{vaOn=false;VA.muted=false});
+VA.addEventListener("error",()=>{vaOn=false;VA.muted=false});
+function vaStop(){vaOn=false;try{VA.pause()}catch(e){}VA.muted=false}
+
+/* ----- pages ----- */
+const VCICON=`<svg viewBox="0 0 64 64" class="hzsvg pi vcsvg"><rect class="p1" x="7" y="17" width="27" height="35" rx="4" pathLength="100"/><rect class="p5" x="17" y="11" width="27" height="35" rx="4" transform="rotate(7 30 28)" pathLength="100"/><text class="vcl" x="31" y="36" text-anchor="middle">ع</text><path class="p3" d="M49 25c3 2.6 3 9.4 0 12" pathLength="100"/><path class="p6" d="M54 20c5.5 4.5 5.5 17.5 0 22" pathLength="100"/><path class="p4" d="M12 4.5l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z"/></svg>`;
+function vWait(){
+ vLoad();
+ if(vErr)return `<p class="miss">${esc(vErr)}</p><p><button data-act="vretry">${rtt("ลองใหม่","Try again")}</button></p>`;
+ if(qtErr)return `<p class="miss">${esc(qtErr)}</p>`;
+ if(!VD||!QT)return `<p class="m vload">${rtt("กำลังโหลดคลังคำศัพท์…","Loading the vocabulary…")}</p>`;
+ return "";
+}
+function vHero(h,sub){return `<div class="hzhero vhero"><span class="hzic" aria-hidden="true">${VCICON}</span><div><h1>${h}</h1>${sub?`<p class="m">${sub}</p>`:""}</div></div>`}
+function vNoSound(){return VTM?"":`<p class="vnote">${rtt("ยังไม่มีไฟล์เวลาเสียง <code>data/vocab-audio.json</code> ตอนนี้จึงถามจากตัวอักษรแทนการฟัง สร้างได้ด้วยคำสั่ง <code>python tools/make_audio_timing.py</code> แล้วอัปโหลดไฟล์ขึ้น GitHub","The word-timing file data/vocab-audio.json is missing, so words are shown instead of played. Make it with python tools/make_audio_timing.py.")}</p>`}
+function vHome(){
+ const w=vWait();if(w)return vHero(rtt("คำศัพท์อัลกุรอาน","Quran vocabulary"))+w;
+ const S=vStats(),nl=vNewLeft(),sc=vStats(vInScope),now=Date.now();
+ const grp=VD.groups.map((_,g)=>{const s=vStats(o=>o.g===g),p=s.tot?Math.round(s.known/s.tot*100):0;
+  return `<li><button class="vgb" data-act="vscope" data-v="g${g}" aria-pressed="${VSET.scope==="g"+g}"><span class="vgn"><b>${String(g).padStart(2,"0")} ${vgName(g)}</b><span class="m">${rtt(VG_D[g][0],VG_D[g][1])}</span></span>
+  <span class="vgc"><span class="m">${s.known}/${s.tot}${s.due?` · ${rtt("ถึงกำหนด","due")} ${s.due}`:""}</span><span class="pbar"><i style="width:${p}%"></i></span></span></button></li>`}).join("");
+ const th=VD.themes.map((n,t)=>{const s=vStats(o=>o.t===t);return `<button data-act="vscope" data-v="t${t}" aria-pressed="${VSET.scope==="t"+t}">${esc(vtName(t))} <span class="m">${s.learn}/${s.tot}</span></button>`}).join("");
+ return vHero(rtt("คำศัพท์อัลกุรอาน","Quran vocabulary"),rtt(`ฟังเสียงเชคยาซิร อัดเดาซะรีย์ เลือกคำที่ได้ยิน แล้วตอบความหมาย · ${VW.length.toLocaleString()} คำ`,`Hear Sheikh Yasser Al-Dosari, pick the word, then its meaning · ${VW.length} words`))
+ +`<section class="vstat"><div class="vready"><b>${S.ready.toFixed(1)}%</b><span>${rtt("ความพร้อมในการฟัง","Listening readiness")}</span><i class="m">${rtt("ส่วนของคำที่ได้ยินในอัลกุรอานซึ่งยังจำความหมายได้ตอนนี้","Share of the words you hear in the Quran whose meaning you still remember now")}</i></div>
+ <div class="vnum"><span><b>${S.known.toLocaleString()}</b>${rtt("คำที่จำได้แล้ว","words known")}</span><span><b>${S.due}</b>${rtt("ถึงกำหนดทบทวน","due now")}</span><span><b>${nl}</b>${rtt("คำใหม่วันนี้ที่เหลือ","new left today")}</span></div></section>
+ ${vNoSound()}
+ <p class="vgo"><button class="vstart" data-act="vstart">${sc.due||nl?rtt("เริ่มทบทวน","Start"):rtt("ฝึกเพิ่ม","Practise more")}</button><span class="m">${rtt("ขอบเขต","Scope")}: <b>${esc(vScopeName())}</b> · ${rtt(`ครั้งละ ${VSET.n} คำ`,`${VSET.n} per round`)}${VSET.scope!=="all"?` · <button class="lnkb" data-act="vscope" data-v="all">${rtt("ทุกหมวด","All")}</button>`:""}</span></p>
+ <h2>${rtt("หมวดตามความถี่ที่ได้ยิน","Groups by how often you hear them")}</h2><ul class="vgl">${grp}</ul>
+ <details class="vthm"${VSET.scope[0]==="t"?" open":""}><summary>${rtt("หรือเลือกตามหัวเรื่อง","Or choose by topic")}</summary><div class="vtb">${th}</div></details>
+ ${VOC.h.length?`<p class="m">${rtt("ทบทวนล่าสุด","Last round")}: ${agoTxt(VOC.h[VOC.h.length-1].d)} · ${VOC.h[VOC.h.length-1].ok}/${VOC.h[VOC.h.length-1].n}</p>`:""}`;
+}
+function vTag(o){return o.th?(o.ck?`<span class="vtag ok">${rtt("ตรวจแล้ว","Checked")}: ${esc(o.ck)}</span>`:`<span class="vtag">${rtt("แปลจากอังกฤษ · ยังไม่ได้ตรวจ","From English · not checked")}</span>`):""}
+function vAyah(o){
+ const W=qtWords(o.s,o.a);if(!W)return "";
+ return `<p class="qay vay" lang="ar" dir="rtl">${W.map((x,i)=>i===o.w-1?`<mark class="k-v">${x}</mark>`:x).join(" ")} <span class="qan">﴿${String(o.a).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}﴾</span></p>`;
+}
+function vDetail(o,full){
+ vthLoad();const c=VOC.c[o.r],now=Date.now(),ref=`${sNm(o.s)} ${o.s}:${o.a}`;   /* sNm gives HTML */
+ return `<div class="vdet"><div class="vdh"><span class="vlem" lang="ar" dir="rtl">${o.ar}</span><span class="vtr">${esc(o.tr)}</span>${vCanHear(o)?`<button class="vpl" data-act="vplay" data-r="${o.r}" aria-label="${rtt("ฟังคำนี้","Play")}">▶ ${rtt("ฟังคำ","Word")}</button>`:""}</div>
+ <p class="vmean">${o.th?esc(o.th):`<span class="m">${rtt("ไม่มีความหมายในแหล่งข้อมูล","No meaning in the source")}</span>`} ${vTag(o)}</p>
+ ${o.en?`<p class="m">EN: ${esc(o.en)}${o.cu?` <span class="vtag ok">${rtt("ผู้ใช้ตรวจแล้ว","curated")}</span>`:""}</p>`:""}
+ <p class="vmeta"><span>${rtt(VP_TH[o.pos],VD.pos[o.pos])}</span>${o.root?`<span>${rtt("รากศัพท์","Root")} <b lang="ar">${esc(o.root)}</b></span>`:""}<span>${rtt("พบ","Occurs")} <b>${o.f.toLocaleString()}</b> ${rtt("ครั้ง","times")}</span><span>${rtt("อันดับ","Rank")} ${o.r}</span><span>${vgName(o.g)} · ${esc(vtName(o.t))}</span></p>
+ ${full&&o.forms.length?`<p class="vfm m">${rtt("รูปที่ได้ยินบ่อย","Forms heard")}: <span lang="ar" dir="rtl">${o.forms.map(f=>`<bdi>${esc(f)}</bdi>`).join(" · ")}</span></p>`:""}
+ <div class="vex"><div class="vexh"><b>${rtt("ตัวอย่างในอายะฮ์","In an ayah")}</b> <span class="m">${ref}</span>${VTM?`<button class="vpl" data-act="vplaya" data-r="${o.r}">▶ ${rtt("ทั้งอายะฮ์","Whole ayah")}</button>`:""}</div>
+ ${QT?vAyah(o):`<p class="m">${rtt("กำลังโหลดตัวบท…","Loading the text…")}</p>`}
+ ${VTH?`<p class="vayt">“${esc(VTH[gOf(o.s,o.a)])}” <cite>${rtt("ความหมายอัลกุรอานภาษาไทย ศูนย์กษัตริย์ฟะฮัด","Thai meaning, King Fahd Complex")}</cite></p>`:""}</div>
+ ${full&&c?`<p class="m">${rtt("ความจำตอนนี้","Memory now")} ${Math.round(vR(o,now)*100)}% · ${rtt("ทบทวนครั้งต่อไป","next review")} ${c[2]<=now?rtt("ถึงกำหนดแล้ว","due"):new Date(c[2]).toLocaleDateString(lang==="th"?"th-TH":"en-GB",{day:"numeric",month:"short"})} · ${rtt("ผิด","lapses")} ${c[4]}</p>`:""}
+ <p id="vamsg" class="m">${esc(vaMsg)}</p></div>`;
+}
+function vSession(){
+ const w=vWait();if(w)return w;
+ if(!VS||(!VS.q.length&&!VS.empty))vStart(false);
+ if(VS.empty)return vHero(rtt("ไม่มีคำให้ทบทวนตอนนี้","Nothing to review now"),rtt("ทบทวนครบแล้ว และคำใหม่ของวันนี้ก็ครบแล้ว","All caught up, and today's new words are done"))+`<p class="vgo"><button class="vstart" data-act="vextra">${rtt("ฝึกเพิ่มอีกรอบ","Practise more")}</button><a class="lnk" href="#/v">${rtt("กลับหน้าคำศัพท์","Back")}</a></p>`;
+ if(VS.end){const S=vStats();return vHero(rtt("จบรอบนี้แล้ว","Round finished"),`${VS.ok}/${VS.n} ${rtt("ตอบถูกทั้งสองขั้น","fully right")}`)
+  +`<section class="vstat"><div class="vready"><b>${S.ready.toFixed(1)}%</b><span>${rtt("ความพร้อมในการฟัง","Listening readiness")}</span></div><div class="vnum"><span><b>${S.known}</b>${rtt("คำที่จำได้แล้ว","words known")}</span><span><b>${S.due}</b>${rtt("ถึงกำหนดทบทวน","due now")}</span></div></section>
+  <ul class="vres">${VS.res.map(([r,g])=>{const o=VBY[r];return `<li class="g${g}"><a href="#/v/w/${r}"><span lang="ar" dir="rtl">${o.ar}</span> <span>${esc(o.th||o.en)}</span></a></li>`}).join("")}</ul>
+  <p class="vgo"><button class="vstart" data-act="vstart">${rtt("ทบทวนรอบต่อไป","Next round")}</button><a class="lnk" href="#/v">${rtt("กลับหน้าคำศัพท์","Back")}</a></p>`}
+ const o=VBY[VS.q[VS.i]],pc=Math.round(VS.i/VS.q.length*100);
+ const opt1=VS.hear?`<section class="vq"><h2><span class="vstep">1</span>${rtt("ฟังแล้วเลือกคำที่ได้ยิน","Listen, then pick the word you hear")}</h2>
+  <p><button class="vbig" data-act="vplay" data-r="${o.r}">▶ ${rtt("ฟังอีกครั้ง","Play again")}</button> <span class="m kbd">R</span></p>
+  <div class="vopt ar4">${VS.o1.map((r,k)=>{const x=VBY[r],st=VS.p1===null?"":r===o.r?" ok":k===VS.p1?" bad":"";return `<button data-act="vans1" data-k="${k}" class="${st}"${VS.p1!==null?" disabled":""} lang="ar" dir="rtl"><span class="kn">${k+1}</span>${vForm(x)}</button>`}).join("")}</div></section>`:"";
+ const show2=VS.step===2&&o.th;
+ const opt2=show2?`<section class="vq"><h2><span class="vstep">${VS.hear?2:1}</span>${rtt("คำนี้แปลว่าอะไร","What does it mean?")}</h2>
+  ${VS.hear?"":`<p class="vshow" lang="ar" dir="rtl">${QT?vForm(o):o.ar}</p>`}
+  <div class="vopt">${VS.o2.map((r,k)=>{const x=VBY[r],st=VS.p2===null?"":r===o.r?" ok":k===VS.p2?" bad":"";return `<button data-act="vans2" data-k="${k}" class="${st}"${VS.p2!==null?" disabled":""}><span class="kn">${k+1}</span>${esc(x.th)}</button>`}).join("")}</div></section>`:"";
+ return `<div class="vtop"><span class="m">${VS.i+1}/${VS.q.length}</span><span class="pbar"><i style="width:${pc}%"></i></span><a class="lnk" href="#/v">${rtt("หยุด","Stop")}</a></div>
+ ${!VOC.c[o.r]&&!VS.done?`<p class="vnew">${rtt("คำใหม่","New word")}</p>`:""}${vNoSound()}
+ ${opt1}${opt2}
+ ${VS.done?`<section class="vq vans">${vDetail(o,false)}<p class="vgo"><button class="vstart" data-act="vnext">${rtt("ถัดไป","Next")} →</button> <span class="m kbd">Enter</span></p></section>`:""}`;
+}
+let vQ="",vLim=60;
+function vListRows(){
+ const q=vQ.trim().toLowerCase(),qa=vKey(vQ),now=Date.now();
+ const L=VW.filter(o=>vInScope(o)&&(!q||(o.th&&o.th.toLowerCase().indexOf(q)>=0)||(o.en&&o.en.toLowerCase().indexOf(q)>=0)||o.tr.toLowerCase().indexOf(q)>=0||(qa&&vKey(o.ar).indexOf(qa)>=0)||String(o.r)===q));
+ const rows=L.slice(0,vLim).map(o=>{const c=VOC.c[o.r],R=c?vR(o,now):-1;
+  return `<li><a href="#/v/w/${o.r}"><span class="vrk m">${o.r}</span><span class="vla" lang="ar" dir="rtl">${o.ar}</span><span class="vlt">${esc(o.th||o.en)}</span><span class="vdot${R<0?"":R>=.9?" hi":R>=.6?" mid":" lo"}" title="${R<0?rtt("ยังไม่เรียน","not started"):Math.round(R*100)+"%"}"></span></a>${vCanHear(o)?`<button class="vpl sm" data-act="vplay" data-r="${o.r}" aria-label="${rtt("ฟัง","Play")}">▶</button>`:""}</li>`}).join("");
+ return `<p class="m">${L.length.toLocaleString()} ${rtt("คำ","words")}</p><ul class="vlist">${rows}</ul>${L.length>vLim?`<p><button data-act="vmore">${rtt("แสดงเพิ่ม","Show more")} (${(L.length-vLim).toLocaleString()})</button></p>`:""}`;
+}
+function vList(){
+ const w=vWait();if(w)return w;
+ return `<h1>${rtt("คลังคำศัพท์","Word list")}</h1><p class="m">${rtt("เรียงตามความถี่ที่ได้ยินในอัลกุรอาน กดคำเพื่อดูรายละเอียดและอายะฮ์ตัวอย่าง","Ordered by how often each word is heard. Tap a word for details.")}</p>
+ <div class="vfl"><select id="vscope" aria-label="${rtt("ขอบเขต","Scope")}"><option value="all">${rtt("ทุกหมวด","All groups")}</option>${VD.groups.map((_,g)=>`<option value="g${g}"${VSET.scope==="g"+g?" selected":""}>${String(g).padStart(2,"0")} ${vgName(g)}</option>`).join("")}${VD.themes.map((_,t)=>`<option value="t${t}"${VSET.scope==="t"+t?" selected":""}>${esc(vtName(t))}</option>`).join("")}</select>
+ <input id="vq" type="search" value="${esc(vQ)}" placeholder="${rtt("ค้นหา ไทย / อังกฤษ / อาหรับ","Search Thai / English / Arabic")}" autocomplete="off"></div>
+ <div id="vlist">${vListRows()}</div>`;
+}
+function vWord(r){
+ const w=vWait();if(w)return w;const o=VBY[+r];if(!o)return `<p class="miss">${rtt("ไม่พบคำนี้","Word not found")}</p>`;
+ const i=VW.indexOf(o),pv=VW[i-1],nx=VW[i+1];
+ return `<p class="vnav">${pv?`<a class="lnk" href="#/v/w/${pv.r}">← ${pv.ar}</a>`:"<span></span>"}<a class="lnk" href="#/v/l">${rtt("คลังคำศัพท์","Word list")}</a>${nx?`<a class="lnk" href="#/v/w/${nx.r}">${nx.ar} →</a>`:"<span></span>"}</p>${vDetail(o,true)}`;
+}
+function vOpts(){
+ const w=vWait();if(w)return w;
+ const ck=VW.filter(o=>o.ck).length,sel=(id,cur,vals)=>`<select data-vset="${id}">${vals.map(v=>`<option value="${v[0]}"${String(cur)===String(v[0])?" selected":""}>${v[1]}</option>`).join("")}</select>`;
+ return `<h1>${rtt("ตั้งค่าและที่มา","Settings and sources")}</h1>
+ <section class="hzs"><div class="vset">
+ <label>${rtt("จำนวนคำต่อรอบ","Words per round")} ${sel("n",VSET.n,[[10,"10"],[20,"20"],[30,"30"],[50,"50"]])}</label>
+ <label>${rtt("คำใหม่ต่อวัน","New words per day")} ${sel("nw",VSET.nw,[[0,"0"],[5,"5"],[10,"10"],[20,"20"],[30,"30"],[50,"50"]])}</label>
+ <label>${rtt("ตอบเร็ว (ได้ช่วงห่างยาวขึ้น) ภายใน","Fast answer within")} ${sel("fast",VSET.fast,[[3,rtt("3 วินาทีต่อขั้น","3 s per step")],[4,rtt("4 วินาทีต่อขั้น","4 s per step")],[6,rtt("6 วินาทีต่อขั้น","6 s per step")]])}</label></div>
+ <p class="m">${rtt("ตอบผิดความหมาย คำนั้นจะกลับมาอีกใน 3 คำและพรุ่งนี้ · ฟังผิดแต่ความหมายถูก นับว่า “ยาก” · ถูกทั้งสองขั้นและเร็ว นับว่า “ง่าย” ช่วงห่างจะยาวขึ้นมาก","Wrong meaning: back in 3 cards and again soon. Wrong word but right meaning: hard. Both right and fast: easy.")}</p></section>
+ <section class="hzs"><h2>${rtt("ที่มาของข้อมูล","Sources")}</h2><ul class="vsrc">
+ <li>${rtt("รายการคำ ราก ความถี่ และความหมายอังกฤษ: ไฟล์","Words, roots, frequency and English glosses:")} <code>quran_words_classified.csv</code> ${rtt("ที่ผู้ใช้สร้างจาก","made from the")} Quranic Arabic Corpus 0.4 (corpus.quran.com, GNU GPL)</li>
+ <li>${rtt(`ความหมายภาษาไทยรายคำ: แปลจากความหมายอังกฤษข้างต้น ยังไม่ได้ให้อุสตาซตรวจ (ตรวจแล้ว ${ck.toLocaleString()} จาก ${VW.length.toLocaleString()} คำ) แก้ไขและใส่ชื่อผู้ตรวจได้ในไฟล์ <code>tools/vocab_th.csv</code>`,`Thai word meanings: translated from the English glosses, not yet checked (${ck}/${VW.length} checked). Edit tools/vocab_th.csv.`)}</li>
+ <li>${rtt("ความหมายอายะฮ์ภาษาไทย: ศูนย์กษัตริย์ฟะฮัดเพื่อการพิมพ์อัลกุรอาน (ผ่าน Tanzil)","Thai meanings of the ayahs: King Fahd Complex (via Tanzil)")}</li>
+ <li>${rtt("เสียงอ่าน: เชคยาซิร อัดเดาซะรีย์ จาก everyayah.com · เวลาของแต่ละคำ: quranlab/quran-audio (CC-BY-4.0)","Recitation: Sheikh Yasser Al-Dosari from everyayah.com · word timing: quranlab/quran-audio (CC-BY-4.0)")}${VTM?"":` · <b>${rtt("ยังไม่มีไฟล์เวลา","timing file missing")}</b>`}</li>
+ <li>${rtt("ตัวบทอุษมานี: ชุดข้อมูลที่ผู้ใช้ส่งมา (Tanzil)","Uthmani text: the user's dataset (Tanzil)")}</li></ul>
+ <p class="m">${rtt("ต้องต่ออินเทอร์เน็ตเพื่อฟังเสียง (เสียงเล่นตรงจาก everyayah.com)","Sound needs the internet (streamed from everyayah.com)")}</p></section>
+ <section class="hzs"><h2>${rtt("ล้างความคืบหน้าคำศัพท์","Reset vocabulary progress")}</h2><p class="m">${rtt(`เรียนไปแล้ว ${Object.keys(VOC.c).length.toLocaleString()} คำ · การสำรองข้อมูลในหน้าความก้าวหน้ารวมคำศัพท์ด้วย`,`${Object.keys(VOC.c).length} words started. Backups include vocabulary.`)}</p><button data-act="vreset">${rtt("ล้างความคืบหน้า","Reset")}</button></section>`;
+}
+function vPage(h){
+ if(h[1]==="s")return vSession();
+ if(h[1]==="l")return vList();
+ if(h[1]==="w")return vWord(h[2]);
+ if(h[1]==="o")return vOpts();
+ return vHome();
+}
+/* clicks of this program (called from the main click handler); returns true when handled */
+function vAct(a,b){
+ if(a==="vstart"||a==="vextra"){vaStop();if(!vStart(a==="vextra")&&a==="vstart")vStart(true);
+  const o=VS.q.length?VBY[VS.q[0]]:null;if(parse()[0]==="v"&&parse()[1]==="s")rer();else location.hash="#/v/s";
+  if(o&&VS.hear)vaPlay(o);return true}
+ if(a==="vans1"){vAnswer(1,+b.dataset.k);rer();return true}
+ if(a==="vans2"){vAnswer(2,+b.dataset.k);rer();return true}
+ if(a==="vnext"){vaStop();vNext();rer();window.scrollTo(0,0);if(VS&&!VS.end&&VS.hear)vaPlay(VBY[VS.q[VS.i]]);return true}
+ if(a==="vplay"){vaPlay(VBY[+b.dataset.r]);return true}
+ if(a==="vplaya"){vaPlay(VBY[+b.dataset.r],true);return true}
+ if(a==="vscope"){VSET.scope=b.dataset.v;vSetSave();VS=null;rer();return true}
+ if(a==="vmore"){vLim+=120;const e=document.getElementById("vlist");if(e)e.innerHTML=vListRows();return true}
+ if(a==="vretry"){vErr="";rer();return true}
+ if(a==="vreset"){if(confirm(rtt("ล้างความคืบหน้าคำศัพท์ทั้งหมด?","Reset all vocabulary progress?"))){VOC={c:{},h:[],nd:"",nn:0};vSave();VS=null;rer()}return true}
+ return false;
+}
+document.addEventListener("input",e=>{if(e.target.id==="vq"){vQ=e.target.value;vLim=60;const l=document.getElementById("vlist");if(l)l.innerHTML=vListRows()}});
+document.addEventListener("change",e=>{
+ if(e.target.id==="vscope"){VSET.scope=e.target.value;vSetSave();VS=null;vLim=60;const l=document.getElementById("vlist");if(l)l.innerHTML=vListRows();return}
+ const k=e.target.dataset&&e.target.dataset.vset;if(k){VSET[k]=+e.target.value;vSetSave();VS=null}
+});
+/* keyboard on a computer: 1–4 choose, R replay, Enter / Space next */
+document.addEventListener("keydown",e=>{
+ const h=parse();if(h[0]!=="v"||h[1]!=="s"||!VS||VS.end||VS.empty||e.ctrlKey||e.metaKey||e.altKey)return;
+ const t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;
+ const o=VBY[VS.q[VS.i]];if(!o)return;
+ if(/^[1-4]$/.test(e.key)){const k=+e.key-1;if(!VS.done){if(VS.step===1&&VS.hear&&k<VS.o1.length)vAct("vans1",{dataset:{k}});else if(VS.step===2&&k<VS.o2.length)vAct("vans2",{dataset:{k}})}e.preventDefault()}
+ else if(e.key==="r"||e.key==="R"){vaPlay(o);e.preventDefault()}
+ else if((e.key==="Enter"||e.key===" ")&&VS.done){vAct("vnext");e.preventDefault()}
+});
+
 /* ---------- router / render ---------- */
 function parse(){return location.hash.replace(/^#\/?/,"").split("/").map(x=>{try{return decodeURIComponent(x)}catch(e){return x}})}
 function render(scroll){
@@ -5317,16 +5664,17 @@ function render(scroll){
  document.documentElement.lang=lang;
  document.documentElement.dataset.theme=theme;
  document.title=x.title+" · Makharij";
- document.getElementById("t-title").textContent=r==="hz"?rtt("ทวนอัลกุรอานในละหมาด","Quran revision in prayer"):r==="fx"?rtt("เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"):x.title;
+ document.getElementById("t-title").textContent=r==="v"?rtt("คำศัพท์อัลกุรอาน","Quran vocabulary"):r==="hz"?rtt("ทวนอัลกุรอานในละหมาด","Quran revision in prayer"):r==="fx"?rtt("เรียนแก้ หลังสอบกับอาจารย์","Fix my mistakes"):x.title;
  document.getElementById("b-th").setAttribute("aria-pressed",lang==="th");
  document.getElementById("b-en").setAttribute("aria-pressed",lang==="en");
  document.getElementById("b-theme").textContent=theme==="dark"?x.light:x.dark;
  document.getElementById("b-print").textContent=x.print;
- const prog=r==="rank"?(lastProg||"t"):r==="hz"?"h":r==="fx"?"f":"t";
+ const prog=r==="rank"?(lastProg||"t"):r==="hz"?"h":r==="fx"?"f":r==="v"?"v":"t";
+ if(r!=="v")vaStop();
  document.querySelectorAll("#appsw a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===prog));
  if(lastProg&&prog!==lastProg)progSwitchFx(prog);lastProg=prog;
- const cur=r==="fx"?(h[1]==="h"?"fxh":h[1]==="m"?"fxm":"fx"):r==="hz"?(h[1]==="c"?"hzc":h[1]==="s"?"hzs":"hz"):r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":/^(audio|how|mistakes|jabir|media)$/.test(r)?"media":r;
- document.getElementById("nav").innerHTML=(r==="fx"?[["fx","#/fx",rtt("ตรวจครั้งใหม่","New check")],["fxm","#/fx/m",rtt("ประวัติอ่านผิด","Mistake history")],["fxh","#/fx/h",rtt("ผลแต่ละครั้งและจุดอ่อน","Sessions")]]:r==="hz"?[["hz","#/hz",rtt("ตารางวันนี้","Today")],["hzc","#/hz/c",rtt("ก้อนท่องจำ","Chunks")],["hzs","#/hz/s",rtt("ตั้งค่าการทวน","Settings")]]:[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["media","#/media",rtt("คลังสื่อ","Media")],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["progress","#/progress",rtt("ความก้าวหน้า","My progress")+dueBadge()],["rank","#/rank",rtt("อันดับ","Leaderboard")],["sources","#/sources",x.nav.srcs]]).map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
+ const cur=r==="v"?(h[1]==="l"||h[1]==="w"?"vl":h[1]==="o"?"vo":h[1]==="s"?"vs":"v"):r==="fx"?(h[1]==="h"?"fxh":h[1]==="m"?"fxm":"fx"):r==="hz"?(h[1]==="c"?"hzc":h[1]==="s"?"hzs":"hz"):r==="l"?"home":r==="home"?"home":r==="tq"?"quiz":/^(audio|how|mistakes|jabir|media)$/.test(r)?"media":r;
+ document.getElementById("nav").innerHTML=(r==="v"?[["v","#/v",rtt("หน้าหลักคำศัพท์","Overview")],["vs","#/v/s",rtt("ทบทวน","Review")],["vl","#/v/l",rtt("คลังคำศัพท์","Word list")],["vo","#/v/o",rtt("ตั้งค่า","Settings")]]:r==="fx"?[["fx","#/fx",rtt("ตรวจครั้งใหม่","New check")],["fxm","#/fx/m",rtt("ประวัติอ่านผิด","Mistake history")],["fxh","#/fx/h",rtt("ผลแต่ละครั้งและจุดอ่อน","Sessions")]]:r==="hz"?[["hz","#/hz",rtt("ตารางวันนี้","Today")],["hzc","#/hz/c",rtt("ก้อนท่องจำ","Chunks")],["hzs","#/hz/s",rtt("ตั้งค่าการทวน","Settings")]]:[["home","#/",x.nav.home],["rules","#/rules",RL[lang].nav],["sifat","#/sifat",rtt("ซีฟาต","Sifat")],["media","#/media",rtt("คลังสื่อ","Media")],["compare","#/compare",x.nav.cmp],["quiz","#/quiz",x.nav.quiz],["progress","#/progress",rtt("ความก้าวหน้า","My progress")+dueBadge()],["rank","#/rank",rtt("อันดับ","Leaderboard")],["sources","#/sources",x.nav.srcs]]).map(n=>`<a href="${n[1]}"${cur===n[0]?' aria-current="page"':""}>${n[2]}</a>`).join("");
  let html;
  if(r==="l"&&BY[h[1]])html=letterPage(BY[h[1]]);
  else if(r==="compare")html=comparePage(h[1],h[2]);
@@ -5335,6 +5683,7 @@ function render(scroll){
  else if(r==="audio"||(r==="media"&&h[1]!=="l"))html=mediaTabs("audio")+audioPage(r==="audio"?h[1]:"");
  else if(r==="media"&&BY[h[2]])html=letterMedia(BY[h[2]]);
  else if(r==="rank")html=rankPage();
+ else if(r==="v")html=vPage(h);
  else if(r==="fx")html=h[1]==="h"?fxHist(h[2]):h[1]==="m"?fxMistakes():fxNew();
  else if(r==="hz")html=h[1]==="c"?hzChunks():h[1]==="s"?hzSet():hzToday();
  else if(r==="sources")html=sourcesPage();
@@ -5367,6 +5716,7 @@ document.addEventListener("click",e=>{
  const rm=e.target.closest("#remind a");if(rm){try{sessionStorage.setItem("mk-remind","1")}catch(x){}const el=document.getElementById("remind");if(el)el.remove();return}
  const b=e.target.closest("button");if(!b||!b.dataset.act)return;
  const a=b.dataset.act;
+ if(a.charAt(0)==="v"&&vAct(a,b))return;
  if(a==="th"||a==="en"){lang=a;sfLang=null;try{localStorage.setItem("mk-lang",lang)}catch(x){}render(false)}
  else if(a==="theme"){theme=theme==="dark"?"light":"dark";try{localStorage.setItem("mk-theme",theme)}catch(x){}render(false)}
  else if(a==="print"){window.print()}
